@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title><%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
+  <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
+  <meta name="author" content="Coderthemes" />
+
+  <script src="/assets/js/config.js"></script>
+  <!-- <script src="demo.js"></script> -->
+
+  <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+
+  <div class="wrapper">
+
+
+    <%- include('../partials/header.ejs') %>
+    <%- include('../partials/navbar.ejs') %>
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Create New Invoice</h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Dashboard</a></li>
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Sales & Marketing</a></li>
+              <li class="breadcrumb-item active">Create Invoice</li>
+            </ol>
+          </div>
+
+        </div>
+
+
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                <h4 class="card-title mb-0">1. Client Details</h4>
+              </div>
+              <div class="card-body">
+
+
+
+
+<form id="orderForm" action="/invoice/update/<%= invoice.id %>" method="POST">
+
+    <input type="hidden" name="id" value="<%= invoice.id %>">
+    <input type="hidden" name="lead_id" value="<%= invoice.lead_id || '' %>">
+
+    <div class="row g-3">
+
+        <!-- Invoice No -->
+        <div class="col-md-4">
+            <label class="form-label">Invoice No.</label>
+            <input 
+                type="text" 
+                class="form-control" 
+                name="invoice_no"
+                value="<%= invoice.invoice_no || '' %>">
+        </div>
+
+        <!-- E-Way Bill -->
+        <div class="col-md-4">
+            <label class="form-label">e-Way Bill No.</label>
+            <input 
+                type="text" 
+                class="form-control"
+                name="eway_bill_no"
+                value="<%= invoice.eway_bill_no || '' %>">
+        </div>
+
+
+        <!-- Invoice Date -->
+        <div class="col-md-4">
+            <label class="form-label">Invoice Date</label>
+            <input 
+                type="date"
+                class="form-control"
+                name="invoice_date"
+                value="<%= invoice.invoice_date || '' %>">
+        </div>
+
+
+        <!-- Delivery Note -->
+        <div class="col-md-4">
+            <label class="form-label">Delivery Note</label>
+            <input 
+                type="text"
+                class="form-control"
+                name="delivery_note"
+                value="<%= invoice.delivery_note || '' %>">
+        </div>
+
+
+        <!-- Payment Terms -->
+        <div class="col-md-4">
+            <label class="form-label">Payment Terms</label>
+
+            <select class="form-select" name="payment_terms">
+
+                <option value="cash"
+                    <%= invoice.payment_terms === "cash" ? "selected" : "" %>>
+                    Cash
+                </option>
+
+                <option value="credit_card"
+                    <%= invoice.payment_terms === "credit_card" ? "selected" : "" %>>
+                    Credit Card
+                </option>
+
+                <option value="debit_card"
+                    <%= invoice.payment_terms === "debit_card" ? "selected" : "" %>>
+                    Debit Card
+                </option>
+
+                <option value="bank_transfer"
+                    <%= invoice.payment_terms === "bank_transfer" ? "selected" : "" %>>
+                    Bank Transfer
+                </option>
+
+                <option value="online_payment"
+                    <%= invoice.payment_terms === "online_payment" ? "selected" : "" %>>
+                    Online Payment
+                </option>
+
+                <option value="cheque"
+                    <%= invoice.payment_terms === "cheque" ? "selected" : "" %>>
+                    Cheque
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- Reference No -->
+        <div class="col-md-4">
+            <label class="form-label">Reference No.</label>
+
+            <input 
+                type="text"
+                class="form-control"
+                name="reference_no"
+                value="<%= invoice.reference_no || '' %>">
+        </div>
+
+
+        <!-- Other References -->
+        <div class="col-md-4">
+            <label class="form-label">Other References</label>
+
+            <input 
+                type="text"
+                class="form-control"
+                name="other_references"
+                value="<%= invoice.other_references || '' %>">
+        </div>
+
+
+        <!-- Buyer's Order -->
+        <div class="col-md-4">
+            <label class="form-label">Buyer's Order No.</label>
+
+            <input 
+                type="text"
+                class="form-control"
+                name="buyers_order_no"
+                value="<%= invoice.buyers_order_no || '' %>">
+        </div>
+
+
+        <div class="col-md-4">
+            <label class="form-label">Buyer's Order Date</label>
+
+            <input 
+                type="date"
+                class="form-control"
+                name="buyers_order_date"
+                value="<%= invoice.buyers_order_date || '' %>">
+        </div>
+
+
+        <!-- Dispatch -->
+        <div class="col-md-4">
+            <label class="form-label">Dispatch Doc No.</label>
+
+            <input 
+                type="text"
+                class="form-control"
+                name="dispatch_doc_no"
+                value="<%= invoice.dispatch_doc_no || '' %>">
+        </div>
+
+
+        <div class="col-md-4">
+            <label class="form-label">Delivery Note Date</label>
+
+            <input 
+                type="date"
+                class="form-control"
+                name="delivery_note_date"
+                value="<%= invoice.delivery_note_date || '' %>">
+        </div>
+
+
+        <!-- Transport -->
+        <div class="col-md-4">
+            <label class="form-label">Dispatched Through</label>
+
+            <input 
+                type="text"
+                class="form-control"
+                name="dispatched_through"
+                value="<%= invoice.dispatched_through || '' %>">
+        </div>
+
+
+        <div class="col-md-4">
+            <label class="form-label">Bill of Lading No.</label>
+
+            <input 
+                type="text"
+                class="form-control"
+                name="bill_of_lading_no"
+                value="<%= invoice.bill_of_lading_no || '' %>">
+        </div>
+
+
+        <div class="col-md-4">
+            <label class="form-label">Motor Vehicle No.</label>
+
+            <input 
+                type="text"
+                class="form-control"
+                name="motor_vehicle_no"
+                value="<%= invoice.motor_vehicle_no || '' %>">
+        </div>
+
+
+        <!-- Transport Charges -->
+        <div class="col-md-4">
+            <label class="form-label">Transport Charges</label>
+
+            <input 
+                type="number"
+                class="form-control"
+                name="transport_charges"
+                value="<%= invoice.transport_charges || '' %>">
+        </div>
+
+
+        <!-- GSTIN -->
+        <div class="col-md-6">
+            <label class="form-label">GSTIN</label>
+
+            <input 
+                type="text"
+                class="form-control"
+                name="gstin"
+                value="<%= invoice.gstin || '' %>">
+        </div>
+
+
+        <!-- Buyer Name -->
+        <div class="col-md-6">
+            <label class="form-label">Buyer Name</label>
+
+            <input 
+                type="text"
+                class="form-control"
+                name="buyer_lead_name"
+                value="<%= invoice.buyer_lead_name || '' %>">
+        </div>
+
+
+        <!-- Address -->
+        <div class="col-12">
+            <label class="form-label">Buyer Address</label>
+
+            <textarea 
+                class="form-control"
+                name="buyer_address"
+                rows="3"><%= invoice.buyer_address || invoice.address || '' %></textarea>
+        </div>
+
+
+        <!-- Terms -->
+        <div class="col-12">
+            <label class="form-label">Terms of Delivery</label>
+
+            <textarea 
+                class="form-control"
+                name="terms_of_delivery"
+                rows="3"><%= invoice.terms_of_delivery || '' %></textarea>
+        </div>
+
+
+        <!-- Buttons -->
+        <div class="col-12 text-center mt-4">
+
+            <a href="/invoice" class="btn btn-secondary">
+                Cancel
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                Update Invoice
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+
+
+
+              </div>
+              <!-- end card-body-->
+            </div>
+            <!-- end card-->
+          </div>
+          <!-- end col-->
+        </div>
+        <!-- end row-->
+      </div>
+
+
+      <%- include('../partials/footer.ejs') %>
+
+
+
+    </div>
+
+
+  </div>
+
+
+
+
+  <script src="/assets/js/vendors.min.js"></script>
+  <script src="/assets/js/app.js"></script>
+
+</body>
+
+
+</html>

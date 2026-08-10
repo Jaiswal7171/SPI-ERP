@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+
+<!-- Mirrored from coderthemes.com/paces/bootstrap/apps-ecommerce-settings.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:33:08 GMT -->
+
+<head>
+  <meta charset="utf-8" />
+  <title>Issued Material | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+  <link rel="shortcut icon" href="  /<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <!-- Theme Config Js -->
+  <script src="/assets/js/config.js"></script>
+  <script src="demo.js"></script>
+
+  <!-- Vendor css -->
+  <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- App css -->
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+
+
+
+    <%- include('../partials/header.ejs') %>
+
+    <%- include('../partials/navbar.ejs') %>
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Material Issue Against Production Order</h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Paces</a></li>
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Ecommerce</a></li>
+              <li class="breadcrumb-item active">Shop Settings</li>
+            </ol>
+          </div>
+        </div>
+
+
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-body">
+
+                <form>
+                  <div class="ins-wizard" data-wizard>
+                    <div class="row">
+
+                      <!-- Left Navigation -->
+                      <div class="col-md-4 col-xxl-3">
+                        <ul class="nav flex-column wizard-bordered wizard-tabs nav-pills" data-wizard-nav role="tablist">
+
+                          <li class="nav-item">
+                            <a class="nav-link active" data-bs-toggle="tab" href="#shopStepGeneral">
+                              <span class="d-flex align-items-center">
+                                <div class="avatar-md">
+                                  <span class="avatar-title bg-light rounded">
+                                    <i class="ti ti-building-factory fs-24"></i>
+                                  </span>
+                                </div>
+
+                                <span class="flex-grow-1 ms-2 text-truncate">
+                                  <span class="fw-semibold text-body d-block fs-base">
+                                    Order Information
+                                  </span>
+                                  <span class="fs-xs mb-0">
+                                    Production order details
+                                  </span>
+                                </span>
+                              </span>
+                            </a>
+                          </li>
+
+                          <li class="nav-item mt-3 mb-2">
+                            <div class="px-3">
+                              <small class="text-muted text-uppercase fw-semibold">
+                                Choose Production Material
+                              </small>
+                            </div>
+                          </li>
+
+                          <%
+            const groupIcons = [
+              "ti-category",
+              "ti-box",
+              "ti-package",
+              "ti-stack",
+              "ti-building-warehouse"
+            ];
+          %>
+
+                          <% stockGroups.forEach((group, index) => { %>
+                          <li class="nav-item">
+                            <a class="nav-link" data-bs-toggle="tab" href="#shopStepStore<%= group.id %>">
+
+                              <span class="d-flex align-items-center">
+                                <div class="avatar-md">
+                                  <span class="avatar-title bg-light rounded">
+                                    <i class="ti <%= groupIcons[index % groupIcons.length] %> fs-24"></i>
+                                  </span>
+                                </div>
+
+                                <span class="flex-grow-1 ms-2 text-truncate">
+                                  <span class="fw-semibold text-body d-block fs-base">
+                                    <%= group.group_name %>
+                                  </span>
+
+                                  <span class="fs-xs mb-0">
+                                    <%= group.stockItems.length %> materials available
+                                  </span>
+                                </span>
+                              </span>
+
+                            </a>
+                          </li>
+                          <% }) %>
+
+                        </ul>
+                      </div>
+
+                      <div class="col-md-8 col-xxl-9">
+                        <div class="tab-content border border-dashed rounded p-4" data-wizard-content>
+
+                          <div class="tab-pane fade show active" id="shopStepGeneral">
+                            <table class="table table-bordered mb-0">
+                              <tbody>
+                                <tr>
+                                  <th width="25%">Customer Name</th>
+                                  <td width="25%">
+                                    <%= capitalize(lead?.lead_name || "NA") %>
+                                  </td>
+                                  <th width="25%">Contact Person Name</th>
+                                  <td width="25%">
+                                    <%= capitalize(lead?.contact_person_name || "NA") %>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <th>GST No.</th>
+                                  <td>
+                                    <%= lead?.gst_no || "NA" %>
+                                  </td>
+                                  <th>Primary Contact</th>
+                                  <td>
+                                    <%= lead?.country_code && lead?.phone_number
+            ? `${lead.country_code} ${lead.phone_number}`
+            : "NA" %>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <th>Alternate Contact</th>
+                                  <td>
+                                    <%= lead?.alternate_country_code && lead?.alternate_phone_number
+            ? `${lead.alternate_country_code} ${lead.alternate_phone_number}`
+            : "NA" %>
+                                  </td>
+                                  <th>Invoice No.</th>
+                                  <td>
+                                    <%= invoice?.invoice_no || "NA" %>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <th>Invoice Date</th>
+                                  <td>
+                                    <%= invoice?.invoice_date
+            ? formatDate(invoice.invoice_date)
+            : "NA" %>
+                                  </td>
+                                  <th>Delivery Date</th>
+                                  <td>
+                                    <%= invoice?.delivery_date
+            ? formatDate(invoice.delivery_date)
+            : "NA" %>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <th>Delivery Challan No.</th>
+                                  <td>
+                                    <%= deliveryChallan?.challan_no || "NA" %>
+                                  </td>
+                                  <th>Delivery Challan Date</th>
+                                  <td>
+                                    <%= deliveryChallan?.challan_date
+            ? formatDate(deliveryChallan.challan_date)
+            : "NA" %>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                            <div class="mt-4">
+                              <h5 class="mb-3">Material Deduction</h5>
+
+                              <div class="table-responsive">
+                                <table class="table table-bordered table-hover mb-0">
+                                  <thead class="table-light">
+                                    <tr>
+                                      <th>#</th>
+                                      <th>Quotation Heading</th>
+                                      <th>Unit</th>
+                                      <th>Deduct Qty</th>
+                                      <th>Weight</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    <% if (headingTotals?.length) { %>
+                                    <% headingTotals.forEach((heading, index) => { %>
+                                    <tr>
+                                      <td>
+                                        <%= index + 1 %>
+                                      </td>
+                                      <td>
+                                        <%= heading.quotationItemHeading?.quotation_heading || "NA" %>
+                                      </td>
+                                      <td>
+                                        <%= heading.quotation_item_unit || "NA" %>
+                                      </td>
+                                      <td>
+                                        <%= heading.totalQty %>
+                                      </td>
+                                      <td>
+                                        <%= heading.totalWeight %>
+                                      </td>
+                                   
+                                    </tr>
+                                    <% }) %>
+                                    <% } else { %>
+                                    <tr>
+                                      <td colspan="6" class="text-center text-muted">
+                                        No material deduction data found
+                                      </td>
+                                    </tr>
+                                    <% } %>
+                                  </tbody>
+                                </table>
+                              </div>
+                            </div>
+                            <div class="text-end mt-3">
+                              <button type="button" class="btn btn-primary" data-wizard-next>
+                                Next: Material Issue →
+                              </button>
+                            </div>
+                          </div>
+                          <% stockGroups.forEach(group => { %>
+                          <div class="tab-pane fade" id="shopStepStore<%= group.id %>">
+                            <div class="table-responsive">
+                              <table class="table table-custom table-centered table-select table-hover w-100 mb-0">
+                                <thead class="bg-light align-middle bg-opacity-25 thead-sm text-nowrap">
+                                  <tr>
+                                    <th>#</th>
+                                    <th>Material Name</th>
+                                    <th>Available Qty</th>
+                                    <th>Issue Qty</th>
+                                    <th>Last Checked</th>
+                                    <th>Action</th>
+                                  </tr>
+                                </thead>
+
+                                <tbody>
+                                  <% if (group.stockItems?.length) { %>
+                                  <% group.stockItems.forEach((item, itemIndex) => { %>
+                                  <tr>
+                                    <td><%= itemIndex + 1 %></td>
+                                    <td>
+                                      <%= item.item_name %>
+                                      <% if (item.item_code) { %>
+                                      <small class="text-muted d-block">
+                                        <%= item.item_code %>
+                                      </small>
+                                      <% } %>
+                                    </td>
+                                    <td>
+                                      <%= item.opening_quantity || 0 %>
+                                    </td>
+                                    <td>
+                                      <input type="number" class="form-control form-control-sm" name="materials[<%= item.id %>][qty]" value="0" min="0" step="0.001">
+                                    </td>
+                                    <td>
+                                      <span class="badge bg-light text-dark">
+                                        Not Checked
+                                      </span>
+                                    </td>
+                                    <td>
+                                      <button type="button" class="btn btn-sm btn-outline-primary">
+                                        Check
+                                      </button>
+                                    </td>
+                                  </tr>
+                                  <% }) %>
+                                  <% } else { %>
+                                  <tr>
+                                    <td colspan="6" class="text-center">
+                                      No materials found
+                                    </td>
+                                  </tr>
+                                  <% } %>
+                                </tbody>
+                              </table>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-3">
+                              <button type="button" class="btn btn-secondary" data-wizard-prev>
+                                ← Back
+                              </button>
+                              <button type="submit" class="btn btn-success">
+                                Save Material Issue
+                              </button>
+                            </div>
+                          </div>
+                          <% }) %>
+
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+
+                <!-- /form -->
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+        </div>
+      </div>
+      <!-- container -->
+      <%- include('../partials/footer.ejs') %>
+
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- End of Main Content -->
+    <!-- ============================================================== -->
+  </div>
+
+
+
+  <script src="/assets/js/vendors.min.js"></script>
+
+  <!-- App js -->
+  <script src="/assets/js/app.js"></script>
+
+
+  <!-- Wizard Form Demo js -->
+  <script src="/assets/js/pages/form-wizard.js"></script>
+</body>
+
+<!-- Mirrored from coderthemes.com/paces/bootstrap/apps-ecommerce-settings.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:33:08 GMT -->
+
+</html>

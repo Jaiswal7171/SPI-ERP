@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Quotation</title>
+  <link rel="stylesheet" href="http://localhost:4000/assets/css/pdfcss.css">
+</head>
+
+<body>
+  <div class="invoice">
+    <header class="invoice-header">
+      <img src="http://localhost:4000/assets/images/invoiceHeaders/header.jpeg" alt="Sai Prime Industries Header">
+    </header>
+
+
+
+
+
+    <main class="invoice-content">
+
+
+
+
+      <section class="document-header">
+
+
+
+        <div class="tax-invoice-title">
+          <h1>PRODUCTION ORDER</h1>
+        </div>
+
+
+        <div class="info-card">
+
+          <div class="info-left">
+            <h3 class="section-heading">CUSTOMER DETAILS</h3>
+            <table class="info-table">
+              <tbody>
+                <tr>
+                  <td>Customer Name</td>
+                  <td>
+                    <%= capitalize(
+            quotation.display_name === 'contactPerson'
+              ? (quotation.lead?.contact_person_name || 'NA')
+              : (quotation.lead?.lead_name || 'NA')
+          ) %>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Contact Person</td>
+                  <td><%= capitalize(quotation.lead?.contact_person_name || 'NA') %></td>
+                </tr>
+
+
+
+                <tr>
+                  <td>GST No.</td>
+                  <td><%= quotation.lead?.gst_no || 'NA' %></td>
+                </tr>
+                <tr>
+                  <td>Primary Contact</td>
+                  <td>
+                    <%= (quotation.lead?.country_code && quotation.lead?.phone_number)
+            ? `${quotation.lead.country_code} ${quotation.lead.phone_number}`
+            : 'NA' %>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Alternate Contact</td>
+                  <td>
+                    <%= (quotation.lead?.alternate_country_code && quotation.lead?.alternate_phone_number)
+            ? `${quotation.lead.alternate_country_code} ${quotation.lead.alternate_phone_number}`
+            : 'NA' %>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+          <div class="info-right">
+            <h3 class="section-heading">OTHER DETAILS</h3>
+            <table class="info-table">
+              <tbody>
+                <tr>
+                  <td>Quotation No.</td>
+                  <td><%= quotation.quotation_no || 'NA' %></td>
+                </tr>
+
+
+                <tr>
+                  <td>Production Order No.</td>
+                  <td> <%= quotation.quotation_no
+      ? `PO-${quotation.quotation_no.replace(/^QTN\//, '')}`
+      : 'NA' %></td>
+                </tr>
+
+
+                <tr>
+                  <td>Quotation Date</td>
+                  <td><%= quotation.quotation_date ? formatDate(quotation.quotation_date) : 'NA' %></td>
+                </tr>
+
+                <tr>
+                  <td>Delivery Date</td>
+                  <td><%= quotation.delivery_date ? formatDate(quotation.delivery_date) : 'NA' %></td>
+                </tr>
+
+
+                <tr>
+                  <td>Marketing Person</td>
+                  <td><%= quotation.marketing_person || 'NA' %></td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+
+
+
+
+      </section>
+
+
+      <section class="items-section">
+
+        <table class="invoice-table">
+
+          <colgroup>
+            <col style="width:4%">
+            <col style="width:28%">
+            <col style="width:8%">
+            <col style="width:5%">
+            <col style="width:6%">
+            <col style="width:7%">
+            <col style="width:5%">
+            <col style="width:7%">
+            <col style="width:9%">
+          </colgroup>
+
+          <thead>
+            <tr>
+              <th>SR.</th>
+              <th>DESCRIPTION</th>
+              <th>COLOUR</th>
+              <th>THK</th>
+              <th>UOM</th>
+              <th>LENGTH</th>
+              <th>QTY</th>
+              <th>WIDTH</th>
+              <th>WEIGHT</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <% let previousHeadingId = null; %>
+            <% let sectionCharCode = 65; %>
+            <% let currentSectionWeight = 0; %>
+            <% let currentSectionUnit = ""; %>
+
+            <% if (quotation.items && quotation.items.length > 0) { %>
+
+            <% quotation.items.forEach((item, index) => { %>
+
+            <% if (previousHeadingId !== item.quotation_item_heading_id) { %>
+
+            <% if (previousHeadingId !== null) { %>
+
+            <!-- Previous Section Subtotal -->
+            <tr class="sub-row">
+
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+
+              <td class="text-center text-uppercase">
+                SubTotal
+              </td>
+
+              <td></td>
+
+              <td class="text-end">
+                <div class="sub-total-cell">
+                  <span><%= NumberHelper.quantity(currentSectionWeight) %></span>
+                  <small><%= currentSectionUnit %></small>
+                </div>
+              </td>
+
+            </tr>
+
+            <% } %>
+
+            <!-- Category Heading -->
+            <tr class="category-row">
+
+              <td class="category-index">
+                <%= String.fromCharCode(sectionCharCode++) %>
+              </td>
+
+              <td colspan="8" class="category-title">
+                <%= item.quotationItemHeading?.quotation_heading || "-" %>
+              </td>
+
+            </tr>
+
+            <%
+          currentSectionWeight = 0;
+          currentSectionUnit = item.quotation_item_unit || "NOS";
+          previousHeadingId = item.quotation_item_heading_id;
+        %>
+
+            <% } %>
+
+            <%
+        const weight = Number(item.weight || 0);
+        currentSectionWeight += weight;
+      %>
+
+            <!-- Item -->
+            <tr>
+
+              <td><%= index + 1 %></td>
+
+              <td>
+                <div class="item-name">
+                  <%= item.product?.product_name || "-" %>
+                </div>
+
+                <div class="item-description">
+                  <%= capitalize(item.quotation_item_des) || "-" %>
+                </div>
+              </td>
+
+              <td><%= item.color?.color_name || "-" %></td>
+
+              <td><%= item.thickness?.value || "-" %></td>
+
+              <td><%= item.uom?.code || "-" %></td>
+
+              <td class="text-end">
+                <%= item.length || "-" %>
+              </td>
+
+              <td class="text-end">
+                <%= item.qty || 0 %>
+              </td>
+
+              <td class="text-end">
+                <%= item.width || "-" %>
+              </td>
+
+              <td class="text-end">
+                <%= NumberHelper.quantity(weight) %>
+              </td>
+
+            </tr>
+
+            <% }) %>
+
+            <!-- Last Section Subtotal -->
+            <tr class="sub-row">
+
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+
+              <td class="text-center text-uppercase">
+                SubTotal
+              </td>
+
+              <td></td>
+
+              <td class="text-end">
+                <div class="sub-total-cell">
+                  <span><%= NumberHelper.quantity(currentSectionWeight) %></span>
+                  <small><%= currentSectionUnit %></small>
+                </div>
+              </td>
+
+            </tr>
+
+            <% } else { %>
+
+            <tr>
+              <td colspan="9" class="text-center">
+                No quotation items found
+              </td>
+            </tr>
+
+            <% } %>
+
+          </tbody>
+        </table>
+
+      </section>
+
+
+
+    </main>
+
+  </div>
+</body>
+
+</html>

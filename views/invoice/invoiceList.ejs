@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title> Invoice List | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <link rel="shortcut icon" href="<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+  <script src="assets/js/config.js"></script>
+  <script src="demo.js"></script>
+  <link href="assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+
+  <link id="app-style" href="assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- new -->
+  <link href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
+
+
+
+</head>
+
+
+<style>
+  .lead-search {
+    position: relative;
+    width: 250px;
+  }
+
+  .lead-search i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    z-index: 2;
+  }
+
+  .lead-search select,
+  .lead-search .ts-control {
+    padding-left: 35px !important;
+  }
+</style>
+
+<body>
+
+  <div class="wrapper">
+
+
+
+    <%- include('../partials/header.ejs') %>
+
+    <%- include('../partials/navbar.ejs') %>
+
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Invoices</h4>
+          </div>
+
+
+
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Sales & Marketing</a></li>
+              <li class="breadcrumb-item active">Invoice List</li>
+            </ol>
+          </div>
+
+
+        </div>
+
+
+        <div class="row">
+          <div class="col-12">
+            <div data-table data-table-rows-per-page="8" class="card">
+              <div class="card-header border-light justify-content-between">
+
+                <div class="d-flex gap-3 align-items-center">
+
+                  <div class="app-search">
+                    <input data-table-search type="text" class="form-control" placeholder="Search Invoice...">
+                    <i class="ti ti-search app-search-icon text-muted"></i>
+                  </div>
+
+
+
+                  <form action="" method="GET" class="d-flex align-items-center gap-2">
+
+
+                    <div class="app-search mb-0">
+                      <input type="date" class="form-control" name="date_of_birth" data-provider="flatpickr" id="staffJoinDate" />
+
+                      <i class="ti ti-calendar app-search-icon text-muted"></i>
+                    </div>
+
+                    <span class="fw-semibold text-muted">To</span>
+
+                    <div class="app-search mb-0">
+                      <input type="date" class="form-control" name="date_of_birth" data-provider="flatpickr" id="staffJoinDate" />
+
+                      <i class="ti ti-calendar app-search-icon text-muted"></i>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                      <i class="ti ti-filter me-1"></i>Apply
+                    </button>
+                  </form>
+
+                </div>
+
+              </div>
+
+              <div class="table-responsive">
+
+
+                <table class="table table-custom table-centered table-select table-hover w-100 mb-0">
+                  <thead class="bg-light align-middle bg-opacity-25 thead-sm">
+                    <tr class="text-uppercase fs-xxs">
+                      <th>ID</th>
+                      <th>Invoice No</th>
+                      <th>Client</th>
+                      <th>Added By</th>
+                      <th>Grand Total</th>
+                      <th>Invoice Date</th>
+                      <th>Created Date</th>
+                      <th class="text-center">Actions</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <% if (invoices && invoices.length) { %>
+                    <% invoices.forEach((invoice, index) => { %>
+
+                    <tr>
+                      <td><%= index + 1 %></td>
+
+                      <td>
+                        <%= invoice.invoice_no || "-" %>
+                      </td>
+
+                      <td>
+                        <div class="d-flex align-items-center gap-2">
+                          <div class="avatar avatar-sm">
+                            <img src="/assets/images/company.png" alt="Company" class="img-fluid rounded-circle">
+                          </div>
+                          <h5 class="text-nowrap fs-base mb-0 lh-base">
+                            <%= invoice.lead?.lead_name || "-" %><br>
+                            <p class="text-muted fs-xs mb-0">
+                              <%= invoice.lead?.industry || "-" %> |
+
+                              <% if (invoice.lead?.phone_number) { %>
+                              <a href="https://wa.me/<%= `${invoice.lead.alternate_country_code || '91'}${invoice.lead.phone_number}`.replace(/\D/g, '') %>" target="_blank" class="text-success text-decoration-none">
+                                <i class="ri-whatsapp-fill me-1"></i>
+                                <%= invoice.lead.phone_number %>
+                              </a>
+                              <% } else { %>
+                              -
+                              <% } %>
+                            </p>
+                          </h5>
+                        </div>
+                      </td>
+
+                      <td>
+                        <div class="d-flex align-items-center gap-2">
+                          <div class="avatar avatar-sm">
+                            <img src="  <%= invoice.staff?.avatar || '/assets/images/users/avatar-1.jpg' %>" alt="Staff" class="img-fluid rounded-circle">
+                          </div>
+                          <h5 class="text-nowrap fs-base mb-0 lh-base">
+                            <%= invoice.staff
+              ? `${invoice.staff.first_name || ""} ${invoice.staff.last_name || ""}`.trim()
+              : "-" %>
+                          </h5>
+                        </div>
+                      </td>
+
+                      <td>
+                        <%= NumberHelper.indianCurrency(invoice.grand_total_amount || 0) %>
+                      </td>
+
+                      <td>
+                        <%= invoice.invoice_date ? formatDate(invoice.invoice_date) : "-" %>
+                      </td>
+
+                      <td>
+                        <%= invoice.created_at ? formatDate(invoice.created_at) : "-" %>
+                      </td>
+
+                      <td>
+                        <div class="d-flex align-items-center justify-content-center gap-1">
+                          <a href="/invoice/view/<%= invoice.id %>/<%= invoice.uuid %>" target="_blank" rel="noopener noreferrer" class="btn btn-default btn-icon btn-sm" title="View Invoice">
+                            <i class="ti ti-eye fs-lg text-info"></i>
+                          </a>
+
+                          <a href="/invoice/issued-material/<%= invoice.id %>/<%= invoice.uuid %>" target="_blank" rel="noopener noreferrer" class="btn btn-default btn-icon btn-sm" title="Issue Material">
+                            <i class="ti ti-tool fs-lg text-primary"></i>
+                          </a>
+
+                        </div>
+                      </td>
+                    </tr>
+
+                    <% }) %>
+                    <% } else { %>
+
+                    <tr>
+                      <td colspan="8" class="text-center">
+                        No invoices found
+                      </td>
+                    </tr>
+
+                    <% } %>
+                  </tbody>
+                  <tfoot>
+                    <tr class="fw-bold bg-light">
+                      <td colspan="3"></td>
+
+                      <td class="text-end">Total</td>
+
+                      <td>
+                        <%
+                const totalAmount = invoices && invoices.length
+                    ? invoices.reduce((sum, invoice) => sum + (Number(invoice.grand_total_amount) || 0), 0)
+                    : 0;
+            %>
+
+                        <%= NumberHelper.indianCurrency(totalAmount) %>
+                      </td>
+
+                      <td colspan="3"></td>
+                    </tr>
+                  </tfoot>
+                </table>
+
+
+              </div>
+              <div class="card-footer border-0">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div data-table-pagination-info="invoices"></div>
+
+                  <div data-table-pagination></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- end col -->
+        </div>
+        <!-- end row -->
+      </div>
+      <!-- container -->
+
+      <!-- Footer Start -->
+      <footer class="footer">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-6 text-center text-md-start">
+              <script>
+                document.write(new Date().getFullYear())
+              </script>
+              © Paces - By <span class="fw-bold text-decoration-underline text-uppercase text-reset fs-12">Coderthemes</span>
+            </div>
+            <div class="col-md-6">
+              <div class="d-none d-md-flex justify-content-end gap-3">
+                <a href="javascript: void(0);" class="link-reset">About</a>
+                <a href="javascript: void(0);" class="link-reset">Support</a>
+                <a href="javascript: void(0);" class="link-reset">Contact Us</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <!-- end Footer -->
+
+    </div>
+  </div>
+
+  <script src="assets/js/vendors.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/custom-table.js"></script>
+</body>
+
+
+</html>
+
+
+
+<script>
+  const leadSelect = new TomSelect('#lead_search', {
+
+    valueField: 'id',
+    labelField: 'label',
+    searchField: 'label',
+
+    maxOptions: 20,
+    loadThrottle: 300,
+    closeAfterSelect: true,
+
+    load(query, callback) {
+
+      if (query.length < 2) {
+        return callback();
+      }
+
+      fetch(`/quotation/dropdown?search=${encodeURIComponent(query)}`)
+        .then(res => res.json())
+        .then(json => callback(json))
+        .catch(() => callback());
+    },
+
+    onChange(value) {
+
+      if (!value) return;
+
+      const selected = this.options[value];
+
+      if (!selected) return;
+
+      window.location.href =
+        `/quotation/create/${selected.id}/${selected.uuid}`;
+    }
+  });
+</script>

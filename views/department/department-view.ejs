@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Departments | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <link rel="shortcut icon" href="<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
+  <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
+  <meta name="author" content="Coderthemes" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- App favicon -->
+
+  <!-- Theme Config Js -->
+  <script src="assets/js/config.js"></script>
+  <script src="demo.js"></script>
+
+  <!-- Vendor css -->
+  <link href="assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- App css -->
+  <link id="app-style" href="assets/css/app.min.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+    <%- include('../partials/header.ejs') %>
+    <%- include('../partials/navbar.ejs') %>
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Departments</h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item">
+                <a href="javascript: void(0);">HRM</a>
+              </li>
+              <li class="breadcrumb-item active">Departments</li>
+            </ol>
+          </div>
+        </div>
+        <hr style="
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #0a1018, transparent);
+    margin: 1px 0 24px;
+    opacity: .9;
+">
+
+        <div class="row">
+          <div class="col-10 mx-auto">
+            <div data-table data-table-rows-per-page="8" class="card">
+              <div class="card-header border-light justify-content-between">
+                <div class="d-flex gap-2">
+                  <div class="app-search">
+                    <input data-table-search type="text" class="form-control" placeholder="Search department..." />
+                    <i class="ti ti-search app-search-icon text-muted"></i>
+                  </div>
+
+                  <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addDepartmentModal">
+                    <i class="ti ti-plus me-1"></i>
+                    New Department
+                  </button>
+                  <button data-table-delete-selected class="btn btn-danger d-none">
+                    Delete
+                  </button>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                  <span class="me-2 fw-semibold">Filter By:</span>
+
+
+                  <form method="GET" action="/departments">
+                    <div class="app-search">
+                      <select name="status" class="form-select form-control my-1 my-md-0" onchange="this.form.submit()">
+                        <option value="">Department Status</option>
+
+                        <option value="1" <%= status == '1' ? 'selected' : '' %>>
+                          Active
+                        </option>
+
+                        <option value="0" <%= status == '0' ? 'selected' : '' %>>
+                          Inactive
+                        </option>
+                      </select>
+
+                      <i class="ti ti-arrows-shuffle app-search-icon text-muted"></i>
+                    </div>
+                  </form>
+
+                </div>
+              </div>
+
+              <div class="table-responsive">
+
+
+                <table class="table table-custom table-centered table-hover w-100 mb-0">
+                  <thead class="bg-light bg-opacity-25 thead-sm">
+                    <tr class="text-uppercase fs-xxs">
+                      <th data-table-sort>Sn.</th>
+                      <th data-table-sort>Department Code</th>
+                      <th data-table-sort>Department Name</th>
+                      <th data-table-sort>Established</th>
+                      <th data-table-sort data-column="dep-status">Status</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <% if (departments && departments.length > 0) { %>
+                    <% departments.forEach((dept, index) => { %>
+                    <tr>
+                      <td><%= index + 1 %></td>
+                      <td><%= dept.department_code %></td>
+                      <td><%= dept.department_name %></td>
+
+                      <td>
+                        <%= new Date(dept.createdAt).toLocaleDateString('en-GB') %>
+                      </td>
+
+                      <td>
+                        <% if (dept.status == 1) { %>
+                        <span class="badge bg-success-subtle text-success badge-label">
+                          Active
+                        </span>
+                        <% } else { %>
+                        <span class="badge bg-danger-subtle text-danger badge-label">
+                          Inactive
+                        </span>
+                        <% } %>
+                      </td>
+                    </tr>
+                    <% }) %>
+                    <% } else { %>
+                    <tr>
+                      <td colspan="100%" class="text-center py-5">
+                        <div class="text-muted">
+                          <i class="ti ti-database-off fs-2 d-block mb-2"></i>
+                          <strong>No data available</strong>
+                          <div class="small">No departments exist in the system yet.</div>
+                        </div>
+                      </td>
+                    </tr>
+                    <% } %>
+                  </tbody>
+                </table>
+
+
+
+
+              </div>
+
+              <div class="card-footer border-0">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div data-table-pagination-info="staffs"></div>
+
+                  <div data-table-pagination></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- end col -->
+        </div>
+
+
+        <div id="flashMessage"></div>
+
+
+
+
+      </div>
+
+
+      <%- include('../partials/footer.ejs') %>
+    </div>
+
+
+
+  </div>
+  <!-- END wrapper -->
+
+  <script src="assets/js/vendors.min.js"></script>
+
+  <!-- App js -->
+  <script src="assets/js/app.js"></script>
+
+  <!-- Custom table -->
+  <script src="assets/js/pages/custom-table.js"></script>
+
+
+
+
+
+  <script src="../../assets/js/modules/department.js"></script>
+
+
+
+</body>
+
+</html>
+
+
+
+
+<!------------------------------------------------------------------------- Insert --------------------------------------------------------------------------------------------- -->
+
+
+<div class="modal fade" id="addDepartmentModal" tabindex="-1" aria-labelledby="addDepartmentModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-md">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-semibold" id="addDepartmentModalLabel">
+          Add New Departmentd
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+
+      <form id="" action="/departments/save-department" method="POST">
+        <div class="modal-body">
+          <div class="row g-3">
+
+
+
+            <!-- Department Name -->
+            <div class="col-12">
+              <label class="form-label fw-semibold">
+                Department Name*
+              </label>
+
+
+              <input type="text" class="form-control" id="department_name" name="department_name" required>
+
+              <small id="departmentError" class="text-danger d-none"></small>
+
+            </div>
+
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="submit" id="saveDepartmentBtn" class="btn btn-primary">
+            Save Department
+          </button>
+        </div>
+      </form>
+
+      <script src="../../assets/js/modules/department.js"></script>
+    </div>
+  </div>
+</div>

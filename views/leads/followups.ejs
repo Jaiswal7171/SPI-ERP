@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+
+
+<head>
+  <meta charset="utf-8" />
+  <title>Followups & Meetings | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
+  <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
+  <meta name="author" content="Coderthemes" />
+
+
+  <!-- Theme Config Js -->
+  <script src="/assets/js/config.js"></script>
+
+  <!-- Vendor css -->
+  <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- App css -->
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+
+
+
+
+
+    <%- include('../partials/header.ejs') %>
+
+    <%- include('../partials/navbar.ejs') %>
+
+
+
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Followups & Meetings</h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="/dashboard">Dashboard</a></li>
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Sales & Marketing</a></li>
+              <li class="breadcrumb-item active">Followups</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12">
+            <div data-table data-table-rows-per-page="8" class="card">
+              <div class="card-header border-light justify-content-between">
+
+                <div class="d-flex align-items-center gap-2">
+
+                  <span class="me-2 fw-semibold">Filter By:</span>
+
+
+
+                  <form action="/leads/followups" method="GET" class="d-flex align-items-center gap-2">
+
+
+                    <!-- Followup Status -->
+                    <div class="app-search mb-0">
+
+                      <select name="status" class="form-select form-control">
+
+                        <option value="">
+                          Status
+                        </option>
+
+                        <option value="completed" <%= filters.status === "completed" ? "selected" : "" %>>
+                          Completed
+                        </option>
+
+                        <option value="canceled" <%= filters.status === "canceled" ? "selected" : "" %>>
+                          Canceled
+                        </option>
+
+                        <option value="converted_to_client" <%= filters.status === "converted_to_client" ? "selected" : "" %>>
+                          Converted
+                        </option>
+
+                        <option value="not_interested" <%= filters.status === "not_interested" ? "selected" : "" %>>
+                          Not Interested
+                        </option>
+
+                        <option value="pending" <%= filters.status === "pending" ? "selected" : "" %>>
+                          Pending
+                        </option>
+
+                      </select>
+
+                      <i class="ti ti-arrows-shuffle app-search-icon text-muted"></i>
+
+                    </div>
+
+
+
+                    <!-- Followup Mode -->
+                    <div class="app-search mb-0">
+
+                      <select name="followup_mode" class="form-select form-control">
+
+                        <option value="">
+                          Mode
+                        </option>
+
+                        <option value="call" <%= filters.followup_mode === "call" ? "selected" : "" %>>
+                          Call
+                        </option>
+
+
+                        <option value="ftf" <%= filters.followup_mode === "ftf" ? "selected" : "" %>>
+                          Face To Face
+                        </option>
+
+                      </select>
+
+                      <i class="ti ti-phone app-search-icon text-muted"></i>
+
+                    </div>
+
+
+
+                    <!-- Start Date -->
+                    <div class="app-search mb-0">
+
+                      <input type="text" id="start_date" name="start_date" class="form-control" placeholder="Start Date" value="<%= filters.start_date || '' %>" autocomplete="off">
+
+                      <i class="ti ti-calendar app-search-icon text-muted"></i>
+
+                    </div>
+
+
+
+                    <span class="fw-semibold text-muted">
+                      To
+                    </span>
+
+
+
+                    <!-- End Date -->
+                    <div class="app-search mb-0">
+
+                      <input type="text" id="end_date" name="end_date" class="form-control" placeholder="End Date" value="<%= filters.end_date || '' %>" autocomplete="off">
+
+                      <i class="ti ti-calendar app-search-icon text-muted"></i>
+
+                    </div>
+
+
+
+                    <button type="submit" class="btn btn-primary">
+                      <i class="ti ti-filter me-1"></i>
+                      Apply
+                    </button>
+
+
+                    <a href="/leads/followups" class="btn btn-light">
+                      <i class="ti ti-refresh me-1"></i>
+                      Reset
+                    </a>
+
+
+                  </form>
+
+                </div>
+
+
+
+
+              </div>
+
+
+              <% if (filters.start_date || filters.end_date || filters.status || filters.followup_mode) { %>
+
+              <div class="alert alert-primary d-flex justify-content-between align-items-center py-2 px-3 mb-3">
+
+                <div>
+                  <i class="ti ti-filter me-1"></i>
+
+                  Showing
+                  <strong><%= filteredRecords %></strong>
+                  record(s)
+
+                  <% if (filters.status) { %>
+                  | Status:
+                  <strong>
+                    <%= capitalize(filters.status.replace(/_/g, " ")) %>
+                  </strong>
+                  <% } %>
+
+                  <% if (filters.followup_mode) { %>
+                  | Mode:
+                  <strong>
+                    <%= capitalize(filters.followup_mode.replace(/_/g, " ")) %>
+                  </strong>
+                  <% } %>
+
+                  <% if (filters.start_date && filters.end_date) { %>
+                  | Base On Followup Date:
+                  <strong>
+                    <%= formatDate(filters.start_date) %> -
+                    <%= formatDate(filters.end_date) %>
+                  </strong>
+
+                  <% } else if (filters.start_date) { %>
+
+                  | From:
+                  <strong>
+                    <%= formatDate(filters.start_date) %>
+                  </strong>
+
+                  <% } else if (filters.end_date) { %>
+
+                  | Until:
+                  <strong>
+                    <%= formatDate(filters.end_date) %>
+                  </strong>
+
+                  <% } %>
+
+                </div>
+
+
+                <a href="/leads/followups" class="btn btn-sm btn-outline-danger">
+                  <i class="ti ti-x me-1"></i>
+                  Clear Filters
+                </a>
+
+              </div>
+
+              <% } %>
+
+
+              <div class="card-body p-0">
+                <div class="table-responsive">
+
+
+                  <table class="table table-custom table-centered table-select table-hover w-100 mb-0">
+                    <thead class="bg-light align-middle bg-opacity-25 thead-sm text-nowrap">
+                      <tr class="text-uppercase fs-xxs">
+                        <th data-table-sort>Sr no </th>
+                        <th>Lead Name</th>
+                        <th>Title</th>
+                        <th data-table-sort data-column="budget">Followup Mode</th>
+                        <th data-table-sort>FollowUp Date</th>
+                        <th data-table-sort>CreateDate</th>
+                        <th data-table-sort>Updated Date</th>
+                        <th data-table-sort data-column="status">Status</th>
+
+                        <th class="text-center" style="width: 1%">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody class="text-nowrap">
+                      <% if (followups && followups.length) { %>
+                      <% followups.forEach((followup, index) => { %>
+                      <tr>
+                        <!-- Sr No -->
+                        <td class="ps-3">
+                          <%= index + 1 %>
+                        </td>
+
+                        <!-- Lead Name -->
+                        <td>
+                          <div class="fw-medium">
+                            <%= capitalize(followup.lead?.lead_name || "-") %>
+                          </div>
+
+                          <% if (role === "SUPER_ADMIN") { %>
+                          <div class="small text-danger fw-semibold mt-1">
+                            Added By:
+                            <%= followup.lead?.creator
+        ? `${followup.lead.creator.first_name} ${followup.lead.creator.last_name}`
+        : "-" %>
+                          </div>
+                          <% } %>
+                        </td>
+                        <!-- Title -->
+                        <td>
+                          <div class="table-scroll-cell">
+                            <%= capitalize(followup.title || "-") %>
+                          </div>
+                        </td>
+
+                        <!-- Followup Mode -->
+                        <td>
+                          <span class="badge badge-label text-bg-light">
+                            <% if (followup.followup_mode?.toLowerCase() === "ftf") { %>
+                            Face To Face
+                            <% } else if (followup.followup_mode?.toLowerCase() === "call") { %>
+                            Call
+                            <% } else if (followup.followup_mode?.toLowerCase() === "meeting") { %>
+                            Meeting
+                            <% } else { %>
+                            <%= capitalize(followup.followup_mode || "-") %>
+                            <% } %>
+                          </span>
+                        </td>
+
+                        <!-- Followup Date -->
+                        <td>
+                          <%= followup.followup_date ? formatDate(followup.followup_date) : "-" %>
+                        </td>
+
+                        <!-- Created Date -->
+                        <!-- Created Date -->
+                        <td>
+                          <%= followup.created_at ? formatDate(followup.created_at) : "-" %>
+                        </td>
+
+                        <!-- Updated Date -->
+                        <td>
+                          <%= followup.status === "completed" && followup.updated_at
+      ? formatDate(followup.updated_at)
+      : "NA" %>
+                        </td>
+                        <!-- Status -->
+                        <td>
+                          <form action="/leads/followups/update-status" method="POST" class="m-0">
+                            <input type="hidden" name="id" value="<%= followup.id %>">
+
+                            <select name="status" onchange="if(confirm('Are you sure you want to change the follow-up status to ' + this.options[this.selectedIndex].text + '?')){this.form.submit();}else{this.value='<%= followup.status %>';}" class="form-select form-select-sm border-0 rounded-pill fw-semibold px-3 py-1 shadow-sm" style="
+    cursor:pointer;
+    width:auto;
+    font-size:.85rem;
+    background-color:<%= followup.status === 'pending' ? '#fffbeb' : followup.status === 'completed' ? '#e6f4ea' : followup.status === 'canceled' ? '#fde8e8' : followup.status === 'not_interested' ? '#eef2ff' : '#f3f4f6' %>;
+    color:<%= followup.status === 'pending' ? '#b45309' : followup.status === 'completed' ? '#137333' : followup.status === 'canceled' ? '#c5221f' : followup.status === 'not_interested' ? '#4338ca' : '#4b5563' %>;
+  ">
+                              <option value="pending" <%= followup.status === "pending" ? "selected" : "" %>>
+                                Pending
+                              </option>
+
+                              <option value="completed" <%= followup.status === "completed" ? "selected" : "" %>>
+                                Completed
+                              </option>
+
+                              <option value="canceled" <%= followup.status === "canceled" ? "selected" : "" %>>
+                                Canceled
+                              </option>
+
+                              <option value="not_interested" <%= followup.status === "not_interested" ? "selected" : "" %>>
+                                Not Interested
+                              </option>
+                            </select>
+                          </form>
+                        </td>
+
+                        <!-- Actions -->
+                        <td>
+                          <div class="d-flex align-items-center justify-content-center gap-1">
+
+                            <a href="/leads/profile/<%= followup.lead.id %>/<%= followup.lead.uuid %>" class="btn btn-primary btn-icon btn-sm rounded" title="View Follow-up">
+                              <i class="ti ti-eye fs-lg"></i>
+                            </a>
+
+                            <form action="/leads/followups/delete/<%= followup.id %>" method="POST" class="d-inline">
+                              <button type="submit" class="btn btn-danger btn-icon btn-sm rounded" title="Delete Follow-up" onclick="return confirm('Are you sure you want to delete this follow-up?')">
+                                <i class="ti ti-trash fs-lg"></i>
+                              </button>
+                            </form>
+
+                          </div>
+                        </td>
+                      </tr>
+                      <% }) %>
+                      <% } else { %>
+                      <tr>
+                        <td colspan="9" class="text-center py-4">
+                          No follow-up meetings found.
+                        </td>
+                      </tr>
+                      <% } %>
+                    </tbody>
+
+
+                  </table>
+
+
+
+                </div>
+                <!-- end table-respo.-->
+              </div>
+              <!-- end card-body-->
+
+              <div class="card-footer border-0">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div data-table-pagination-info="Campaigns"></div>
+                  <div data-table-pagination></div>
+                </div>
+              </div>
+            </div>
+            <!-- end card-->
+          </div>
+          <!-- end col-->
+        </div>
+        <!-- end row-->
+
+
+      </div>
+
+
+      <%- include('../partials/footer.ejs') %>
+
+
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- End of Main Content -->
+    <!-- ============================================================== -->
+  </div>
+
+  <script src="/assets/js/vendors.min.js"></script>
+
+  <!-- App js -->
+  <script src="/assets/js/app.js"></script>
+
+
+  <!-- Custom table -->
+  <script src="/assets/js/pages/custom-table.js"></script>
+</body>
+
+<!-- Mirrored from coderthemes.com/paces/bootstrap/apps-crm-campaign.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:33:24 GMT -->
+
+</html>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+
+    const endPicker = flatpickr("#end_date", {
+      dateFormat: "Y-m-d"
+    });
+
+    flatpickr("#start_date", {
+      dateFormat: "Y-m-d",
+      onChange: function(selectedDates, dateStr) {
+
+        endPicker.set("minDate", dateStr);
+
+        if (endPicker.input.value && endPicker.input.value < dateStr) {
+          endPicker.clear();
+        }
+      }
+    });
+
+  });
+</script>

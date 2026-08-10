@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Invoice View | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assests/js/demo.js"></script>
+  <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+  <link rel="stylesheet" href="/assets/css/invoicetable.css">
+
+</head>
+
+
+
+<body>
+  <div class="wrapper">
+
+    <%- include('../partials/header.ejs') %>
+    <%- include('../partials/navbar.ejs') %>
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Invoice Details
+
+
+
+              &nbsp;&nbsp;
+
+
+              |&nbsp;&nbsp;
+
+              <!-- 
+              <a href="/invoice/downloadpdf/<%= invoice.id %>/<%= invoice.uuid %>" class="btn btn-sm shadow-sm px-3 py-1" style="font-size:0.85rem; border-radius:6px; background:#dbeafe; color:#1e40af; border:1px solid #93c5fd;">
+                <i class="bi bi-download me-1"></i> Download
+              </a>
+
+              <a href="/order-processing/all" class="btn btn-sm shadow-sm px-3 py-1" style="font-size:0.85rem; border-radius:6px; background:#dcfce7; color:#166534; border:1px solid #86efac;">
+                <i class="bi bi-list me-1"></i> View All
+              </a>
+ -->
+
+
+
+            </h4>
+          </div>
+
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Paces</a></li>
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Apps</a></li>
+              <li class="breadcrumb-item active">Invoice Details</li>
+            </ol>
+          </div>
+
+        </div>
+
+        <hr style="
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #0a1018, transparent);
+    margin: 1px 0 24px;
+    opacity: .9;
+">
+
+
+
+
+
+        <div class="container-xxl" id="pdf-content">
+          <div class="row justify-content-center">
+            <div class="col-xxl-11">
+
+              <div class="card invoice-card border-0">
+                <div class="card-body px-4 py-4">
+
+                  <div class="invoice-header">
+                    <img src="../../../assets/images/invoiceHeaders/header.jpeg" alt="SAI PRIME Invoice Header">
+                  </div>
+
+                  <div class="tax-invoice-title">
+                    <h1>Tax Invoice</h1>
+                  </div>
+
+
+                  <div class="row g-0 mb-3 inv-meta-grid">
+
+                    <div class="col-6 col-md-3 meta-cell">
+                      <div class="meta-lbl">Invoice No.</div>
+                      <div class="meta-val">
+                        <%= invoice?.invoice_no || '-' %>
+                      </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 meta-cell">
+                      <div class="meta-lbl">Invoice Date</div>
+                      <div class="meta-val">
+                        <%= invoice?.invoice_date ? formatDate(invoice.invoice_date) : '-' %>
+                      </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 meta-cell">
+                      <div class="meta-lbl">E-Way Bill No.</div>
+                      <div class="meta-val">
+                        <%= invoice?.eway_bill_no || '-' %>
+                      </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 meta-cell no-right">
+                      <div class="meta-lbl">Mode / Terms of Payment</div>
+                      <div class="meta-val">
+                        <%= capitalize(invoice?.payment_terms || '-') %>
+                      </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 meta-cell">
+                      <div class="meta-lbl">Delivery Note</div>
+                      <div class="meta-val">
+                        <%= capitalize(invoice?.delivery_note || '-') %>
+                      </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 meta-cell">
+                      <div class="meta-lbl">Reference No.</div>
+                      <div class="meta-val">
+                        <%= invoice?.reference_no || '-' %>
+                      </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 meta-cell">
+                      <div class="meta-lbl">Other References</div>
+                      <div class="meta-val">
+                        <%= capitalize(invoice?.other_references || '-') %>
+                      </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 meta-cell no-right">
+                      <div class="meta-lbl">Buyer's Order No.</div>
+                      <div class="meta-val">
+                        <%= invoice?.buyers_order_no || '-' %>
+                      </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 meta-cell">
+                      <div class="meta-lbl">Buyer's Order Date</div>
+                      <div class="meta-val">
+                        <%= invoice?.buyers_order_date ? formatDate(invoice.buyers_order_date) : '-' %>
+                      </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 meta-cell">
+                      <div class="meta-lbl">Dispatch Doc No.</div>
+                      <div class="meta-val">
+                        <%= invoice?.dispatch_doc_no || '-' %>
+                      </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 meta-cell">
+                      <div class="meta-lbl">Dispatched Through</div>
+                      <div class="meta-val">
+                        <%= capitalize(invoice?.dispatched_through || '-') %>
+                      </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 meta-cell no-right">
+                      <div class="meta-lbl">Motor Vehicle No.</div>
+                      <div class="meta-val">
+                        <%= invoice?.motor_vehicle_no || '-' %>
+                      </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 meta-cell no-bottom">
+                      <div class="meta-lbl">Bill Of Lading No.</div>
+                      <div class="meta-val">
+                        <%= invoice?.bill_of_lading_no || '-' %>
+                      </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 meta-cell no-bottom">
+                      <div class="meta-lbl">Delivery Note Date</div>
+                      <div class="meta-val">
+                        <%= invoice?.delivery_note_date ? formatDate(invoice.delivery_note_date) : '-' %>
+                      </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 meta-cell no-bottom">
+                      <div class="meta-lbl">GSTIN</div>
+                      <div class="meta-val">
+                        <%= invoice?.gstin || '-' %>
+                      </div>
+                    </div>
+
+                    <div class="col-6 col-md-3 meta-cell no-right no-bottom">
+                      <div class="meta-lbl">Transport Charges</div>
+                      <div class="meta-val">
+                        ₹ <%= Number(invoice?.transport_charges || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 }) %>
+                      </div>
+                    </div>
+
+                  </div>
+
+
+                  <div class="row g-2 mb-3">
+
+                    <!-- Consignee (Ship To) -->
+                    <div class="col-md-6">
+                      <div class="addr-box h-100">
+
+                        <div class="addr-title">Buyer (Bill To)</div>
+
+
+                        <div class="addr-name">
+                          <%= capitalize(invoice?.lead?.lead_name || '-') %>
+                        </div>
+
+                        <div class="addr-text">
+                          <%= capitalize(invoice?.lead?.address || '-') %>
+                        </div>
+
+                        <div class="addr-text">
+                          <strong>GST / UIN No :</strong>
+                          <%= invoice?.lead?.gst_no || '-' %>
+                        </div>
+
+                        <div class="addr-text">
+                          <strong>State:</strong>
+                          <%= capitalize(invoice?.lead?.state || '-') %>
+
+                          &nbsp;|&nbsp;
+
+                          <strong>City:</strong>
+                          <%= capitalize(invoice?.lead?.city || '-') %>
+
+                          &nbsp;|&nbsp;
+
+                          <strong>Code:</strong>
+                          <%= invoice?.lead?.state_code || '-' %>
+                        </div>
+                      </div>
+                    </div>
+
+
+                    <div class="col-md-6">
+                      <div class="addr-box h-100">
+                        <div class="addr-title">Consignee (Ship To)</div>
+
+                        <div class="addr-name">
+                          <%= capitalize(invoice?.buyer_lead_name || invoice?.lead?.lead_name || '-') %>
+                        </div>
+
+                        <div class="addr-text">
+                          <%= capitalize(invoice?.buyer_address || invoice?.lead?.address || '-') %>
+                        </div>
+
+                        <div class="addr-text">
+                          <strong>GST / UIN No :</strong>
+                          <%= invoice?.lead?.gst_no || '-' %>
+                        </div>
+
+                        <div class="addr-text">
+                          <strong>State:</strong>
+                          <%= capitalize(invoice?.lead?.state || '-') %>
+
+                          &nbsp;|&nbsp;
+
+                          <strong>City:</strong>
+                          <%= capitalize(invoice?.lead?.city || '-') %>
+
+                          &nbsp;|&nbsp;
+
+                          <strong>Code:</strong>
+                          <%= invoice?.lead?.state_code || '-' %>
+                        </div>
+                      </div>
+
+                    </div>
+
+
+
+                    <div class="tbl-wrap table-responsive mb-3">
+                      <table class="table table-bordered inv-table">
+                        <thead>
+                          <tr>
+                            <th style="width:50px;">Sr No.</th>
+                            <th class="text-start">Description of Goods and Services</th>
+                            <th style="width:100px;">HSN/SAC</th>
+                            <th style="width:100px;">Qty</th>
+                            <th style="width:120px;">Rate</th>
+                            <th style="width:80px;">Per</th>
+                            <th class="text-end" style="width:150px;">Amount</th>
+                          </tr>
+                        </thead>
+
+                        <tbody>
+
+                          <% invoice.items.forEach((item, index) => { %>
+
+                          <tr>
+                            <td class="text-center">
+                              <%= index + 1 %>
+                            </td>
+
+                            <td class="text-start">
+                              <%= item?.quotationItemHeading?.quotation_heading
+                        ? capitalize(String(item.quotationItemHeading.quotation_heading))
+                        : "-" %>
+                            </td>
+
+                            <td class="text-center">
+                              <%= item.quotationItemHeading?.hsn_sac_code || "-" %>
+                            </td>
+
+                            <td class="text-end">
+                              <%= NumberHelper.quantity(item.total_qty || 0) %>
+                              <b><%= item.quotation_item_unit || "-" %></b>
+                            </td>
+
+                            <td class="text-end">
+                              <%= NumberHelper.indianNumber(item.rate || 0) %>
+                            </td>
+
+                            <td class="text-center">
+                              <%= item.quotation_item_unit || "-" %>
+                            </td>
+
+                            <td class="text-end">
+                              <%= NumberHelper.indianNumber(item.total_amount || 0) %>
+                            </td>
+                          </tr>
+
+                          <% }) %>
+
+                          <!-- Goods Total -->
+                          <tr class="fw-bold" style="background:#f5f5f5;">
+                            <td colspan="6" class="text-end">
+                              Total
+                            </td>
+                            <td class="text-end">
+                              <%= NumberHelper.indianNumber(invoice.total_amount || 0) %>
+                            </td>
+                          </tr>
+
+                          <!-- Transportation -->
+                          <tr>
+                            <td colspan="5" class="text-end">
+                              Transportation Charges
+                            </td>
+
+                            <td class="text-center">
+                              996511
+                            </td>
+
+                            <td class="text-end">
+                              <%= NumberHelper.indianNumber(invoice.transport_charges || 0) %>
+                            </td>
+                          </tr>
+
+                          <% if(invoice.gst_mode === "intra"){ %>
+
+                          <tr>
+                            <td colspan="5" class="text-end">
+                              Output CGST @ 9%
+                            </td>
+
+                            <td class="text-center">
+                              9%
+                            </td>
+
+                            <td class="text-end">
+                              <%= NumberHelper.indianNumber(invoice.items[0]?.cgst_total_amount || 0) %>
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td colspan="5" class="text-end">
+                              Output SGST @ 9%
+                            </td>
+
+                            <td class="text-center">
+                              9%
+                            </td>
+
+                            <td class="text-end">
+                              <%= NumberHelper.indianNumber(invoice.items[0]?.sgst_total_amount || 0) %>
+                            </td>
+                          </tr>
+
+                          <% } else if(invoice.gst_mode === "inter"){ %>
+
+                          <tr>
+                            <td colspan="5" class="text-end">
+                              Output IGST @ 18%
+                            </td>
+
+                            <td class="text-center">
+                              18%
+                            </td>
+
+                            <td class="text-end">
+                              <%= NumberHelper.indianNumber(invoice.items[0]?.igst_total_amount || 0) %>
+                            </td>
+                          </tr>
+
+                          <% } %>
+
+                          <!-- Grand Total -->
+                          <tr class="fw-bold" style="background:#e9ecef;">
+                            <td colspan="6" class="text-end">
+                              Grand Total
+                            </td>
+
+                            <td class="text-end">
+                              <%= NumberHelper.indianCurrency(invoice.grand_total_amount) %>
+                            </td>
+                          </tr>
+
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="amt-words-box mb-3" style="border:1px solid #dcdcdc;padding:10px 12px;">
+                      <div style="display:flex;justify-content:space-between;align-items:flex-start;width:100%;">
+
+                        <!-- Left Label -->
+                        <div style="white-space:nowrap;font-weight:500;">
+                          Tax Amount (in words):
+                        </div>
+
+                        <!-- Right Amount -->
+                        <div style="flex:1;text-align:right;padding-left:20px;">
+                          <span style="font-weight:600;">
+                            <%= NumberToWordHelper.amountInWords(invoice.grand_total_amount) %>
+                          </span>
+                        </div>
+
+                      </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+
+                      <div class="col-md-8">
+
+                        <div class="declaration-box h-100">
+
+                          <div class="decl-title">
+                            Declaration
+                          </div>
+
+                          We declare that this invoice shows the actual price of the goods
+                          described and that all particulars are true and correct.
+
+                        </div>
+
+                      </div>
+
+                      <div class="col-md-4">
+
+                        <div class="sign-box h-100 d-flex flex-column justify-content-between">
+
+                          <div class="text-muted" style="font-size:11px;">
+                            Authorised Signatory
+                          </div>
+
+                          <div class="sign-title">
+                            for SAI PRIME INDUSTRIES
+                          </div>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                    <!-- Footer -->
+
+                    <div class="footer-section row g-0 mb-4 mt-3">
+
+                      <div class="col-md-6 p-3 border-end">
+
+                        <div class="fw-bold mb-2 text-uppercase" style="font-size:11px;letter-spacing:.8px;color:#6c757d;">
+                          A) Terms & Conditions
+                        </div>
+
+                        <ul class="mb-0 text-muted">
+                          <li>Transport Extra.</li>
+                          <li>Payment: 50% Advance, 50% at the time of delivery.</li>
+                          <li>Rate valid for Two Days.</li>
+                          <li>Material to be taken within Two days of production; else debit charge applies.</li>
+                          <li>Transport in customer scope. Damage in transit is not our responsibility.</li>
+                        </ul>
+
+                      </div>
+
+                      <div class="col-md-6 p-3">
+
+                        <div class="fw-bold mb-2 text-uppercase" style="font-size:11px;letter-spacing:.8px;color:#6c757d;">
+                          B) Account Details
+                        </div>
+
+                        <div class="row g-1" style="font-size:12.5px;">
+
+                          <div class="col-4 text-muted">Name:</div>
+                          <div class="col-8 fw-semibold text-dark">
+                            SAI PRIME INDUSTRIES
+                          </div>
+
+                          <div class="col-4 text-muted">Bank:</div>
+                          <div class="col-8 fw-semibold text-dark">
+                            ICICI BANK
+                          </div>
+
+                          <div class="col-4 text-muted">A/C No:</div>
+                          <div class="col-8 fw-semibold text-dark">
+                            777705929090
+                          </div>
+
+                          <div class="col-4 text-muted">IFSC:</div>
+                          <div class="col-8 fw-semibold text-dark">
+                            ICIC0005599
+                          </div>
+
+                          <div class="col-4 text-muted">Branch:</div>
+                          <div class="col-8 fw-semibold text-dark">
+                            ICICI Bank Nighoje Branch
+                          </div>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                    <div class="mt-2 pt-2 border-top">
+                      <p class="fw-semibold mb-1">Thank you for your business!</p>
+                      <p class="text-muted mb-0" style="font-size:11px;font-style:italic;">Authorized Signature — Sai Prime Industries</p>
+                    </div>
+
+                    <div class="invoice-header">
+                      <img src="../../../assets/images/invoiceHeaders/footer.jpeg" alt="SAI PRIME Invoice Header">
+                    </div>
+
+                  </div>
+                </div>
+
+
+              </div>
+
+
+
+
+            </div>
+
+
+          </div>
+
+
+
+        </div>
+
+
+        <%- include('../partials/footer.ejs') %>
+      </div>
+    </div>
+    <script src="/assets/js/vendors.min.js"></script>
+    <script src="/assets/js/app.js"></script>
+</body>
+
+</html>

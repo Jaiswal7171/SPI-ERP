@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Invoice View | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+  <link rel="stylesheet" href="http://localhost:4000/assets/css/invoicepdf.css" />
+</head>
+
+<body>
+
+  <div class="wrapper">
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="container-xxl" id="pdf-content">
+
+          <div class="invoice-card">
+            <div class="card-body">
+
+              <div class="invoice-header">
+                <img src="http://localhost:4000/assets/images/invoiceHeaders/header.jpeg" alt="Sai Prime Industries Header">
+              </div>
+
+              <div class="tax-invoice-title">
+                <h1>TAX INVOICE</h1>
+              </div>
+
+              <div class="inv-meta-grid">
+
+                <div class="meta-cell">
+                  <div class="meta-lbl">Invoice No.</div>
+                  <div class="meta-val">INV-2026-0001</div>
+                </div>
+
+                <div class="meta-cell">
+                  <div class="meta-lbl">Invoice Date</div>
+                  <div class="meta-val">02-Aug-2026</div>
+                </div>
+
+                <div class="meta-cell">
+                  <div class="meta-lbl">E-Way Bill No.</div>
+                  <div class="meta-val">181234567890</div>
+                </div>
+
+                <div class="meta-cell">
+                  <div class="meta-lbl">Mode / Terms of Payment</div>
+                  <div class="meta-val">30 Days Credit</div>
+                </div>
+
+                <div class="meta-cell">
+                  <div class="meta-lbl">Delivery Note</div>
+                  <div class="meta-val">DN-2026-0015</div>
+                </div>
+
+                <div class="meta-cell">
+                  <div class="meta-lbl">Reference No.</div>
+                  <div class="meta-val">REF-45896</div>
+                </div>
+
+                <div class="meta-cell">
+                  <div class="meta-lbl">Other References</div>
+                  <div class="meta-val">PO Reference</div>
+                </div>
+
+                <div class="meta-cell">
+                  <div class="meta-lbl">Buyer's Order No.</div>
+                  <div class="meta-val">PO-2026-1045</div>
+                </div>
+
+                <div class="meta-cell">
+                  <div class="meta-lbl">Buyer's Order Date</div>
+                  <div class="meta-val">31-Jul-2026</div>
+                </div>
+
+                <div class="meta-cell">
+                  <div class="meta-lbl">Dispatch Doc No.</div>
+                  <div class="meta-val">DC-2026-0123</div>
+                </div>
+
+                <div class="meta-cell">
+                  <div class="meta-lbl">Dispatched Through</div>
+                  <div class="meta-val">Road Transport</div>
+                </div>
+
+                <div class="meta-cell">
+                  <div class="meta-lbl">Motor Vehicle No.</div>
+                  <div class="meta-val">MH15AB1234</div>
+                </div>
+
+                <div class="meta-cell">
+                  <div class="meta-lbl">Bill Of Lading No.</div>
+                  <div class="meta-val">BL-2026-0089</div>
+                </div>
+
+                <div class="meta-cell">
+                  <div class="meta-lbl">Delivery Note Date</div>
+                  <div class="meta-val">02-Aug-2026</div>
+                </div>
+
+                <div class="meta-cell">
+                  <div class="meta-lbl">GSTIN</div>
+                  <div class="meta-val">27ABCDE1234F1Z5</div>
+                </div>
+
+                <div class="meta-cell">
+                  <div class="meta-lbl">Transport Charges</div>
+                  <div class="meta-val">₹ 2,500.00</div>
+                </div>
+
+              </div>
+
+              <div class="address-section">
+
+                <div class="row g-3">
+
+                  <div class="col-6">
+
+                    <div class="addr-box">
+
+                      <div class="addr-title">Buyer (Bill To)</div>
+
+                      <div class="addr-name">
+                        ABC Industries Pvt. Ltd.
+                      </div>
+
+                      <div class="addr-text">
+                        Plot No.25, MIDC Industrial Area,<br>
+                        Nashik, Maharashtra - 422010
+                      </div>
+
+                      <div class="addr-text">
+                        <strong>GST / UIN :</strong> 27ABCDE1234F1Z5
+                      </div>
+
+                      <div class="addr-text">
+                        <strong>State :</strong> Maharashtra
+                      </div>
+
+                      <div class="addr-text">
+                        <strong>Code :</strong> 27
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                  <div class="col-6">
+
+                    <div class="addr-box">
+
+                      <div class="addr-title">Consignee (Ship To)</div>
+
+                      <div class="addr-name">
+                        ABC Industries Pvt. Ltd.
+                      </div>
+
+                      <div class="addr-text">
+                        Plot No.25, MIDC Industrial Area,<br>
+                        Nashik, Maharashtra - 422010
+                      </div>
+
+                      <div class="addr-text">
+                        <strong>GST / UIN :</strong> 27ABCDE1234F1Z5
+                      </div>
+
+                      <div class="addr-text">
+                        <strong>State :</strong> Maharashtra
+                      </div>
+
+                      <div class="addr-text">
+                        <strong>Code :</strong> 27
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="tbl-wrap">
+
+                <table class="inv-table">
+
+                  <thead>
+
+                    <tr>
+
+                      <th style="width:45px;">Sr.</th>
+
+                      <th>Description of Goods & Services</th>
+
+                      <th style="width:90px;">HSN/SAC</th>
+
+                      <th style="width:80px;">Qty</th>
+
+                      <th style="width:90px;">Rate</th>
+
+                      <th style="width:70px;">Per</th>
+
+                      <th style="width:130px;">Amount</th>
+
+                    </tr>
+
+                  </thead>
+
+                  <tbody>
+
+                    <tr>
+
+                      <td class="text-center">1</td>
+
+                      <td>
+                        Colour Coated Roofing Sheet 0.50 mm
+                      </td>
+
+                      <td class="text-center">
+                        72104900
+                      </td>
+
+                      <td class="text-end">
+                        150.000
+                      </td>
+
+                      <td class="text-end">
+                        ₹95.00
+                      </td>
+
+                      <td class="text-center">
+                        Sq.Ft
+                      </td>
+
+                      <td class="text-end">
+                        ₹14,250.00
+                      </td>
+
+                    </tr>
+
+                    <tr>
+
+                      <td class="text-center">
+                        2
+                      </td>
+
+                      <td>
+                        Z Purlin 200 x 70 x 20 x 2 mm
+                      </td>
+
+                      <td class="text-center">
+                        73089090
+                      </td>
+
+                      <td class="text-end">
+                        250.000
+                      </td>
+
+                      <td class="text-end">
+                        ₹78.00
+                      </td>
+
+                      <td class="text-center">
+                        Kg
+                      </td>
+
+                      <td class="text-end">
+                        ₹19,500.00
+                      </td>
+
+                    </tr>
+                    <tr>
+
+                      <td colspan="6" class="text-end">
+                        Total
+                      </td>
+
+                      <td class="text-end">
+                        ₹33,750.00
+                      </td>
+
+                    </tr>
+
+                    <tr>
+
+                      <td colspan="5" class="text-end">
+                        Transportation Charges
+                      </td>
+
+                      <td class="text-center">
+                        996511
+                      </td>
+
+                      <td class="text-end">
+                        ₹2,500.00
+                      </td>
+
+                    </tr>
+
+                    <tr>
+
+                      <td colspan="5" class="text-end">
+                        Output CGST @ 9%
+                      </td>
+
+                      <td class="text-center">
+                        9%
+                      </td>
+
+                      <td class="text-end">
+                        ₹3,262.50
+                      </td>
+
+                    </tr>
+
+                    <tr>
+
+                      <td colspan="5" class="text-end">
+                        Output SGST @ 9%
+                      </td>
+
+                      <td class="text-center">
+                        9%
+                      </td>
+
+                      <td class="text-end">
+                        ₹3,262.50
+                      </td>
+
+                    </tr>
+
+                    <tr class="grand-total-row">
+
+                      <td colspan="6" class="text-end">
+                        Grand Total
+                      </td>
+
+                      <td class="text-end">
+                        ₹42,775.00
+                      </td>
+
+                    </tr>
+
+                  </tbody>
+
+                </table>
+
+              </div>
+
+              <div class="amt-words-box">
+
+                <div class="amt-words-wrapper">
+
+                  <div class="amt-words-label">
+                    Amount (in words)
+                  </div>
+
+                  <div class="amt-words-text">
+                    Rupees Forty Two Thousand Seven Hundred Seventy Five Only
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="row g-3">
+
+                <div class="col-6">
+
+                  <div class="bank-box">
+
+                    <div class="section-title">
+                      Bank Details
+                    </div>
+
+                    <table>
+
+                      <tr>
+                        <td>Bank Name</td>
+                        <td>State Bank of India</td>
+                      </tr>
+
+                      <tr>
+                        <td>Account No.</td>
+                        <td>123456789012345</td>
+                      </tr>
+
+                      <tr>
+                        <td>IFSC Code</td>
+                        <td>SBIN0000123</td>
+                      </tr>
+
+                      <tr>
+                        <td>Branch</td>
+                        <td>Nashik</td>
+                      </tr>
+
+                      <tr>
+                        <td>Account Type</td>
+                        <td>Current Account</td>
+                      </tr>
+
+                    </table>
+
+                  </div>
+
+                </div>
+
+                <div class="col-6">
+
+                  <div class="gst-summary-box">
+
+                    <div class="section-title">
+                      GST Summary
+                    </div>
+
+                    <table>
+
+                      <thead>
+
+                        <tr>
+
+                          <th>Tax</th>
+
+                          <th>Rate</th>
+
+                          <th>Amount</th>
+
+                        </tr>
+
+                      </thead>
+
+                      <tbody>
+
+                        <tr>
+
+                          <td>CGST</td>
+
+                          <td>9%</td>
+
+                          <td class="text-end">
+                            ₹3,262.50
+                          </td>
+
+                        </tr>
+
+                        <tr>
+
+                          <td>SGST</td>
+
+                          <td>9%</td>
+
+                          <td class="text-end">
+                            ₹3,262.50
+                          </td>
+
+                        </tr>
+
+                        <tr>
+
+                          <td>Total GST</td>
+
+                          <td>18%</td>
+
+                          <td class="text-end">
+                            ₹6,525.00
+                          </td>
+
+                        </tr>
+
+                      </tbody>
+
+                    </table>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="row mt-4">
+
+                <div class="col-6">
+
+                  <div class="invoice-footer">
+
+                    Company's PAN : AAAAA1234A
+
+                    <br>
+
+                    Company's GSTIN : 27ABCDE1234F1Z5
+
+                    <br>
+
+                    Subject to Nashik Jurisdiction.
+
+                  </div>
+
+                </div>
+
+                <div class="col-6 text-end">
+
+                  <div style="margin-top:50px;font-weight:bold;">
+                    For SAI PRIME
+                  </div>
+
+                  <div class="signature-box">
+                    Authorised Signatory
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>

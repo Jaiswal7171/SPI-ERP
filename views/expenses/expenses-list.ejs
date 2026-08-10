@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+
+<!-- Mirrored from coderthemes.com/paces/bootstrap/apps-promo-coupons.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:33:47 GMT -->
+
+<head>
+  <meta charset="utf-8" />
+  <title><%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <link rel="shortcut icon" href="<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
+  <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
+  <meta name="author" content="Coderthemes" />
+
+  <!-- Theme Config Js -->
+  <script src="assets/js/config.js"></script>
+  <script src="demo.js"></script>
+
+  <!-- Vendor css -->
+  <link href="assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- App css -->
+  <link id="app-style" href="assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+
+
+
+    <%- include('../partials/header.ejs') %>
+    <%- include('../partials/navbar.ejs') %>
+
+
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Coupons</h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Paces</a></li>
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Promo</a></li>
+              <li class="breadcrumb-item active">Coupons</li>
+            </ol>
+          </div>
+        </div>
+
+
+
+        <!-- end row -->
+
+        <div class="row">
+          <div class="col-12">
+            <div data-table data-table-rows-per-page="8" class="card">
+
+
+              <div class="card-header border-light d-flex align-items-center justify-content-between gap-2 flex-nowrap overflow-x-auto">
+
+                <div class="d-flex align-items-center gap-2 flex-nowrap">
+                  <div class="app-search">
+                    <input data-table-search type="search" class="form-control" placeholder="Search coupon..." />
+                    <i class="ti ti-search app-search-icon text-muted"></i>
+                  </div>
+                  <button data-table-delete-selected class="btn btn-danger d-none">Delete</button>
+                </div>
+
+                <div class="d-flex gap-1 align-items-center flex-nowrap">
+                  <button class="btn btn-sm text-nowrap" data-bs-toggle="modal" data-bs-target="#addCouponModal" style="background-color: #ffeef0; color: #dc3545; border: 1px solid #ffdadf; font-weight: 500;">
+                    <i class="ti ti-plus"></i> Add Expense
+                  </button>
+                  <a href="/expenses/add-vendor" class="btn btn-sm text-nowrap" style="background-color: #e7f3ff; color: #0d6efd; border: 1px solid #cfe6ff; font-weight: 500;">
+                    <i class="ti ti-user-plus"></i> Vendor
+                  </a>
+
+                  <a href="/expenses/add-category" class="btn btn-sm text-nowrap" style="background-color: #fff4e5; color: #fd7e14; border: 1px solid #ffe7cc; font-weight: 500;">
+                    <i class="ti ti-category"></i> Category
+                  </a>
+
+
+
+                  <a href="/expenses/set-auto-expense" class="btn btn-sm text-nowrap" style="background: linear-gradient(135deg, #f3e8ff, #e9d5ff); color: #6b21a8; border: 1px solid #d8b4fe; font-weight: 600;">
+                    <i class="ti ti-settings-automation"></i> Auto-Exp
+                  </a>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 flex-nowrap">
+                  <div class="app-search">
+                    <select data-table-filter="coupon-status" class="form-select form-control my-1 my-md-0">
+                      <option value="All">Coupon Status</option>
+                      <option value="Active">Active</option>
+                      <option value="Expired">Expired</option>
+                      <option value="Upcoming">Upcoming</option>
+                      <option value="Disabled">Disabled</option>
+                    </select>
+                    <i class="ti ti-circle-check app-search-icon text-muted"></i>
+                  </div>
+
+                  <div class="app-search">
+                    <select data-table-filter="coupon-type" class="form-select form-control my-1 my-md-0">
+                      <option value="All">Coupon Type</option>
+                      <option value="Percentage">Percentage</option>
+                      <option value="Fixed">Fixed Amount</option>
+                      <option value="Free Shipping">Free Shipping</option>
+                    </select>
+                    <i class="ti ti-tag app-search-icon text-muted"></i>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="table-responsive">
+                <table class="table table-custom table-centered table-select table-hover w-100 mb-0">
+                  <thead class="bg-light align-middle bg-opacity-25 thead-sm">
+                    <tr class="text-uppercase fs-xxs">
+                      <th class="ps-3" style="width: 1%">
+                        <input data-table-select-all class="form-check-input form-check-input-light fs-14 mt-0" type="checkbox" />
+                      </th>
+                      <th data-table-sort>Coupon Code</th>
+                      <th data-table-sort data-column="coupon-type">Discount Type</th>
+                      <th data-table-sort>Discount Value</th>
+                      <th data-table-sort>Start Date</th>
+                      <th data-table-sort>Expiry Date</th>
+                      <th data-table-sort>Usage Limit</th>
+                      <th data-table-sort>Used</th>
+                      <th data-table-sort data-column="coupon-status">Status</th>
+                      <th class="text-center" style="width: 1%">Actions</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <!-- Example Row -->
+                    <tr>
+                      <td class="ps-3">
+                        <input class="form-check-input form-check-input-light fs-14 mt-0" type="checkbox" />
+                      </td>
+                      <td>
+                        <h5 class="fs-sm mb-0">
+                          <a href="#!" class="link-reset">SAVE20</a>
+                        </h5>
+                        <small class="text-muted">Applies to all products</small>
+                      </td>
+                      <td><span class="badge badge-label fs-xs badge-soft-primary">Percentage</span></td>
+                      <td>20%</td>
+                      <td>1 May, 2025</td>
+                      <td>31 May, 2025</td>
+                      <td>500</td>
+                      <td>320</td>
+                      <td class="text-success fw-semibold"><i class="ti ti-circle-filled fs-sm me-1"></i> Active</td>
+                      <td>
+                        <div class="d-flex justify-content-center gap-1">
+                          <a href="#!" class="btn btn-default btn-icon btn-sm">
+                            <i class="ti ti-eye fs-lg"></i>
+                          </a>
+                          <a href="#!" class="btn btn-default btn-icon btn-sm">
+                            <i class="ti ti-edit fs-lg"></i>
+                          </a>
+                          <a href="#" data-table-delete-row class="btn btn-default btn-icon btn-sm">
+                            <i class="ti ti-trash fs-lg"></i>
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+
+
+
+                    <!-- Example Row 12 -->
+                    <tr>
+                      <td class="ps-3">
+                        <input class="form-check-input form-check-input-light fs-14 mt-0" type="checkbox" />
+                      </td>
+                      <td>
+                        <h5 class="fs-sm mb-0">
+                          <a href="#!" class="link-reset">FALL30</a>
+                        </h5>
+                        <small class="text-muted">30% off on Fall Collection</small>
+                      </td>
+                      <td><span class="badge badge-label fs-xs badge-soft-primary">Percentage</span></td>
+                      <td>30%</td>
+                      <td>1 Sep, 2025</td>
+                      <td>30 Nov, 2025</td>
+                      <td>700</td>
+                      <td>180</td>
+                      <td class="text-warning fw-semibold"><i class="ti ti-circle-filled fs-sm me-1"></i> Upcoming</td>
+                      <td>
+                        <div class="d-flex justify-content-center gap-1">
+                          <a href="#!" class="btn btn-default btn-icon btn-sm">
+                            <i class="ti ti-eye fs-lg"></i>
+                          </a>
+                          <a href="#!" class="btn btn-default btn-icon btn-sm">
+                            <i class="ti ti-edit fs-lg"></i>
+                          </a>
+                          <a href="#" data-table-delete-row class="btn btn-default btn-icon btn-sm">
+                            <i class="ti ti-trash fs-lg"></i>
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- /.table-responsive -->
+
+              <div class="card-footer border-0">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div data-table-pagination-info="coupons"></div>
+                  <div data-table-pagination></div>
+                </div>
+              </div>
+              <!-- /.card-footer -->
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+        </div>
+        <!-- /.row -->
+
+        <!-- Add Coupon Modal -->
+        <div class="modal fade" id="addCouponModal" tabindex="-1" aria-labelledby="addCouponModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+              <div class="modal-header bg-light">
+                <h5 class="modal-title fw-semibold" id="addCouponModalLabel"><i class="ti ti-ticket me-2 text-primary"></i> Add New Expense</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+
+              <form id="addExpenseForm" action="/expenses/save-expense" method="post">
+                <div class="modal-body">
+                  <div class="row g-3">
+
+                    <div class="col-12">
+                      <label class="form-label">
+                        Title <span class="text-danger">*</span>
+                      </label>
+                      <input type="text" class="form-control" name="title" placeholder="e.g., Monthly Office Supplies" required />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">
+                        Amount <span class="text-danger">*</span>
+                      </label>
+                      <input type="number" step="0.01" min="0.01" class="form-control" name="amount" placeholder="e.g., 5000.00" required />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">
+                        Expense Date <span class="text-danger">*</span>
+                      </label>
+                      <input type="text" data-provider="flatpickr" data-date-format="Y-m-d" class="form-control" name="expense_date" placeholder="Select Expense Date" required />
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Department</label>
+                      <select class="form-select" name="department_id">
+                        <option value="">Select Department</option>
+                        <% departments.forEach(dept => { %>
+                        <option value="<%= dept.id %>">
+                          <%= dept.department_name %>
+                        </option>
+                        <% }); %>
+                      </select>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Category</label>
+                      <select class="form-select" name="expense_category_id">
+                        <option value="">Select Category</option>
+                        <% categories.forEach(category => { %>
+                        <option value="<%= category.id %>">
+                          <%= category.category_name %>
+                        </option>
+                        <% }); %>
+                      </select>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label class="form-label">Vendor</label>
+                      <select class="form-select" name="vendor_id">
+                        <option value="">Select Vendor</option>
+                        <% vendors.forEach(vendor => { %>
+                        <option value="<%= vendor.id %>">
+                          <%= vendor.vendor_name %>
+                        </option>
+                        <% }); %>
+                      </select>
+                    </div>
+
+                    <div class="col-12">
+                      <label class="form-label">Description</label>
+                      <textarea class="form-control" name="description" rows="2" placeholder="Expense details"></textarea>
+                    </div>
+
+                  </div>
+                </div>
+
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                    Cancel
+                  </button>
+
+                  <button type="submit" class="btn btn-primary">
+                    <i class="ti ti-plus me-1"></i>
+                    Add Expense
+                  </button>
+                </div>
+              </form>
+            </div>
+            <!-- /.modal-content -->
+          </div>
+          <!-- /.modal-dialog -->
+        </div>
+        <!-- /.modal -->
+      </div>
+      <!-- container -->
+      <%- include('../partials/footer.ejs') %>
+    </div>
+  </div>
+
+  <script src="assets/js/vendors.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages/custom-table.js"></script>
+</body>
+
+
+</html>

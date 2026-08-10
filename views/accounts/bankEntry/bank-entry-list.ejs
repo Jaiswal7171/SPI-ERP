@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Bank Entries | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <!-- Theme Config Js -->
+  <script src="/assets/js/config.js"></script>
+
+
+  <!-- Vendor css -->
+  <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- App css -->
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+
+
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+    <%- include('../../partials/header.ejs') %> <%-
+      include('../../partials/navbar.ejs') %>
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Bank Entries</h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item">
+                <a href="javascript: void(0);">Accounts</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a href="javascript: void(0);">Bank Entries</a>
+              </li>
+              <li class="breadcrumb-item active">Create</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="outlook-box gap-1">
+
+          <%- include('../accounts-commom.ejs') %>
+
+
+          <div class="card h-100 mb-0 rounded-start-0 flex-grow-1 border-start-0">
+            <div class="card-header card-bg d-flex justify-content-between align-items-center">
+
+              <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="
+            background: #e8f8ee;
+            color: #198754;
+            border-left: 5px solid #198754;
+            box-shadow: 0 2px 8px rgba(25, 135, 84, 0.15);
+            font-size: 15px;
+        ">
+                <i class="bi bi-receipt me-2"></i>
+                Bank Entries
+              </span>
+            </div>
+
+
+
+
+
+            <div class="card-body p-0" style="height: calc(100% - 100px)" data-simplebar data-simplebar-md>
+
+              <!-- end row-->
+
+              <div class="row">
+                <div class="col-12">
+                  <div data-table data-table-rows-per-page="8" class="card">
+                    <div class="card-header border-light justify-content-between">
+                      <div class="d-flex gap-2">
+                        <div class="app-search">
+                          <input data-table-search type="search" class="form-control" placeholder="Search..." />
+                          <i class="ti ti-search app-search-icon text-muted"></i>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="card-body p-0">
+                      <div class="table-responsive">
+
+                        <table class="table table-custom table-centered table-select table-hover w-100 mb-0">
+
+                          <thead class="bg-light align-middle bg-opacity-25 thead-sm text-nowrap">
+                            <tr class="text-uppercase fs-xxs">
+                              <th>Sr No.</th>
+                              <th>Date</th>
+                              <th>Party</th>
+                              <th>Bank Account</th>
+                              <th>Mode</th>
+                              <th>Entry Type</th>
+                              <th>Amount</th>
+                              <th>Cheque No.</th>
+                              <th>Created</th>
+                              <th class="text-center" style="width:1%">Actions</th>
+                            </tr>
+                          </thead>
+
+                          <tbody class="text-nowrap">
+
+                            <% bankEntries.forEach((entry, index) => { %>
+
+                            <tr>
+
+                              <!-- Sr No. -->
+                              <td>
+                                <%= index + 1 %>
+                              </td>
+
+                              <!-- Date -->
+                              <td>
+                                <%= formatDate(entry.transaction_date) %>
+                              </td>
+
+                              <!-- Party -->
+                              <td>
+                                <%= capitalize(entry.voucher?.partyLedger?.ledger_name || "-") %>
+                              </td>
+
+                              <!-- Bank Account -->
+                              <td>
+                                <%= capitalize(entry.bankLedger?.ledger_name || "-") %>
+                              </td>
+
+                              <!-- Mode -->
+                              <td>
+                                <%= capitalize(entry.transaction_mode || "-") %>
+                              </td>
+
+                              <!-- Entry Type -->
+                              <td>
+                                <%= capitalize(entry.entry_type || "-") %>
+                              </td>
+
+                              <!-- Amount -->
+                              <td class="text-end">
+                                <%= Number(entry.amount || 0).toFixed(2) %>
+                              </td>
+
+                              <!-- Cheque No. -->
+                              <td>
+                                <%= entry.cheque_number || "-" %>
+                              </td>
+
+                              <!-- Created -->
+                              <td>
+                                <%= formatDate(entry.created_at) %>
+                              </td>
+
+                              <!-- Actions -->
+                              <td class="text-center">
+                                <div class="d-flex align-items-center justify-content-center gap-1">
+
+                                  <a href="/accounts/vouchers/view/<%= entry.voucher?.id %>" class="btn btn-default btn-icon btn-sm rounded" title="View Voucher">
+                                    <i class="ti ti-eye fs-lg"></i>
+                                  </a>
+
+                                </div>
+                              </td>
+
+                            </tr>
+
+                            <% }) %>
+
+                          </tbody>
+
+                        </table>
+
+
+                        </table>
+
+
+                      </div>
+                    </div>
+
+                    <div class="card-footer border-0">
+                      <div class="d-flex justify-content-between align-items-center">
+                        <div data-table-pagination-info="Leads"></div>
+                        <div data-table-pagination></div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- end card-->
+                </div>
+                <!-- end col-->
+              </div>
+              <!-- end row-->
+
+
+
+
+            </div>
+
+          </div>
+          <!-- end card-->
+        </div>
+      </div>
+      <!-- container -->
+
+
+      <%- include('../../partials/footer.ejs') %>
+    </div>
+
+  </div>
+
+  <script src="/assets/js/vendors.min.js"></script>
+
+
+  <script src="/assets/js/app.js"></script>
+
+
+  <script src="/assets/plugins/sortablejs/Sortable.min.js"></script>
+
+
+  <script src="/assets/js/pages/apps-todo.js"></script>
+  <script src="/assets/js/pages/custom-table.js"></script>
+</body>
+
+
+</html>

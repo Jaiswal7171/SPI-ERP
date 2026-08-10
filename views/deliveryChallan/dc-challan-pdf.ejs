@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Quotation</title>
+  <link rel="stylesheet" href="http://localhost:4000/assets/css/pdfcss.css">
+</head>
+
+<body>
+  <div class="invoice">
+    <header class="invoice-header">
+      <img src="http://localhost:4000/assets/images/invoiceHeaders/header.jpeg" alt="Sai Prime Industries Header">
+    </header>
+
+
+
+
+
+    <main class="invoice-content">
+
+
+
+
+      <section class="document-header">
+
+
+
+        <div class="tax-invoice-title">
+          <h1>Delivery-Challan</h1>
+        </div>
+
+        <div class="info-card">
+
+          <div class="info-left">
+
+            <h3 class="section-heading">CUSTOMER DETAILS</h3>
+
+            <table class="info-table">
+              <tbody>
+
+                <tr>
+                  <td>Customer Name</td>
+                  <td>
+                    <%= capitalize(deliveryChallan.lead?.lead_name || '-') %>
+                  </td>
+                </tr>
+
+
+                <tr>
+                  <td>Contact Person Name</td>
+                  <td>
+                    <%= capitalize(deliveryChallan.lead?.contact_person_name || '-') %>
+                  </td>
+                </tr>
+
+
+                <tr>
+                  <td>GST No.</td>
+                  <td>
+                    <%= deliveryChallan.lead?.gst_no || '-' %>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Primary Contact</td>
+                  <td>
+                    <%= deliveryChallan.lead?.country_code || '' %>
+                    <%= deliveryChallan.lead?.phone_number || '-' %>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Alternate Contact</td>
+                  <td>
+                    <% if (deliveryChallan.lead?.alternate_phone_number) { %>
+                    <%= deliveryChallan.lead?.alternate_country_code || '' %>
+                    <%= deliveryChallan.lead?.alternate_phone_number %>
+                    <% } else { %>
+                    -
+                    <% } %>
+                  </td>
+                </tr>
+
+
+
+
+
+              </tbody>
+            </table>
+
+          </div>
+
+          <div class="info-right">
+
+            <h3 class="section-heading">DELIVERY CHALLAN DETAILS</h3>
+
+            <table class="info-table">
+              <tbody>
+
+                <tr>
+                  <td>Challan No.</td>
+                  <td>
+                    <%= deliveryChallan.challan_no || '-' %>
+                  </td>
+                </tr>
+
+
+
+                <tr>
+                  <td>PO No.</td>
+                  <td>
+                    <%= deliveryChallan.po_no || '-' %>
+                  </td>
+                </tr>
+
+
+
+                <tr>
+                  <td>Vehicle No.</td>
+                  <td>
+                    <%= deliveryChallan.vehicle_no || '-' %>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>Dest. Through</td>
+                  <td>
+                    <%= capitalize(deliveryChallan.destination_through || '-') %>
+                  </td>
+                </tr>
+
+
+                <tr>
+                  <td>Dest. To </td>
+                  <td>
+                    <%= capitalize(deliveryChallan.destination_to || '-') %>
+                  </td>
+                </tr>
+
+
+
+
+                <tr>
+                  <td>Challan Date</td>
+                  <td>
+                    <%= formatDate(deliveryChallan.challan_date) %>
+                  </td>
+                </tr>
+
+
+
+              </tbody>
+            </table>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+
+
+      <section class="items-section">
+
+
+        <table class="invoice-table">
+          <colgroup>
+            <col style="width:4%">
+            <col style="width:25%">
+            <col style="width:8%">
+            <col style="width:5%">
+            <col style="width:6%">
+            <col style="width:7%">
+            <col style="width:5%">
+            <col style="width:7%">
+            <col style="width:12%">
+          </colgroup>
+
+          <thead>
+            <tr>
+              <th>SR.</th>
+              <th>DESCRIPTION</th>
+              <th>COLOUR</th>
+              <th>THK</th>
+              <th>UOM</th>
+              <th>LENGTH</th>
+              <th>QTY</th>
+              <th>WIDTH</th>
+              <th>WEIGHT</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <%
+    let previousHeadingId = null;
+    let sectionCharCode = 65;
+
+    let currentSectionWeight = 0;
+    let currentSectionUnit = "";
+
+    const grandTotalWeight = deliveryChallan.items?.reduce((sum, item) => {
+      return sum + Number(item.weight || 0);
+    }, 0) || 0;
+  %>
+
+            <% if (deliveryChallan.items && deliveryChallan.items.length > 0) { %>
+
+            <% deliveryChallan.items.forEach((item, index) => { %>
+
+            <% if (previousHeadingId !== item.quotation_item_heading_id) { %>
+
+            <% if (previousHeadingId !== null) { %>
+
+            <!-- Sub Total -->
+            <tr class="sub-row">
+              <td colspan="8" class="text-end text-uppercase">
+                Sub Total
+              </td>
+
+              <td class="text-end">
+                <div class="sub-total-cell">
+                  <span><%= NumberHelper.indianNumber(currentSectionWeight) %></span>
+                  <small><%= currentSectionUnit %></small>
+                </div>
+              </td>
+            </tr>
+
+            <% } %>
+
+            <!-- PRODUCT HEADING -->
+            <tr style="background:#fff6bf;font-weight:600;">
+              <td class="sec-lbl">
+                <%= String.fromCharCode(sectionCharCode++) %>
+              </td>
+
+              <td colspan="8" class="sec-lbl">
+                <%= capitalize(item.quotationItemHeading?.quotation_heading || '-') %>
+              </td>
+            </tr>
+
+            <%
+          previousHeadingId = item.quotation_item_heading_id;
+          currentSectionWeight = 0;
+          currentSectionUnit = item.quotation_item_unit || item.uom?.name || "";
+        %>
+
+            <% } %>
+
+            <%
+        const weight = Number(item.weight || 0);
+        currentSectionWeight += weight;
+      %>
+
+            <!-- Item Row -->
+            <tr>
+
+              <td>
+                <%= index + 1 %>
+              </td>
+
+              <td>
+                <div class="item-name">
+                  <%= item.product?.product_name || '-' %>
+                </div>
+
+                <div class="item-description">
+                  <%= capitalize(item.quotation_item_des) || '-' %>
+                </div>
+              </td>
+
+              <td>
+                <%= item.color?.color_name || '-' %>
+              </td>
+
+              <td>
+                <%= item.thickness?.value || '-' %>
+              </td>
+
+              <td>
+                <%= item.uom?.code || item.uom?.name || '-' %>
+              </td>
+
+              <td class="text-end">
+                <%= item.length ?? '-' %>
+              </td>
+
+              <td class="text-end">
+                <%= item.qty ?? '-' %>
+              </td>
+
+              <td class="text-end">
+                <%= item.width ?? '-' %>
+              </td>
+
+              <td class="text-end">
+                <%= NumberHelper.indianNumber(weight) %>
+              </td>
+
+            </tr>
+
+            <% }) %>
+
+            <!-- Last Section Sub Total -->
+            <tr class="sub-row">
+
+              <td colspan="8" class="text-end text-uppercase">
+                Sub Total
+              </td>
+
+              <td class="text-end">
+                <div class="sub-total-cell">
+                  <span><%= NumberHelper.indianNumber(currentSectionWeight) %></span>
+                  <small><%= currentSectionUnit %></small>
+                </div>
+              </td>
+
+            </tr>
+
+            <% } else { %>
+
+            <tr>
+              <td colspan="9" class="text-center">
+                No delivery challan items found
+              </td>
+            </tr>
+
+            <% } %>
+
+          </tbody>
+
+
+
+        </table>
+
+      </section>
+
+
+      <section class="summary-section">
+
+        <table class="totals-table">
+          <tbody>
+
+            <tr class="grand-total-row">
+              <td class="grand-total-title">Total Weight </td>
+              <td class="grand-total-amount">
+                <%= NumberHelper.indianNumber(grandTotalWeight) %>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+      </section>
+      <section class="additional-section" style="margin-top:25px;">
+
+        <table style="width:100%; border-collapse:collapse; table-layout:fixed;">
+
+          <tr>
+
+            <!-- Receiver Signature -->
+            <td style="width:33.33%; text-align:center; border-right:1px solid #dcdcdc; padding:15px;">
+
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL8UiV2eQggOeLRAYV6PzYNn4GzG8FNdp8N3vF4JfGnA&s=10" alt="Receiver Signature" style="height:70px; max-width:180px; object-fit:contain; display:block; margin:0 auto;">
+
+              <div style="margin-top:10px; font-size:12px; font-weight:600;">
+                Receiver Signature
+              </div>
+
+            </td>
+
+            <!-- Company Stamp -->
+            <td style="width:33.33%; text-align:center; border-right:1px solid #dcdcdc; padding:15px;">
+
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZy3VNlv0vGBciI3PgT0DsjVzggKVP38LiZMPXut8Opg&s=10" alt="Company Stamp" style="height:70px; max-width:180px; object-fit:contain; display:block; margin:0 auto;">
+
+              <div style="margin-top:10px; font-size:12px; font-weight:600;">
+                Company Stamp
+              </div>
+
+            </td>
+
+            <!-- SPI Signature -->
+            <td style="width:33.33%; text-align:center; padding:15px;">
+
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRW1VseXekPxVmdtAlFzRpvpH3LXheN15QYErqIdSOJ1g&s=10" alt="SPI Signature" style="height:70px; max-width:180px; object-fit:contain; display:block; margin:0 auto;">
+
+              <div style="margin-top:10px; font-size:12px; font-weight:600;">
+                SPI ROOFING PVT LTD
+              </div>
+
+              <div style="font-size:12px;">
+                Authorized Signatory
+              </div>
+
+            </td>
+
+          </tr>
+
+        </table>
+
+      </section>
+
+
+
+    </main>
+
+  </div>
+</body>
+
+</html>

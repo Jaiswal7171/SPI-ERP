@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Purchase Order Create | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <!-- Theme Config Js -->
+  <script src="/assets/js/config.js"></script>
+
+  <script src="/assets/js/accounts/createEntry.js"></script>
+  <script src="/assets/js/accounts/gstcalculation.js"></script>
+  <!-- Vendor css -->
+  <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- App css -->
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+    <%- include('../../partials/header.ejs') %> <%-
+      include('../../partials/navbar.ejs') %>
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Purchase Order Create</h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item">
+                <a href="javascript: void(0);">Paces</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a href="javascript: void(0);">Apps</a>
+              </li>
+              <li class="breadcrumb-item active">Todo List</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="outlook-box gap-1">
+
+          <%- include('../accounts-commom.ejs') %>
+
+
+          <div data-table data-table-rows-per-page="15" class="card h-100 mb-0 rounded-start-0 flex-grow-1 border-start-0">
+            <div class="card-header card-bg d-flex justify-content-between align-items-center">
+
+              <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="
+            background: #e8f8ee;
+            color: #198754;
+            border-left: 5px solid #198754;
+            box-shadow: 0 2px 8px rgba(25, 135, 84, 0.15);
+            font-size: 15px;
+        ">
+                <i class="bi bi-receipt me-2"></i>
+                <%= voucherType.voucher_type_name %> Entry Create
+              </span>
+
+              <a href="/accounts/purchase-order" class="btn sidebar-menu fw-semibold shadow-sm" style="
+             background: #e0e7ff;
+                      color: #4338ca;
+                      border: 1px solid #c7d2fe;
+        ">
+                <i class="ti ti-file-text me-2"></i>
+                Purchase Orders List
+              </a>
+
+            </div>
+
+
+
+
+
+            <div class="card-body p-0" style="height: calc(100% - 100px)" data-simplebar data-simplebar-md>
+
+              <div class="nested-sortable-handle">
+
+                <form id="purchaseOrderform" action="/accounts/save-purchase-order" method="POST">
+
+                  <!-- Purchase Header -->
+                  <div class="card mb-4">
+                    <div class="card-body">
+                      <div class="row g-3">
+
+
+                        <div class="col-md-3">
+                          <label class="form-label">Purchase No *</label>
+                          <input type="text" name="voucher_number" value="<%= nextVoucherNumber %>" class="form-control" required readonly>
+                        </div>
+
+                        <input type="hidden" name="voucher_type_id" value="<%= voucherType.id %>">
+
+
+
+
+                        <!-- 
+                        <div class="col-md-3">
+                          <label class="form-label">Supplier Reffernce / Invoice No *</label>
+                          <input type="text" name="supplier_reference_no" class="form-control" required>
+                        </div>
+
+
+ -->
+
+                        <div class="col-md-3">
+                          <label class="form-label">Party A/c Name *</label>
+
+                          <select name="party_account_id" class="form-select" required>
+                            <option value="">Select Party</option>
+                            <% ledgerDataPurchase.forEach(ledger => { %>
+                            <option value="<%= ledger.id %>" data-state-id="<%= ledger.state_id %>">
+                              <%= ledger.ledger_name %>
+                            </option>
+
+                            <% }) %>
+
+                          </select>
+
+                          <small class="text-muted">
+                            Ledgers Under <strong>Sundry Creditors</strong>
+                          </small>
+                        </div>
+
+
+                        <div class="col-md-3">
+                          <label class="form-label">Purchase Ledger *</label>
+
+                          <select name="purchase_ledger_id" class="form-select" required>
+
+                            <option value="">Select Purchase Ledger</option>
+
+                            <% purchaseLedgerData.forEach(ledger => { %>
+                            <option value="<%= ledger.id %>">
+                              <%= ledger.ledger_name %>
+                            </option>
+                            <% }) %>
+
+                          </select>
+
+                          <small class="text-muted">
+                            Ledgers from <strong>Purchase Accounts</strong>
+                          </small>
+                        </div>
+
+
+                        <div class="col-md-3">
+                          <label class="form-label">Purchase Order Date *</label>
+                          <input type="date" name="order_date" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-3">
+                          <label class="form-label">Expected Delivery Date *</label>
+                          <input type="date" name="expected_delivery_date" class="form-control" required>
+                        </div>
+
+                        <input type="hidden" id="mycompanyStateId" name="mycompanyStateId" value="<%= mycompanyStateId %>">
+
+
+
+                      </div>
+                    </div>
+                  </div>
+
+
+                  <!-- Purchase Items -->
+                  <div class="card mb-4">
+
+                    <div class="card-header bg-white py-2 px-3 d-flex justify-content-between align-items-center">
+
+                      <span class="fw-semibold px-3 py-1 rounded-end" style="
+    background:#e8f8ee;
+    color:#198754;
+    border-left:5px solid #198754;
+">
+                        <i class="bi bi-box-seam-fill me-2"></i>
+                        <%= voucherType.voucher_type_name %> Entry Items
+                      </span>
+
+
+                      <button type="button" class="btn btn-success btn-sm" onclick="addRow()">
+
+                        <i class="bi bi-plus-lg"></i>
+                        Add Item
+
+                      </button>
+
+                    </div>
+
+
+
+                    <div class="card-body">
+
+                      <div id="purchaseItems">
+
+                        <div class="row g-3 purchase-row align-items-end mb-2">
+
+
+                          <div class="col-md-3">
+                            <label class="form-label">Item Name *</label>
+
+                            <select name="items[0][product_id]" class="form-select product-select" required>
+
+                              <option value="">Select Item</option>
+
+                              <% stockItems.forEach(item => { %>
+
+                              <option value="<%= item.id %>" data-gst-rate="<%= item.gst_rate %>">
+
+                                <%= item.item_name %>
+
+                              </option>
+
+                              <% }) %>
+
+                            </select>
+
+                          </div>
+
+
+                          <div class="col-md-1">
+                            <label class="form-label">GST %</label>
+
+                            <input type="text" class="form-control gst-rate" readonly>
+                          </div>
+
+
+
+                          <div class="col-md-1">
+
+                            <label class="form-label">Quantity *</label>
+
+                            <input type="number" name="items[0][quantity]" class="form-control qty" min="0" step="0.001" required>
+
+                          </div>
+
+
+
+                          <div class="col-md-1">
+
+                            <label class="form-label">UOM *</label>
+
+                            <select name="items[0][uom_id]" class="form-select" required>
+
+                              <option value="">Select UOM</option>
+
+                              <% uomData.forEach(uom => { %>
+
+                              <option value="<%= uom.id %>">
+                                <%= uom.name %>
+                              </option>
+
+                              <% }) %>
+
+                            </select>
+
+                          </div>
+
+
+
+                          <div class="col-md-2">
+
+                            <label class="form-label">Rate *</label>
+
+                            <input type="number" name="items[0][rate]" class="form-control rate" min="0" step="0.01" required>
+
+                          </div>
+
+
+
+                          <div class="col-md-2">
+
+                            <label class="form-label">Amount</label>
+
+                            <input type="number" name="items[0][amount]" class="form-control amount" readonly>
+
+                          </div>
+
+
+
+
+                          <div class="col-md-1 d-flex justify-content-start pb-1">
+
+                            <button type="button" class="btn btn-outline-danger btn-sm" onclick="deleteRow(this)" title="Delete Row">
+
+                              <i class="bi bi-trash"></i>
+
+                            </button>
+
+                          </div>
+
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+
+
+                  </div>
+
+
+
+
+                  <!-- Invoice Summary -->
+
+                  <div class="card mb-4">
+
+                    <div class="card-header bg-white py-2 px-3">
+
+                      <span class="fw-semibold px-3 py-1 rounded-end" style="background:#e8f8ee;color:#198754;border-left:5px solid #198754;">
+
+                        <i class="bi bi-calculator-fill me-2"></i>
+                        Invoice Summary
+
+                      </span>
+
+                    </div>
+
+
+
+                    <div class="card-body">
+
+                      <div class="row g-2">
+
+
+                        <div class="col-md-3">
+                          <label>Total Qty</label>
+                          <input type="number" name="total_qty" class="form-control" readonly>
+                        </div>
+
+
+                        <div class="col-md-3">
+                          <label>Sub Total</label>
+                          <input type="number" name="sub_total" class="form-control" readonly>
+                        </div>
+
+
+
+                        <div class="col-md-3" id="cgstBox">
+                          <label>CGST</label>
+                          <input type="number" name="cgst" class="form-control" readonly>
+                        </div>
+
+                        <div class="col-md-3" id="sgstBox">
+                          <label>SGST</label>
+                          <input type="number" name="sgst" class="form-control" readonly>
+                        </div>
+                        <div class="col-md-3" id="igstBox">
+                          <label>IGST</label>
+                          <input type="number" name="igst" class="form-control" readonly>
+                        </div>
+
+                        <div class="col-md-3">
+                          <label>Round Off</label>
+                          <input type="number" name="round_off" class="form-control" readonly>
+                        </div>
+
+
+                        <div class="col-md-3">
+                          <label class="form-label">GST Amount</label>
+                          <input type="number" name="gst_amount_total" class="form-control" readonly>
+                        </div>
+
+                        <div class="col-md-3">
+                          <label class="form-label">Grand Total</label>
+                          <input type="number" name="grand_total" class="form-control fw-bold" readonly>
+                        </div>
+
+
+
+                        <!-- Address -->
+                        <div class="col-md-12">
+                          <label class="form-label">
+                            Narration <span class="text-danger"></span>
+                          </label>
+                          <textarea name="remarks" rows="2" class="form-control"></textarea>
+                        </div>
+
+
+
+                      </div>
+
+
+
+                      <!-- FINAL SUBMIT -->
+
+                      <div class="d-flex justify-content-end mt-4">
+
+                        <button type="submit" class="btn btn-success px-5">
+
+                          <i class="bi bi-check-circle me-2"></i>
+                          Save Purchase Order
+
+                        </button>
+
+                      </div>
+
+
+                    </div>
+
+                  </div>
+
+
+
+                </form>
+
+
+              </div>
+
+            </div>
+          </div>
+          <!-- end card-->
+        </div>
+      </div>
+      <!-- container -->
+
+
+      <%- include('../../partials/footer.ejs') %>
+    </div>
+
+  </div>
+
+  <script src="/assets/js/vendors.min.js"></script>
+
+
+  <script src="/assets/js/app.js"></script>
+
+
+  <script src="/assets/plugins/sortablejs/Sortable.min.js"></script>
+
+
+  <script src="/assets/js/pages/apps-todo.js"></script>
+</body>
+
+
+</html>
+
+
+<script>
+  window.addEventListener("pageshow", function() {
+    document.getElementById("purchaseOrderform").reset();
+  });
+</script>

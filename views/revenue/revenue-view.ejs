@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+
+<!-- Mirrored from coderthemes.com/paces/bootstrap/widgets-mixed.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:35:18 GMT -->
+
+<head>
+  <meta charset="utf-8" />
+  <title>Mixed Widgets | Paces - Multipurpose Tailwind CSS & Bootstrap Admin Dashboard Template</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
+  <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
+  <meta name="author" content="Coderthemes" />
+  <link rel="shortcut icon" href="/assets/images/favicon.ico" />
+  <script src="/assets/js/config.js"></script>
+  <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+
+
+
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+
+
+    <%- include('../partials/header.ejs') %>
+    <%- include('../partials/navbar.ejs') %>
+
+
+
+    <div class="content-page">
+      <div class="container-fluid">
+
+        <div class="page-title-head d-flex align-items-center gap-3">
+          <div class="flex-grow-1 d-flex align-items-center gap-2">
+            <h4 class="page-main-title m-0">Mixed</h4>
+
+            <!-- Sleek Separator -->
+            <div style="width: 1px; height: 18px; background: #dee2e6; margin: 0 4px;"></div>
+
+            <!-- Year Dropdown -->
+            <div class="dropdown">
+
+              <button class="btn btn-sm dropdown-toggle border-0 shadow-sm px-2.5 py-1" type="button" data-bs-toggle="dropdown" style="background:#f8f9fa;font-weight:500;font-size:.85rem;border-radius:6px;">
+
+                <%= selectedYear %>
+
+              </button>
+
+              <ul class="dropdown-menu shadow-sm border-0 mt-1" style="border-radius:8px;min-width:90px;font-size:.85rem;">
+                <% years.forEach(year => { %>
+
+                <li>
+                  <a class="dropdown-item py-1.5 <%= selectedYear == year ? 'active' : '' %>" href="/insights/<%= year %>">
+                    <%= year %>
+                  </a>
+                </li>
+                <% }) %>
+
+              </ul>
+
+            </div>
+
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 p-0" style="font-size: 0.85rem;">
+              <li class="breadcrumb-item"><a href="javascript:void(0);">Paces</a></li>
+              <li class="breadcrumb-item"><a href="javascript:void(0);">Widgets</a></li>
+              <li class="breadcrumb-item active">Mixed</li>
+            </ol>
+          </div>
+        </div>
+
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-5">
+
+          <!-- Total Leads -->
+          <div class="col">
+            <div class="card border-0 rounded-3 text-white" style="background-image: url(/assets/images/stock/small-6.jpg); background-size: cover">
+              <div class="card-body bg-gradient bg-primary bg-opacity-90 rounded-3">
+                <iconify-icon icon="solar:wallet-money-bold-duotone" class="fs-36"></iconify-icon>
+                <p class="text-white text-opacity-75 mb-1 text-uppercase">Leads</p>
+                <h3 class="fw-semibold mb-2 fs-20 text-white">Total Leads</h3>
+                <h4 class="fw-medium fs-16 mb-1 text-white">
+                  <span data-target=""> <%= revenueData.totalLeads %></span>
+                </h4>
+              </div>
+            </div>
+          </div>
+
+          <!-- Total Clients -->
+          <div class="col">
+            <div class="card border-0 rounded-3 text-white" style="background-image: url(/assets/images/stock/small-7.jpg); background-size: cover">
+              <div class="card-body bg-gradient bg-secondary bg-opacity-90 rounded-3">
+                <iconify-icon icon="solar:users-group-rounded-bold-duotone" class="fs-36"></iconify-icon>
+                <p class="text-white text-opacity-75 mb-1 text-uppercase">Clients</p>
+                <h3 class="fw-semibold mb-2 fs-20 text-white">Total Clients</h3>
+                <h4 class="fw-medium fs-16 mb-1 text-white">
+                  <span data-target=""><%= revenueData.uniqueInvoiceLeads %></span>
+                </h4>
+              </div>
+            </div>
+          </div>
+          <!-- end col -->
+
+          <!-- Total Orders -->
+          <div class="col">
+            <div class="card border-0 rounded-3 text-white" style="background-image: url(/assets/images/stock/small-8.jpg); background-size: cover">
+              <div class="card-body bg-gradient bg-warning bg-opacity-90 rounded-3">
+                <iconify-icon icon="solar:cart-large-4-bold-duotone" class="fs-36"></iconify-icon>
+                <p class="text-white text-opacity-75 mb-1 text-uppercase">Complted</p>
+                <h3 class="fw-semibold mb-2 fs-20 text-white">Order Processing</h3>
+                <h4 class="fw-medium fs-16 mb-1 text-white">
+                  <span data-target=""><%= revenueData.ordersProcessing %></span>
+                </h4>
+              </div>
+            </div>
+          </div>
+          <!-- end col -->
+
+          <!-- Gross Profit -->
+          <div class="col">
+            <div class="card border-0 rounded-3 text-white" style="background-image: url(/assets/images/stock/small-9.jpg); background-size: cover">
+              <div class="card-body bg-gradient bg-danger bg-opacity-90 rounded-3">
+                <iconify-icon icon="solar:chart-bold-duotone" class="fs-36"></iconify-icon>
+
+                <!-- Category -->
+                <p class="text-white text-opacity-75 mb-1 text-uppercase">
+                  Profitability
+                </p>
+
+                <!-- Main Heading -->
+                <h3 class="fw-semibold mb-2 fs-20 text-white">
+                  Orders Completed
+                </h3>
+
+                <!-- Value -->
+                <h4 class="fw-medium fs-16 mb-1 text-white">
+                  <span data-target=""><%= revenueData.ordersCompleted %></span>
+                </h4>
+
+
+              </div>
+            </div>
+          </div>
+          <!-- end col -->
+
+
+          <!-- Net Profit -->
+          <div class="col">
+            <div class="card border-0 rounded-3 text-white" style="background-image: url(/assets/images/stock/small-10.jpg); background-size: cover">
+              <div class="card-body bg-gradient bg-info bg-opacity-90 rounded-3">
+                <iconify-icon icon="solar:clipboard-list-bold-duotone" class="fs-36"></iconify-icon>
+
+                <!-- Category -->
+                <p class="text-white text-opacity-75 mb-1 text-uppercase">
+                  Profitability
+                </p>
+
+                <!-- Main Heading -->
+                <h3 class="fw-semibold mb-2 fs-20 text-white">
+                  Net Profit
+                </h3>
+
+                <!-- Value -->
+                <h4 class="fw-medium fs-16 mb-1 text-white">
+                  <span data-target=""><%= revenueData.uniqueInvoiceLeads %></span>
+
+                </h4>
+
+
+              </div>
+            </div>
+          </div>
+          <!-- end col -->
+        </div>
+
+
+        <div class="row">
+          <div class="col-xxl-9">
+
+
+
+            <div class="card">
+              <div class="card-body p-0">
+                <div class="row row-cols-xxl-5 row-cols-md-3 row-cols-1 g-0 text-center align-items-center">
+
+                  <!-- Total Revenue -->
+                  <div class="col border-end border-light border-dashed">
+                    <div class="p-3">
+                      <h5 class="text-muted fs-13 text-uppercase">Total Revenue</h5>
+                      <div class="d-flex align-items-center justify-content-center gap-2 my-3">
+                        <div class="avatar-sm flex-shrink-0">
+                          <span class="avatar-title bg-secondary-subtle text-secondary rounded-circle fs-22">
+                            <i class="ti ti-currency-rupee"></i>
+                          </span>
+                        </div>
+                        <h3 class="mb-0 fw-bold">₹<span data-target="128500000">0</span></h3>
+                      </div>
+                      <p class="mb-0 text-muted">
+                        <span class="text-success me-2"><i class="ti ti-chevron-up"></i> 12.8%</span>
+                        <span>Since last month</span>
+                      </p>
+                    </div>
+                  </div>
+
+
+
+                  <!-- Raw Material Cost -->
+                  <div class="col border-end border-light border-dashed">
+                    <div class="p-3">
+                      <h5 class="text-muted fs-13 text-uppercase">Raw Material Cost</h5>
+                      <div class="d-flex align-items-center justify-content-center gap-2 my-3">
+                        <div class="avatar-sm flex-shrink-0">
+                          <span class="avatar-title bg-warning-subtle text-warning rounded-circle fs-22">
+                            <i class="ti ti-package"></i>
+                          </span>
+                        </div>
+                        <h3 class="mb-0 fw-bold">₹<span data-target="42300000">0</span></h3>
+                      </div>
+                      <p class="mb-0 text-muted">
+                        <span class="text-danger me-2"><i class="ti ti-chevron-up"></i> 3.1%</span>
+                        <span>Material Expenses</span>
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="col border-end border-light border-dashed">
+                    <div class="p-3">
+                      <h5 class="text-muted fs-13 text-uppercase">Purchase Orders</h5>
+                      <div class="d-flex align-items-center justify-content-center gap-2 my-3">
+                        <div class="avatar-sm flex-shrink-0">
+                          <span class="avatar-title bg-info-subtle text-info rounded-circle fs-22">
+                            <i class="ti ti-shopping-cart"></i>
+                          </span>
+                        </div>
+                        <h3 class="mb-0 fw-bold"><span data-target="248">0</span></h3>
+                      </div>
+                      <p class="mb-0 text-muted">
+                        <span class="text-success me-2"><i class="ti ti-chevron-up"></i> 14.5%</span>
+                        <span>Open Orders</span>
+                      </p>
+                    </div>
+                  </div>
+
+
+                  <!-- Employee Salary -->
+                  <div class="col border-end border-light border-dashed">
+                    <div class="p-3">
+                      <h5 class="text-muted fs-13 text-uppercase">Salary Expense</h5>
+                      <div class="d-flex align-items-center justify-content-center gap-2 my-3">
+                        <div class="avatar-sm flex-shrink-0">
+                          <span class="avatar-title bg-dark-subtle text-dark rounded-circle fs-22">
+                            <i class="ti ti-users"></i>
+                          </span>
+                        </div>
+                        <h3 class="mb-0 fw-bold">₹<span data-target="8200000">0</span></h3>
+                      </div>
+                      <p class="mb-0 text-muted">
+                        <span class="text-success me-2"><i class="ti ti-chevron-up"></i> 4.7%</span>
+                        <span>Monthly Payroll</span>
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Profit -->
+                  <div class="col border-end border-light border-dashed">
+                    <div class="p-3">
+                      <h5 class="text-muted fs-13 text-uppercase">Net Profit</h5>
+                      <div class="d-flex align-items-center justify-content-center gap-2 my-3">
+                        <div class="avatar-sm flex-shrink-0">
+                          <span class="avatar-title bg-success-subtle text-success rounded-circle fs-22">
+                            <i class="ti ti-chart-bar"></i>
+                          </span>
+                        </div>
+                        <h3 class="mb-0 fw-bold">₹<span data-target="27400000">0</span></h3>
+                      </div>
+                      <p class="mb-0 text-muted">
+                        <span class="text-success me-2"><i class="ti ti-chevron-up"></i> 18.6%</span>
+                        <span>Since last month</span>
+                      </p>
+                    </div>
+                  </div>
+
+
+
+
+
+                </div>
+              </div>
+            </div>
+
+
+
+            <div class="row">
+              <div class="col-xxl-12">
+                <div class="card">
+                  <div class="card-header border-light justify-content-between">
+                    <h4 class="card-title">Business Overview</h4>
+                    <div class="d-flex align-items-center gap-2">
+                    </div>
+                  </div>
+                  <div class="bg-body-tertiary p-3 text-center shadow-sm" style="border-bottom: 2px solid var(--bs-primary);">
+                    <p class="m-0 text-dark-emphasis font-monospace" style="font-size: 0.95rem;">
+                      <strong>A snapshot</strong> of business performance
+                    </p>
+                  </div>
+                  <div class="">
+                    <table class="table table-bordered border-light table-hover table-nowrap table-centered w-100 mb-0">
+
+                      <tbody>
+
+
+
+                        <!-- ORDERS -->
+                        <tr>
+                          <td>
+                            <span class="text-muted fs-12">Leads</span>
+                            <h5 class="mb-0">Collection</h5>
+                          </td>
+
+                          <td>
+                            <span class="text-muted fs-12">Fresh</span>
+                            <h5 class="mb-0 fw-normal"><%= revenueData.freshLeads || 0 %></h5>
+                          </td>
+
+                          <td>
+                            <span class="text-muted fs-12">Connected</span>
+                            <h5 class="mb-0 fw-normal"><%= revenueData.connectedLeads || 0 %></h5>
+                          </td>
+
+                          <td>
+                            <span class="text-muted fs-12">Converted</span>
+                            <h5 class="mb-0 fw-normal"><%= revenueData.convertedLeads || 0 %></h5>
+                          </td>
+
+                          <td>
+                            <span class="text-muted fs-12">Not Interested</span>
+                            <h5 class="mb-0 fw-normal"><%= revenueData.notInterestedLeads || 0 %></h5>
+                          </td>
+                        </tr>
+
+                        <!-- PAYMENTS -->
+                        <tr>
+                          <td>
+                            <span class="text-muted fs-12">Followups</span>
+                            <h5 class="mb-0">Status</h5>
+                          </td>
+
+                          <td>
+                            <span class="text-muted fs-12">Completed</span>
+                            <h5 class="mb-0 fw-normal"><%= revenueData.followupCompleted || 0 %></h5>
+                          </td>
+
+                          <td>
+                            <span class="text-muted fs-12">Canceled</span>
+                            <h5 class="mb-0 fw-normal"><%= revenueData.followupCanceled || 0 %></h5>
+                          </td>
+
+                          <td>
+                            <span class="text-muted fs-12">Converted</span>
+                            <h5 class="mb-0 fw-normal"><%= revenueData.followupConverted || 0 %></h5>
+                          </td>
+
+                          <td>
+                            <span class="text-muted fs-12">Not Interested</span>
+                            <h5 class="mb-0 fw-normal"><%= revenueData.followupNotInterested || 0 %></h5>
+                          </td>
+                        </tr>
+
+                        <!-- PRODUCTION -->
+                        <tr>
+                          <td><span class="text-muted fs-12">Production</span>
+                            <h5 class="mb-0">Units Produced</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Efficiency</span>
+                            <h5 class="mb-0 fw-normal">92.5%</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Utilization</span>
+                            <h5 class="mb-0 fw-normal">87.2%</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Downtime</span>
+                            <h5 class="mb-0 fw-normal">42 hrs</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Defect Rate</span>
+                            <h5 class="mb-0 fw-normal">1.8%</h5>
+                          </td>
+                        </tr>
+
+
+
+                        <!-- REVENUE -->
+                        <tr>
+                          <td>
+                            <span class="text-muted fs-12">Production Orders</span>
+                            <h5 class="mb-0">Status</h5>
+                          </td>
+
+                          <td>
+                            <span class="text-muted fs-12">Completed</span>
+                            <h5 class="mb-0 fw-normal">
+                              <%= revenueData.ordersCompleted || 0 %>
+                            </h5>
+                          </td>
+
+                          <td>
+                            <span class="text-muted fs-12">Pending</span>
+                            <h5 class="mb-0 fw-normal">
+                              <%= revenueData.ordersPending || 0 %>
+                            </h5>
+                          </td>
+
+                          <td>
+                            <span class="text-muted fs-12">Canceled</span>
+                            <h5 class="mb-0 fw-normal">
+                              <%= revenueData.ordersCanceled || 0 %>
+                            </h5>
+                          </td>
+
+                          <td>
+                            <span class="text-muted fs-12">Processing</span>
+                            <h5 class="mb-0 fw-normal">
+                              <%= revenueData.ordersProcessing || 0 %>
+                            </h5>
+                          </td>
+                        </tr>
+
+
+
+                        <!-- SCRAP -->
+                        <tr>
+                          <td><span class="text-muted fs-12">Scrap</span>
+                            <h5 class="mb-0">Scrap Quantity</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Rejected Units</span>
+                            <h5 class="mb-0 fw-normal">3,200</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Rework</span>
+                            <h5 class="mb-0 fw-normal">850</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Loss Value</span>
+                            <h5 class="mb-0 fw-normal">₹18K</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Waste %</span>
+                            <h5 class="mb-0 fw-normal">2.4%</h5>
+                          </td>
+                        </tr>
+
+                        <!-- INVENTORY -->
+                        <tr>
+                          <td><span class="text-muted fs-12">Inventory</span>
+                            <h5 class="mb-0">Stock Value</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Raw Materials</span>
+                            <h5 class="mb-0 fw-normal">1,250</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Finished Goods</span>
+                            <h5 class="mb-0 fw-normal">8,500</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Low Stock</span>
+                            <h5 class="mb-0 fw-normal">24</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Out of Stock</span>
+                            <h5 class="mb-0 fw-normal">6</h5>
+                          </td>
+                        </tr>
+
+                        <!-- INVENTORY TURNOVER -->
+                        <tr>
+                          <td><span class="text-muted fs-12">Inventory</span>
+                            <h5 class="mb-0">Turnover</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Ratio</span>
+                            <h5 class="mb-0 fw-normal">7.2x</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Cycle Time</span>
+                            <h5 class="mb-0 fw-normal">48 Days</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Holding Cost</span>
+                            <h5 class="mb-0 fw-normal">₹120K</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Efficiency</span>
+                            <h5 class="mb-0 fw-normal">88%</h5>
+                          </td>
+                        </tr>
+
+                        <!-- CUSTOMERS -->
+                        <tr>
+                          <td><span class="text-muted fs-12">Customers</span>
+                            <h5 class="mb-0">Total Customers</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Active</span>
+                            <h5 class="mb-0 fw-normal">890</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">New</span>
+                            <h5 class="mb-0 fw-normal">58</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Repeat</span>
+                            <h5 class="mb-0 fw-normal">640</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Retention</span>
+                            <h5 class="mb-0 fw-normal">84%</h5>
+                          </td>
+                        </tr>
+
+                        <!-- ORDER FLOW -->
+                        <tr>
+                          <td><span class="text-muted fs-12">Order Flow</span>
+                            <h5 class="mb-0">Orders Received</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">In Production</span>
+                            <h5 class="mb-0 fw-normal">320</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Ready</span>
+                            <h5 class="mb-0 fw-normal">180</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Delivered</span>
+                            <h5 class="mb-0 fw-normal">7,950</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Delayed</span>
+                            <h5 class="mb-0 fw-normal">42</h5>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td><span class="text-muted fs-12">Leads</span>
+                            <h5 class="mb-0">Total Leads</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Qualified</span>
+                            <h5 class="mb-0 fw-normal">1,200</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Clients</span>
+                            <h5 class="mb-0 fw-normal">890</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Conversion</span>
+                            <h5 class="mb-0 fw-normal">36%</h5>
+                          </td>
+                          <td><span class="text-muted fs-12">Deal Size</span>
+                            <h5 class="mb-0 fw-normal">₹12,500</h5>
+                          </td>
+                        </tr>
+
+                      </tbody>
+                    </table>
+                  </div>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- s -->
+
+
+
+
+
+          <div class="col-xxl-3">
+            <div class="card card-h-100">
+              <div class="card-header justify-content-between">
+                <h4 class="card-title">Recent Activity</h4>
+                <div class="dropdown ms-auto">
+                  <a href="#" class="btn btn-sm btn-default btn-icon" data-bs-toggle="dropdown">
+                    <i class="ti ti-dots-vertical fs-lg"></i>
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                      <a class="dropdown-item" href="#"> <i class="ti ti-activity me-2"></i> View Activity Log </a>
+                    </li>
+                    <li>
+                      <a class="dropdown-item" href="#"> <i class="ti ti-filter-2 me-2"></i> Filter Activities </a>
+                    </li>
+                    <li>
+                      <a class="dropdown-item" href="#"> <i class="ti ti-download me-2"></i> Export Logs </a>
+                    </li>
+                    <li>
+                      <hr class="dropdown-divider" />
+                    </li>
+                    <li>
+                      <a class="dropdown-item text-danger" href="#"> <i class="ti ti-trash me-2"></i> Clear Activity </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="card-body" data-simplebar style="max-height: 876px">
+                <div class="timeline timeline-users">
+
+                  <div class="timeline-item d-flex align-items-stretch">
+                    <div class="timeline-dot text-bg-primary"><i class="ti ti-user-plus fs-md"></i></div>
+                    <div class="timeline-content ps-3 pb-4">
+                      <h5 class="mb-1">Lead Created</h5>
+                      <p class="mb-1 text-muted">New lead "ABC Industries" added to CRM.</p>
+                      <span class="text-primary fw-semibold">By Gaurav</span>
+                    </div>
+                  </div>
+
+                  <div class="timeline-item d-flex align-items-stretch">
+                    <div class="timeline-dot text-bg-success"><i class="ti ti-phone-call fs-md"></i></div>
+                    <div class="timeline-content ps-3 pb-4">
+                      <h5 class="mb-1">Follow-up Scheduled</h5>
+                      <p class="mb-1 text-muted">Follow-up created for XYZ Manufacturing.</p>
+                      <span class="text-primary fw-semibold">By Rahul</span>
+                    </div>
+                  </div>
+
+                  <div class="timeline-item d-flex align-items-stretch">
+                    <div class="timeline-dot text-bg-info"><i class="ti ti-file-invoice fs-md"></i></div>
+                    <div class="timeline-content ps-3 pb-4">
+                      <h5 class="mb-1">Invoice Generated</h5>
+                      <p class="mb-1 text-muted">Invoice INV-2026-001 created successfully.</p>
+                      <span class="text-primary fw-semibold">By Sam</span>
+                    </div>
+                  </div>
+
+                  <div class="timeline-item d-flex align-items-stretch">
+                    <div class="timeline-dot text-bg-warning"><i class="ti ti-file-description fs-md"></i></div>
+                    <div class="timeline-content ps-3 pb-4">
+                      <h5 class="mb-1">Quotation Created</h5>
+                      <p class="mb-1 text-muted">Quotation QT-1001 prepared for client.</p>
+                      <span class="text-primary fw-semibold">By Priya</span>
+                    </div>
+                  </div>
+
+                  <div class="timeline-item d-flex align-items-stretch">
+                    <div class="timeline-dot text-bg-danger"><i class="ti ti-package fs-md"></i></div>
+                    <div class="timeline-content ps-3 pb-4">
+                      <h5 class="mb-1">Purchase Order Issued</h5>
+                      <p class="mb-1 text-muted">PO created for raw material procurement.</p>
+                      <span class="text-primary fw-semibold">By Amit</span>
+                    </div>
+                  </div>
+
+                  <div class="timeline-item d-flex align-items-stretch">
+                    <div class="timeline-dot text-bg-secondary"><i class="ti ti-settings fs-md"></i></div>
+                    <div class="timeline-content ps-3 pb-4">
+                      <h5 class="mb-1">Production Order Released</h5>
+                      <p class="mb-1 text-muted">Production batch PROD-210 started.</p>
+                      <span class="text-primary fw-semibold">By Neha</span>
+                    </div>
+                  </div>
+
+                  <div class="timeline-item d-flex align-items-stretch">
+                    <div class="timeline-dot text-bg-primary"><i class="ti ti-truck fs-md"></i></div>
+                    <div class="timeline-content ps-3 pb-4">
+                      <h5 class="mb-1">Dispatch Scheduled</h5>
+                      <p class="mb-1 text-muted">Shipment prepared for dispatch.</p>
+                      <span class="text-primary fw-semibold">By Vikram</span>
+                    </div>
+                  </div>
+
+                  <div class="timeline-item d-flex align-items-stretch">
+                    <div class="timeline-dot text-bg-success"><i class="ti ti-checkup-list fs-md"></i></div>
+                    <div class="timeline-content ps-3 pb-4">
+                      <h5 class="mb-1">Quality Inspection Completed</h5>
+                      <p class="mb-1 text-muted">Batch passed all QA checks.</p>
+                      <span class="text-primary fw-semibold">By Sneha</span>
+                    </div>
+                  </div>
+
+                  <div class="timeline-item d-flex align-items-stretch">
+                    <div class="timeline-dot text-bg-info"><i class="ti ti-users fs-md"></i></div>
+                    <div class="timeline-content ps-3 pb-4">
+                      <h5 class="mb-1">Customer Added</h5>
+                      <p class="mb-1 text-muted">New customer account created.</p>
+                      <span class="text-primary fw-semibold">By Gaurav</span>
+                    </div>
+                  </div>
+
+                  <div class="timeline-item d-flex align-items-stretch">
+                    <div class="timeline-dot text-bg-warning"><i class="ti ti-currency-dollar fs-md"></i></div>
+                    <div class="timeline-content ps-3 pb-4">
+                      <h5 class="mb-1">Payment Received</h5>
+                      <p class="mb-1 text-muted">Payment received against invoice INV-2026-005.</p>
+                      <span class="text-primary fw-semibold">By Kavita</span>
+                    </div>
+                  </div>
+
+                  <!-- Continue similarly -->
+
+                  <div class="timeline-item d-flex align-items-stretch">
+                    <div class="timeline-dot text-bg-danger"><i class="ti ti-clipboard-list fs-md"></i></div>
+                    <div class="timeline-content ps-3 pb-4">
+                      <h5 class="mb-1">Lead Converted to Client</h5>
+                      <p class="mb-1 text-muted">Lead successfully converted into customer account.</p>
+                      <span class="text-primary fw-semibold">By Gaurav</span>
+                    </div>
+                  </div>
+
+                  <div class="timeline-item d-flex align-items-stretch">
+                    <div class="timeline-dot text-bg-primary"><i class="ti ti-building-factory fs-md"></i></div>
+                    <div class="timeline-content ps-3 pb-4">
+                      <h5 class="mb-1">Machine Maintenance Completed</h5>
+                      <p class="mb-1 text-muted">Preventive maintenance activity closed.</p>
+                      <span class="text-primary fw-semibold">By Rohan</span>
+                    </div>
+                  </div>
+
+                  <div class="timeline-item d-flex align-items-stretch">
+                    <div class="timeline-dot text-bg-success"><i class="ti ti-report fs-md"></i></div>
+                    <div class="timeline-content ps-3 pb-4">
+                      <h5 class="mb-1">Daily Production Report Generated</h5>
+                      <p class="mb-1 text-muted">Production report shared with management.</p>
+                      <span class="text-primary fw-semibold">By Admin</span>
+                    </div>
+                  </div>
+
+                </div>
+                <!-- end timeline -->
+              </div>
+
+
+
+
+
+              <!-- end slimscroll -->
+            </div>
+            <!-- end card-->
+          </div>
+
+          <!-- end col-->
+        </div>
+
+
+
+
+      </div>
+
+
+
+      <%- include('../partials/footer.ejs') %>
+
+
+    </div>
+
+
+  </div>
+
+
+
+
+
+  <script src="/assets/js/vendors.min.js"></script>
+
+  <!-- App js -->
+  <script src="/assets/js/app.js"></script>
+
+
+  <!-- Apex Chart js -->
+  <script src="/assets/plugins/apexcharts/apexcharts.min.js"></script>
+
+  <!-- Custom table -->
+  <script src="/assets/js/pages/custom-table.js"></script>
+
+  <!-- Dashboard js -->
+  <script src="/assets/js/pages/dashboard-projects.js"></script>
+
+</body>
+
+<!-- Mirrored from coderthemes.com/paces/bootstrap/widgets-mixed.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:35:19 GMT -->
+
+</html>

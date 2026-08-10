@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Ledger Create | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
+  <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
+  <meta name="author" content="Coderthemes" />
+
+
+  <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <!-- Theme Config Js -->
+  <script src="/assets/js/config.js"></script>
+  <script src="demo.js"></script>
+
+  <!-- Vendor css -->
+  <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- App css -->
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+    <%- include('../../partials/header.ejs') %> <%-
+      include('../../partials/navbar.ejs') %>
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Create Ledger</h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item">
+                <a href="javascript: void(0);">Accounts</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a href="javascript: void(0);">Dashboard</a>
+              </li>
+              <li class="breadcrumb-item active">Ledger Create</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="outlook-box gap-1">
+
+          <%- include('../accounts-commom.ejs') %>
+
+          <div data-table data-table-rows-per-page="15" class="card h-100 mb-0 rounded-start-0 flex-grow-1 border-start-0">
+
+
+            <div class="card-header card-bg justify-content-between">
+
+              <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="
+                            background: #e8f8ee;
+                            color: #198754;
+                            border-left: 5px solid #198754;
+                            box-shadow: 0 2px 8px rgba(25, 135, 84, 0.15);
+                            font-size: 15px;
+                          ">
+                <i class="bi bi-receipt me-2"></i>Ledger Create
+              </span>
+
+
+              <div class="app-search">
+                <a href="/accounts/ledgers" class="btn sidebar-menu fw-semibold shadow-sm" style="
+             background: #e0e7ff;
+                      color: #4338ca;
+                      border: 1px solid #c7d2fe;
+        ">
+                  <i class="ti ti-file-text me-2"></i>
+                  View Ledgers
+                </a>
+              </div>
+            </div>
+
+            <div class="card-body p-0" style="height: calc(100% - 100px)" data-simplebar data-simplebar-md>
+              <div class="nested-sortable-handle">
+                <form id="ledgerForm" action="/accounts/save-ledger" method="POST">
+
+                  <!-- BASIC DETAILS -->
+                  <div class="card mb-4">
+                    <div class="card-body">
+                      <div class="row g-3">
+
+                        <!-- Ledger Name -->
+                        <div class="col-12 col-md-6 col-lg-3">
+                          <label class="form-label">
+                            Ledger Name <span class="text-danger">*</span>
+                          </label>
+                          <input type="text" name="ledger_name" class="form-control" maxlength="100" required />
+                        </div>
+
+                        <!-- Ledger Group -->
+                        <div class="col-12 col-md-6 col-lg-3">
+                          <label class="form-label">
+                            Ledger Group <span class="text-danger">*</span>
+                          </label>
+                          <select name="ledger_group_id" class="form-select" required>
+                            <option value="">Select Ledger Group</option>
+
+                            <% ledgerGroups.forEach(group => { %>
+                            <option value="<%= group.id %>">
+                              <%= group.group_name %>
+                            </option>
+                            <% }) %>
+
+                          </select>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- TAX & CONTACT DETAILS -->
+                  <div class="card-header card-tabs d-flex align-items-center py-2 px-3 bg-white">
+                    <div class="flex-grow-1">
+                      <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="background:#e8f8ee;color:#198754;border-left:5px solid #198754;box-shadow:0 2px 8px rgba(25,135,84,.15);font-size:15px;">
+                        <i class="bi bi-receipt me-2"></i>Tax & Contact Details
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-body">
+                      <div class="row g-3">
+
+                        <!-- GST -->
+                        <div class="col-12 col-md-6 col-lg-3">
+                          <label class="form-label">
+                            GST Number <span class="text-danger"></span>
+                          </label>
+                          <input type="text" name="gst_no" class="form-control" maxlength="15" />
+                        </div>
+
+                        <!-- PAN -->
+                        <div class="col-12 col-md-6 col-lg-3">
+                          <label class="form-label">
+                            PAN Number <span class="text-danger"></span>
+                          </label>
+                          <input type="text" name="pan_no" class="form-control" maxlength="10" />
+                        </div>
+
+                        <!-- Mobile -->
+                        <div class="col-12 col-md-6 col-lg-3">
+                          <label class="form-label">
+                            Phone Number <span class="text-danger"></span>
+                          </label>
+
+                          <div class="input-group">
+                            <select class="form-select" name="country_code" style="max-width:140px;">
+                              <option value="+91" selected>+91 (IN)</option>
+                              <option value="+1">+1 (US)</option>
+                              <option value="+44">+44 (UK)</option>
+                              <option value="+61">+61 (AU)</option>
+                              <option value="+971">+971 (UAE)</option>
+                              <option value="+81">+81 (JP)</option>
+                              <option value="+49">+49 (DE)</option>
+                              <option value="+33">+33 (FR)</option>
+                              <option value="+86">+86 (CN)</option>
+                              <option value="+7">+7 (RU)</option>
+                              <option value="+55">+55 (BR)</option>
+                              <option value="+27">+27 (ZA)</option>
+                            </select>
+
+                            <input type="tel" class="form-control" name="mobile" placeholder="Enter phone number" />
+                          </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="col-12 col-md-6 col-lg-3">
+                          <label class="form-label">
+                            Email Address <span class="text-danger"></span>
+                          </label>
+                          <input type="email" name="email" class="form-control" />
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- ADDRESS -->
+                  <div class="card-header card-tabs d-flex align-items-center py-2 px-3 bg-white">
+                    <div class="flex-grow-1">
+                      <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="background:#e8f8ee;color:#198754;border-left:5px solid #198754;box-shadow:0 2px 8px rgba(25,135,84,.15);font-size:15px;">
+                        <i class="bi bi-geo-alt-fill me-2"></i>Address Details
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="card mb-4">
+                    <div class="card-body">
+                      <div class="row g-3">
+
+                        <!-- Address -->
+                        <div class="col-md-6">
+                          <label class="form-label">
+                            Address <span class="text-danger"></span>
+                          </label>
+                          <textarea name="address" rows="2" class="form-control"></textarea>
+                        </div>
+
+                        <!-- City -->
+                        <div class="col-md-3">
+                          <label class="form-label">
+                            City <span class="text-danger"></span>
+                          </label>
+                          <input type="text" name="city" class="form-control" placeholder="Enter City (e.g., Pune)" />
+                        </div>
+
+                        <!-- State -->
+                        <div class="col-md-3">
+                          <label class="form-label">
+                            State <span class="text-danger"></span>
+                          </label>
+
+                          <select name="state_id" class="form-select">
+                            <option value="">Select State</option>
+
+                            <% getAllStates.forEach(state => { %>
+                            <option value="<%= state.id %>">
+                              <%= state.name %>
+                            </option>
+                            <% }) %>
+
+                          </select>
+                        </div>
+
+                        <!-- Country -->
+                        <div class="col-md-3">
+                          <label class="form-label">
+                            Country <span class="text-danger"></span>
+                          </label>
+
+                          <input type="text" name="country" class="form-control" value="India" readonly />
+                        </div>
+
+                        <!-- Pincode -->
+                        <div class="col-md-3">
+                          <label class="form-label">
+                            Pincode <span class="text-danger"></span>
+                          </label>
+
+                          <input type="text" name="pincode" class="form-control" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" />
+                        </div>
+
+                      </div>
+                      <div class="d-flex justify-content-end mt-4">
+
+                        <button type="submit" class="btn btn-success px-5">
+
+                          <i class="bi bi-check-circle me-2"></i>
+                          Save Ledgers
+
+                        </button>
+
+                      </div>
+                    </div>
+
+                  </div>
+
+
+                </form>
+              </div>
+            </div>
+          </div>
+          <!-- end card-->
+        </div>
+      </div>
+      <!-- container -->
+
+      <%- include('../../partials/footer.ejs') %>
+    </div>
+
+  </div>
+
+  <script src="/assets/js/vendors.min.js"></script>
+
+  <!-- App js -->
+  <script src="/assets/js/app.js"></script>
+
+  <!-- sortablejs -->
+  <script src="/assets/plugins/sortablejs/Sortable.min.js"></script>
+
+  <!-- Todo Init Js -->
+  <script src="/assets/js/pages/apps-todo.js"></script>
+</body>
+
+<!-- Mirrored from coderthemes.com/paces/bootstrap/apps-todo.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:33:58 GMT -->
+
+</html>

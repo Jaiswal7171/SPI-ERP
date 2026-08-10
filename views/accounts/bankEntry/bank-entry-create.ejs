@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Bank Entry | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/accounts/createEntry.js"></script>
+  <script src="/assets/js/accounts/gstcalculation.js"></script>
+
+  <!-- Vendor css -->
+  <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- App css -->
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+    <%- include('../../partials/header.ejs') %> <%-
+      include('../../partials/navbar.ejs') %>
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Bank Entries </h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item">
+                <a href="javascript: void(0);">Acocunts</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a href="javascript: void(0);">Bank Entries</a>
+              </li>
+              <li class="breadcrumb-item active">Create</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="outlook-box gap-1">
+
+          <%- include('../accounts-commom.ejs') %>
+
+
+          <div data-table data-table-rows-per-page="15" class="card h-100 mb-0 rounded-start-0 flex-grow-1 border-start-0">
+            <div class="card-header card-bg d-flex justify-content-between align-items-center">
+
+              <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="
+            background: #e8f8ee;
+            color: #198754;
+            border-left: 5px solid #198754;
+            box-shadow: 0 2px 8px rgba(25, 135, 84, 0.15);
+            font-size: 15px;
+        ">
+                <i class="bi bi-receipt me-2"></i>
+                <%= voucherType.voucher_type_name %> Create
+              </span>
+
+              <a href="/accounts/bank-entries" class="btn sidebar-menu fw-semibold shadow-sm" style="
+             background: #e0e7ff;
+                      color: #4338ca;
+                      border: 1px solid #c7d2fe;
+        ">
+                <i class="ti ti-file-text me-2"></i>
+                Bank Entries
+              </a>
+
+            </div>
+
+
+
+
+
+            <div class="card-body p-0" style="height: calc(100% - 100px)" data-simplebar data-simplebar-md>
+
+              <div class="nested-sortable-handle">
+
+                <form id="bankEntry" action="/accounts/save-bank-entries" method="POST">
+
+                  <!-- Bank Entry Header -->
+                  <div class="card mb-4">
+                    <div class="card-body">
+
+                      <div class="row g-3">
+
+                        <!-- Voucher No -->
+                        <div class="col-md-3">
+                          <label class="form-label">Entry No *</label>
+
+                          <input type="text" name="voucher_number" value="<%= nextVoucherNumber %>" class="form-control" readonly required>
+                        </div>
+
+                        <!-- Voucher Type -->
+                        <input type="hidden" name="voucher_type_id" value="<%= voucherType.id %>">
+
+                        <!-- Transaction Date -->
+                        <div class="col-md-3">
+                          <label class="form-label">Transaction Date *</label>
+                          <input type="date" class="form-control" name="transaction_date" data-provider="flatpickr" />
+                        </div>
+
+                        <!-- Transaction Type -->
+                        <div class="col-md-3">
+                          <label class="form-label">Transaction Type *</label>
+
+                          <select name="transaction_type" class="form-select" required>
+                            <option value="">Select Type</option>
+
+                            <option value="BANK_RECEIPT">
+                              Bank Receipt
+                            </option>
+
+                            <option value="BANK_PAYMENT">
+                              Bank Payment
+                            </option>
+
+                            <option value="BANK_TRANSFER">
+                              Bank Transfer
+                            </option>
+
+                            <option value="BANK_CHARGES">
+                              Bank Charges
+                            </option>
+
+                            <option value="INTEREST_RECEIVED">
+                              Interest Received
+                            </option>
+
+                            <option value="INTEREST_PAID">
+                              Interest Paid
+                            </option>
+
+                            <option value="CASH_DEPOSIT">
+                              Cash Deposit
+                            </option>
+
+                            <option value="CASH_WITHDRAWAL">
+                              Cash Withdrawal
+                            </option>
+                          </select>
+                        </div>
+                        <!-- Bank Account -->
+                        <div class="col-md-3">
+                          <label class="form-label">
+                            Bank Account *
+                          </label>
+
+                          <select name="bank_account_id" id="bank_account_id" class="form-select" required>
+                            <option value="">Select Bank Account</option>
+
+                            <% if (bankLedgers && bankLedgers.length > 0) { %>
+
+                            <%
+        const bankGroups = {};
+
+        bankLedgers.forEach((ledger) => {
+          const groupName =
+            ledger.ledgerGroup?.group_name || "Bank Accounts";
+
+          if (!bankGroups[groupName]) {
+            bankGroups[groupName] = [];
+          }
+
+          bankGroups[groupName].push(ledger);
+        });
+      %>
+
+                            <% Object.entries(bankGroups).forEach(([groupName, ledgers]) => { %>
+
+                            <optgroup label="<%= groupName %>">
+
+                              <% ledgers.forEach((ledger) => { %>
+
+                              <option value="<%= ledger.id %>" data-state-id="<%= ledger.state_id || '' %>" data-state="<%= ledger.state?.name || '' %>" data-city="<%= ledger.city || '' %>" data-address="<%= ledger.address || '' %>">
+                                <%= ledger.ledger_name %>
+                              </option>
+
+                              <% }); %>
+
+                            </optgroup>
+
+                            <% }); %>
+
+                            <% } else { %>
+
+                            <option value="" disabled>
+                              No bank accounts available
+                            </option>
+
+                            <% } %>
+                          </select>
+                        </div>
+
+
+                        <!-- Ledger Account -->
+                        <div class="col-md-3">
+                          <label class="form-label">
+                            Ledger Account *
+                          </label>
+
+                          <select name="party_account_id" id="party_account_id" class="form-select" required>
+                            <option value="">Select Ledger</option>
+
+                            <% if (accountLedgers && accountLedgers.length > 0) { %>
+
+                            <%
+        const accountGroups = {};
+
+        accountLedgers.forEach((ledger) => {
+          const groupName =
+            ledger.ledgerGroup?.group_name || "Other Accounts";
+
+          if (!accountGroups[groupName]) {
+            accountGroups[groupName] = [];
+          }
+
+          accountGroups[groupName].push(ledger);
+        });
+      %>
+
+                            <% Object.entries(accountGroups).forEach(([groupName, ledgers]) => { %>
+
+                            <optgroup label="<%= groupName %>">
+
+                              <% ledgers.forEach((ledger) => { %>
+
+                              <option value="<%= ledger.id %>" data-state-id="<%= ledger.state_id || '' %>" data-state="<%= ledger.state?.name || '' %>" data-city="<%= ledger.city || '' %>" data-address="<%= ledger.address || '' %>">
+                                <%= ledger.ledger_name %>
+                              </option>
+
+                              <% }); %>
+
+                            </optgroup>
+
+                            <% }); %>
+
+                            <% } else { %>
+
+                            <option value="" disabled>
+                              No ledger accounts available
+                            </option>
+
+                            <% } %>
+                          </select>
+                        </div>
+                        <!-- Payment Mode -->
+                        <div class="col-md-3">
+
+                          <label class="form-label">
+                            Payment Mode *
+                          </label>
+
+                          <select name="payment_mode" class="form-select" required>
+
+                            <option value="">
+                              Select Payment Mode
+                            </option>
+
+                            <option value="CASH">
+                              Cash
+                            </option>
+
+                            <option value="CHEQUE">
+                              Cheque
+                            </option>
+
+                            <option value="UPI">
+                              UPI
+                            </option>
+
+                            <option value="NEFT">
+                              NEFT
+                            </option>
+
+                            <option value="RTGS">
+                              RTGS
+                            </option>
+
+                            <option value="IMPS">
+                              IMPS
+                            </option>
+
+                            <option value="CARD">
+                              Card
+                            </option>
+
+                            <option value="NET_BANKING">
+                              Net Banking
+                            </option>
+
+                          </select>
+
+                        </div>
+
+                        <!-- Entry Type -->
+                        <div class="col-md-3">
+
+                          <label class="form-label">
+                            Entry Type *
+                          </label>
+
+                          <select name="entry_type" class="form-select" required>
+
+                            <option value="">
+                              Select
+                            </option>
+
+                            <option value="DEBIT">
+                              Debit
+                            </option>
+
+                            <option value="CREDIT">
+                              Credit
+                            </option>
+
+                          </select>
+
+                        </div>
+
+                        <!-- Amount -->
+                        <div class="col-md-3">
+
+                          <label class="form-label">
+                            Amount *
+                          </label>
+
+                          <input type="number" name="amount" class="form-control" min="0.01" step="0.01" required>
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                          <label class="form-label">
+                            Cheque No.
+                            <small class="text-muted">(If Available)</small>
+                          </label>
+
+                          <input type="text" name="cheque_number" class="form-control" maxlength="50">
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                          <label class="form-label">
+                            UTR / Transaction ID
+                          </label>
+
+                          <input type="text" name="utr_number" class="form-control" maxlength="100">
+
+                        </div>
+
+
+                        <div class="col-md-12">
+
+                          <label class="form-label">
+                            Narration
+                          </label>
+                          <textarea name="remarks" rows="3" class="form-control" maxlength="1000"></textarea>
+                        </div>
+
+
+                        <div class="d-flex justify-content-end mt-4">
+                          <button type="submit" class="btn btn-success px-5">
+                            <i class="bi bi-check-circle me-2"></i>
+                            Save
+                          </button>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+                  </div>
+
+                </form>
+
+
+              </div>
+
+            </div>
+          </div>
+          <!-- end card-->
+        </div>
+      </div>
+      <!-- container -->
+
+
+      <%- include('../../partials/footer.ejs') %>
+    </div>
+
+  </div>
+
+  <script src="/assets/js/vendors.min.js"></script>
+
+
+  <script src="/assets/js/app.js"></script>
+
+
+  <script src="/assets/plugins/sortablejs/Sortable.min.js"></script>
+
+
+  <script src="/assets/js/pages/apps-todo.js"></script>
+</body>
+
+
+</html>
+
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+
+    const partySelect = document.getElementById("party_account_id");
+    const addressField = document.getElementById("delivery_address");
+    const cityField = document.getElementById("city");
+    const stateField = document.getElementById("state");
+
+    if (!partySelect || !addressField || !cityField || !stateField) {
+      return;
+    }
+
+    partySelect.addEventListener("change", function() {
+
+      const selectedOption = this.options[this.selectedIndex];
+
+      addressField.value = selectedOption.dataset.address || "";
+      cityField.value = selectedOption.dataset.city || "";
+      stateField.value = selectedOption.dataset.state || "";
+
+    });
+
+  });
+</script>

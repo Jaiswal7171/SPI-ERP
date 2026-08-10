@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+
+
+<head>
+  <meta charset="utf-8" />
+      <title><%= locals.clientConfig?.favicon_title || "ERP" %></title>
+<link rel="shortcut icon" href="<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
+  <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
+  <meta name="author" content="Coderthemes" />
+
+
+  <!-- Theme Config Js -->
+  <script src="/assets/js/config.js"></script>
+  <script src="demo.js"></script>
+
+  <!-- Vendor css -->
+  <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- App css -->
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+
+
+
+    <%- include('../partials/header.ejs') %>
+    <%- include('../partials/navbar.ejs') %>
+
+
+
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Vendors</h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="/expenses">Expenses</a></li>
+              <li class="breadcrumb-item active">Vendors</li>
+            </ol>
+          </div>
+        </div>
+
+
+        <div class="row">
+          <div class="col-12">
+            <div data-table data-table-rows-per-page="8" class="card">
+              <!-- Table Header -->
+              <div class="card-header border-light justify-content-between">
+                <div class="d-flex gap-2">
+                  <div class="app-search">
+                    <input data-table-search type="search" class="form-control" placeholder="Search gift card..." />
+                    <i class="ti ti-search app-search-icon text-muted"></i>
+                  </div>
+                  <button data-table-delete-selected class="btn btn-danger d-none">Delete</button>
+                </div>
+
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <span class="me-2 fw-semibold">Filter By:</span>
+
+                  <!-- Status Filter -->
+                  <div class="app-search">
+                    <select data-table-filter="gift-status" class="form-select form-control my-1 my-md-0">
+                      <option value="All">Status</option>
+                      <option value="Active">Active</option>
+                      <option value="Redeemed">Redeemed</option>
+                      <option value="Expired">Expired</option>
+                      <option value="Pending">Pending</option>
+                    </select>
+                    <i class="ti ti-activity app-search-icon text-muted"></i>
+                  </div>
+
+                  <!-- Type Filter -->
+                  <div class="app-search">
+                    <select data-table-filter="gift-type" class="form-select form-control my-1 my-md-0">
+                      <option value="All">Type</option>
+                      <option value="Digital">Digital</option>
+                      <option value="Physical">Physical</option>
+                    </select>
+                    <i class="ti ti-gift app-search-icon text-muted"></i>
+                  </div>
+
+                  <!-- Records Per Page -->
+                  <div>
+                    <select data-table-set-rows-per-page class="form-select form-control my-1 my-md-0">
+                      <option value="5">5</option>
+                      <option value="10" selected>10</option>
+                      <option value="15">15</option>
+                      <option value="20">20</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="d-flex gap-1">
+                  <a href="#" class="btn btn-primary ms-1" data-bs-toggle="modal" data-bs-target="#addGiftCardModal"> <i class="ti ti-plus fs-sm me-2"></i> Add</a>
+                </div>
+              </div>
+
+              <!-- Table -->
+              <div class="table-responsive">
+
+
+                <table class="table table-custom table-centered table-select table-hover w-100 mb-0">
+                  <thead class="bg-light align-middle bg-opacity-25 thead-sm">
+                    <tr class="text-uppercase fs-xxs">
+                      <th class="ps-3" style="width: 1%">
+                        <input data-table-select-all class="form-check-input form-check-input-light fs-14 mt-0" type="checkbox" />
+                      </th>
+
+                      <th data-table-sort>Vendor Name</th>
+                      <th data-table-sort>Email</th>
+                      <th data-table-sort>Phone</th>
+                      <th data-table-sort>GST Number</th>
+                      <th data-table-sort data-column="vendor-type">Type</th>
+                      <th data-table-sort data-column="status">Status</th>
+                      <th data-table-sort>Created On</th>
+                      <th class="text-center" style="width: 1%">Actions</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <!-- Row 1 -->
+                    <tr>
+                      <td class="ps-3">
+                        <input class="form-check-input form-check-input-light fs-14 mt-0" type="checkbox" />
+                      </td>
+
+                      <td>
+                        <h5 class="fs-sm mb-0">
+                          <a href="#" class="link-reset">Sigma Technologies</a>
+                        </h5>
+                      </td>
+
+                      <td>
+                        contact@sigmatech.com
+                      </td>
+
+                      <td>+91 9876543210</td>
+
+                      <td>27AAECS1234F1ZV</td>
+
+                      <td>
+                        <span class="badge badge-label fs-xs badge-soft-primary">Software</span>
+                      </td>
+
+                      <td class="text-success fw-semibold">
+                        <i class="ti ti-circle-filled fs-sm"></i> Active
+                      </td>
+
+                      <td>12 Apr 2025</td>
+
+                      <td>
+                        <div class="d-flex justify-content-center gap-1">
+                          <a href="#" class="btn btn-default btn-icon btn-sm">
+                            <i class="ti ti-eye fs-lg"></i>
+                          </a>
+                          <a href="#" class="btn btn-default btn-icon btn-sm">
+                            <i class="ti ti-edit fs-lg"></i>
+                          </a>
+                          <a href="#" data-table-delete-row class="btn btn-default btn-icon btn-sm">
+                            <i class="ti ti-trash fs-lg"></i>
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+
+
+              </div>
+
+              <!-- Footer -->
+              <div class="card-footer border-0">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div data-table-pagination-info="giftcards"></div>
+                  <div data-table-pagination></div>
+                </div>
+              </div>
+            </div>
+            <!-- /.card -->
+          </div>
+          <!-- /.col -->
+        </div>
+
+        <div class="modal fade" id="addGiftCardModal" tabindex="-1" aria-labelledby="addGiftCardModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+              <!-- Modal Header -->
+              <div class="modal-header bg-light">
+                <h5 class="modal-title fw-semibold" id="addGiftCardModalLabel"><i class="ti ti-gift me-2 text-primary"></i> Add New Gift Card</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+
+              <!-- Modal Form -->
+              <form id="addVendorForm" action="/expenses/save-vendor" method="POST">
+                <div class="modal-body">
+                  <div class="row g-3">
+                    <!-- Vendor Name -->
+                    <div class="col-md-6">
+                      <label class="form-label">Vendor Name <span class="text-danger">*</span></label>
+                      <input type="text" class="form-control" name="vendor_name" placeholder="e.g., Acme Corp" required />
+                    </div>
+
+                    <!-- Vendor Type -->
+                    <div class="col-md-6">
+                      <label class="form-label">Vendor Type <span class="text-danger">*</span></label>
+                      <select class="form-select" name="vendor_type" required>
+                        <option value="service" selected>Service (Default)</option>
+                        <option value="raw_material">Raw Material</option>
+                        <option value="software">Software</option>
+                        <option value="other">Other</option>
+                      </select>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="col-md-6">
+                      <label class="form-label">Email Address</label>
+                      <input type="email" class="form-control" name="email" placeholder="e.g., vendor@example.com" />
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="col-md-6">
+                      <label class="form-label">Phone Number</label>
+                      <input type="text" class="form-control" name="phone" placeholder="e.g., +1234567890" />
+                    </div>
+
+                    <!-- GST Number -->
+                    <div class="col-md-6">
+                      <label class="form-label">GST Number</label>
+                      <input type="text" class="form-control" name="gst_number" placeholder="e.g., 22AAAAA0000A1Z5" />
+                    </div>
+
+                    <!-- Address -->
+                    <div class="col-12">
+                      <label class="form-label">Address</label>
+                      <textarea class="form-control" name="address" rows="2" placeholder="Enter complete vendor address"></textarea>
+                    </div>
+
+                    <!-- Status Toggle -->
+                    <div class="col-12">
+                      <div class="d-flex flex-wrap gap-3 mt-2">
+                        <div class="form-check form-switch">
+                          <input class="form-check-input" type="checkbox" id="isVendorActive" name="status" value="active" checked />
+                          <label class="form-check-label" for="isVendorActive">Active Status</label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- /.row -->
+                </div>
+                <!-- /.modal-body -->
+
+                <!-- Modal Footer -->
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                  <button type="submit" class="btn btn-primary"><i class="ti ti-plus me-1"></i> Add Vendor</button>
+                </div>
+              </form>
+              <!-- /form -->
+            </div>
+            <!-- /.modal-content -->
+          </div>
+          <!-- /.modal-dialog -->
+        </div>
+        <!-- /.modal -->
+      </div>
+      <!-- container -->
+
+      <%- include('../partials/footer.ejs') %>
+
+
+
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- End of Main Content -->
+    <!-- ============================================================== -->
+  </div>
+
+  <script src="/assets/js/vendors.min.js"></script>
+
+  <!-- App js -->
+  <script src="/assets/js/app.js"></script>
+
+
+  <!-- Custom table -->
+  <script src="/assets/js/pages/custom-table.js"></script>
+</body>
+
+<!-- Mirrored from coderthemes.com/paces/bootstrap/apps-promo-gift-cards.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:33:48 GMT -->
+
+</html>

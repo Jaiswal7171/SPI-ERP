@@ -1,0 +1,1178 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Configuration | <%= locals.clientConfig?.favicon_title || "ERP" %>
+  </title>
+  <link rel="shortcut icon" href="<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
+  <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
+  <meta name="author" content="Coderthemes" />
+
+
+  <script src="/assets/js/config.js"></script>
+  <script src="demo.js"></script>
+  <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- new -->
+
+  <link rel="stylesheet" href="/assets/css/configuration-page.css">
+  <script src="/assets/js/configuration-page.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+</head>
+
+
+
+<body>
+
+  <div class="wrapper">
+
+    <%- include('../partials/header.ejs') %>
+    <%- include('../partials/navbar.ejs') %>
+
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Formula & Product Rules Setup</h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Configuration</a></li>
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Formula & Product Rules Setup </a></li>
+            </ol>
+          </div>
+
+
+        </div>
+
+        <hr style="
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #0a1018, transparent);
+    margin: 1px 0 24px;
+    opacity: .9;
+">
+
+        <style>
+          .table-custom thead,
+          .table-custom thead th {
+            background: #eceded !important;
+            color: #4b2020 !important;
+          }
+        </style>
+
+
+        <div class="row">
+
+
+          <div class="col-md-6 mb-4">
+
+            <div class="card">
+
+              <div class="card-body">
+
+                <div class="table-wrapper">
+
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <h4 class="card-title mb-0">Our Products</h4>
+
+                    <div class="d-flex align-items-center">
+
+                      <input type="text" class="table-search form-control form-control-sm me-2" placeholder="Search...">
+
+                      <a href="#addproducts" class="btn btn-dark btn-sm" data-bs-toggle="modal">
+
+                        <i class="ti ti-plus me-1"></i>
+                        Add Product
+                      </a>
+
+                    </div>
+
+                  </div>
+
+
+                  <div class="table-responsive">
+
+                    <table class="table table-bordered table-custom table-centered table-select table-hover w-100 mb-0 table-data">
+
+                      <thead class="bg-light align-middle bg-opacity-25 thead-sm">
+
+                        <tr class="text-uppercase fs-xxs">
+
+                          <th style="width:80px;">Sr. No.</th>
+                          <th>Product Name</th>
+                          <th>Hsn Code</th>
+                          <th>Create Date</th>
+                          <th class="text-center" style="width:1%">Actions</th>
+
+                        </tr>
+
+                      </thead>
+
+                      <tbody>
+                        <% if (products && products.length> 0) { %>
+                        <% products.forEach((product, index)=> { %>
+                        <tr>
+                          <td>
+                            <%= index + 1 %>
+                          </td>
+
+                          <td>
+                            <h6 class="mb-0">
+                              <%= capitalize(product.product_name) %>
+                            </h6>
+                          </td>
+                          <td>
+                            <h6 class="mb-0">
+                              <%= product.hsn_sac_code || "-" %>
+                            </h6>
+                          </td>
+
+                          <td>
+                            <h6 class="mb-0">
+                              <%= formatDate(product.created_at) %>
+                            </h6>
+                          </td>
+
+
+                          <td>
+                            <div class="d-flex justify-content-center gap-1">
+                              <button type="button" class="btn btn-default btn-icon btn-sm edit-product-btn" data-id="<%= product.id %>" data-bs-toggle="modal" data-bs-target="#editproductForm">
+                                <i class="ti ti-edit fs-lg"></i>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                        <% }) %>
+                        <% } else { %>
+                        <tr>
+                          <td colspan="5" class="text-center text-muted py-4">
+                            No Products Found
+                          </td>
+                        </tr>
+                        <% } %>
+                      </tbody>
+
+                    </table>
+
+                  </div>
+
+
+                  <div class="table-pagination mt-3"></div>
+
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="col-md-6 mb-4">
+            <div class="card">
+              <div class="card-body">
+                <div class="table-wrapper">
+
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <h4 class="card-title mb-0">Quotation Items Heading</h4>
+
+                    <div class="d-flex align-items-center">
+
+                      <input type="text" class="table-search form-control form-control-sm me-2" placeholder="Search...">
+
+                      <a href="#addQuoationheading" type="button" class="btn btn-dark btn-sm" data-bs-toggle="modal">
+                        <i class="ti ti-plus me-1"></i> Add Heading
+                      </a>
+
+
+                    </div>
+
+                  </div>
+
+
+                  <div class="table-responsive">
+
+                    <table class="table table-bordered table-custom table-centered table-select table-hover w-100 mb-0 table-data">
+
+                      <thead class="align-middle thead-sm" style="background:#000; color:#fff;">
+
+                        <tr class="text-uppercase fs-xxs">
+
+                          <th style="width:80px; color:#fff;">Sr. No.</th>
+
+                          <th style="color:#fff;">Category Heading</th>
+                          <th style="color:#fff;">Create Date</th>
+
+                          <th class="text-center" style="width:1%; color:#fff;">
+                            Actions
+                          </th>
+
+                        </tr>
+
+                      </thead>
+
+
+                      <tbody>
+
+                        <% if (quotationItemHeadings && quotationItemHeadings.length) { %>
+
+                        <% quotationItemHeadings.forEach((heading, index)=> { %>
+
+
+                        <tr>
+
+                          <td>
+                            <%= index + 1 %>
+                          </td>
+
+
+                          <td>
+                            <h6 class="mb-0">
+                              <%= heading.quotation_heading %>
+                            </h6>
+                          </td>
+
+                          <td>
+                            <h6 class="mb-0">
+                              <%= formatDate(heading.created_at) %>
+                            </h6>
+                          </td>
+
+
+
+                          <td>
+                            <div class="d-flex justify-content-center gap-1">
+
+                              <button type="button" class="btn btn-default btn-icon btn-sm edit-heading-btn" data-id="<%= heading.id %>" data-bs-toggle="modal" data-bs-target="#editQuoationheading">
+                                <i class="ti ti-edit fs-lg"></i>
+                              </button>
+
+                            </div>
+                          </td>
+
+
+                  </div>
+
+                  </td>
+
+
+                  </tr>
+
+
+                  <% }) %>
+
+
+                  <% } else { %>
+
+
+                  <tr>
+
+                    <td colspan="3" class="text-center text-muted py-4">
+                      No Category Heading Found
+                    </td>
+
+                  </tr>
+
+
+                  <% } %>
+
+
+                  </tbody>
+
+
+                  </table>
+
+                </div>
+
+
+                <div class="table-pagination mt-3"></div>
+
+
+              </div>
+
+
+
+
+
+            </div>
+          </div>
+
+
+
+        </div>
+
+        <section id="uomlist">
+
+
+          <div class="row">
+            <div class="col-md-6 mb-4">
+              <div class="card">
+                <div class="card-body">
+
+
+                  <div class="table-wrapper">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <h4 class="card-title mb-0">Unit of Measurement ( UOM )</h4>
+
+                      <div class="d-flex align-items-center">
+
+                        <input type="text" class="table-search form-control form-control-sm me-2" placeholder="Search...">
+                        <a href="#adduommodel" class="btn btn-dark btn-sm" data-bs-toggle="modal">
+
+                          <i class="ti ti-plus me-1"></i>
+                          Add UOM
+                        </a>
+
+
+                      </div>
+
+                    </div>
+
+
+                    <div class="table-responsive">
+                      <table class="table table-bordered table-custom table-centered table-select table-hover w-100 mb-0 table-data">
+
+                        <thead class="bg-light align-middle bg-opacity-25 thead-sm">
+                          <tr class="text-uppercase fs-xxs">
+                            <th style="width:80px;">Sr. No.</th>
+                            <th>UOM</th>
+                            <th>UOM CODE</th>
+                            <th class="text-center" style="width:1%;">Create Date</th>
+                          </tr>
+                        </thead>
+
+                        <tbody>
+
+                          <% if (uomList && uomList.length > 0) { %>
+
+                          <% uomList.forEach((uom, index) => { %>
+
+                          <tr>
+                            <td>
+                              <%= index + 1 %>
+                            </td>
+
+                            <td>
+                              <h6 class="mb-0">
+                                <%= capitalize(uom.name) %>
+                              </h6>
+                            </td>
+
+                            <td>
+                              <h6 class="mb-0">
+                                <%= capitalize(uom.code) %>
+                              </h6>
+                            </td>
+
+
+                            <td class="text-center text-nowrap">
+                              <%= formatDate(uom.created_at) %>
+                            </td>
+                          </tr>
+
+                          <% }) %>
+
+                          <% } else { %>
+
+                          <tr>
+                            <td colspan="3" class="text-center text-muted py-4">
+                              No UOM Found
+                            </td>
+                          </tr>
+
+                          <% } %>
+
+                        </tbody>
+
+                      </table>
+
+                    </div>
+
+
+                    <div class="table-pagination mt-3"></div>
+
+
+                  </div>
+
+
+
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 mb-4">
+              <div class="card">
+                <div class="card-body">
+
+
+
+                  <div class="table-wrapper">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                      <h4 class="card-title mb-0">
+                        Thickness
+                      </h4>
+
+                      <div class="d-flex align-items-center">
+
+                        <input type="text" class="table-search form-control form-control-sm me-2" placeholder="Search...">
+
+                        <a href="#addthickness" class="btn btn-dark btn-sm" data-bs-toggle="modal">
+
+                          <i class="ti ti-plus me-1"></i>
+                          Add Thickness
+
+                        </a>
+
+
+
+
+
+                      </div>
+
+                    </div>
+
+
+                    <div class="table-responsive">
+
+                      <table class="table table-bordered table-custom table-centered table-select table-hover w-100 mb-0 table-data">
+
+                        <thead class="bg-light align-middle bg-opacity-25 thead-sm">
+                          <tr class="text-uppercase fs-xxs">
+                            <th style="width:80px;">Sr. No.</th>
+                            <th>Thickness</th>
+                            <th class="text-center text-nowrap" style="width:1%;">Create Date</th>
+                          </tr>
+                        </thead>
+
+                        <tbody>
+
+                          <% if (thicknesses && thicknesses.length > 0) { %>
+
+                          <% thicknesses.forEach((thickness, index) => { %>
+
+                          <tr>
+
+                            <td>
+                              <%= index + 1 %>
+                            </td>
+
+                            <td>
+                              <h6 class="mb-0">
+                                <%= thickness.value %>
+                              </h6>
+                            </td>
+
+                            <td class="text-center text-nowrap">
+                              <%= formatDate(thickness.created_at) %>
+                            </td>
+
+                          </tr>
+
+                          <% }) %>
+
+                          <% } else { %>
+
+                          <tr>
+                            <td colspan="3" class="text-center text-muted py-4">
+                              No Thickness Found
+                            </td>
+                          </tr>
+
+                          <% } %>
+
+                        </tbody>
+
+                      </table>
+
+                    </div>
+
+
+                    <div class="table-pagination mt-3"></div>
+
+
+                  </div>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+
+
+
+
+        <div class="row">
+          <div class="col-md-6 mb-4">
+            <div class="card">
+              <div class="card-body">
+
+                <div class="table-wrapper">
+
+
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <h4 class="card-title mb-0">
+                      Product Colors
+                    </h4>
+
+
+                    <div class="d-flex align-items-center">
+                      <input type="text" class="table-search form-control form-control-sm me-2" placeholder="Search...">
+                      <a href="#addcolor" class="btn btn-dark btn-sm" data-bs-toggle="modal">
+                        <i class="ti ti-plus me-1"></i>
+                        Add Color
+                      </a>
+
+                    </div>
+
+
+                  </div>
+
+
+
+                  <div class="table-responsive">
+                    <table class="table table-bordered table-custom table-centered table-select table-hover w-100 mb-0 table-data">
+
+                      <thead class="bg-light align-middle bg-opacity-25 thead-sm">
+                        <tr class="text-uppercase fs-xxs">
+                          <th style="width:80px;">Sr. No.</th>
+                          <th>Color</th>
+                          <th class="text-center text-nowrap" style="width:1%;">Create Date</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+
+                        <% if (productColors && productColors.length > 0) { %>
+
+                        <% productColors.forEach((color, index) => { %>
+
+                        <tr>
+
+                          <td>
+                            <%= index + 1 %>
+                          </td>
+
+                          <td>
+                            <h6 class="mb-0">
+                              <%= capitalize(color.color_name) %>
+                            </h6>
+                          </td>
+
+                          <td class="text-center text-nowrap">
+                            <%= formatDate(color.created_at) %>
+                          </td>
+
+                        </tr>
+
+                        <% }) %>
+
+                        <% } else { %>
+
+                        <tr>
+                          <td colspan="3" class="text-center text-muted py-4">
+                            No Color Found
+                          </td>
+                        </tr>
+
+                        <% } %>
+
+                      </tbody>
+
+                    </table>
+
+                  </div>
+
+
+
+                  <div class="table-pagination mt-3"></div>
+
+
+                </div>
+
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+
+
+      </div>
+
+
+
+
+
+    </div>
+
+
+    <%- include('../partials/footer.ejs') %>
+
+
+
+  </div>
+
+  </div>
+
+
+  <script src="/assets/js/vendors.min.js"></script>
+
+  <!-- App js -->
+
+  <script src="assets/js/pages/custom-table.js"></script>
+  <script src="/assets/js/app.js"></script>
+
+</body>
+
+
+</html>
+
+
+
+<!----------------------------------------------------------------------------------------- Our Products  form --------------------------------------------------------------------------------->
+
+
+
+<div class="modal fade" id="addproducts" tabindex="-1" aria-labelledby="addproducts" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title d-flex align-items-center fw-semibold" id="addProducts">
+          <i class="bi bi-plus-circle-fill me-2 text-primary"></i>
+          Add Product
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <form action="/configuration/save-product" method="post" onsubmit="return confirm('Are you sure you want to save this data?');">
+        <div class="modal-body">
+
+          <div class="col-12 mb-3">
+            <label class="form-label fw-semibold">
+              Product Name *
+            </label>
+
+            <input type="text" id="product_name" name="product_name" class="form-control unique-check" data-type="product_name" placeholder="Enter Product Name" autocomplete="off" required>
+
+            <div class="invalid-feedback"></div>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label fw-semibold">
+              HSN/SAC Code *
+            </label>
+
+            <input type="number" id="hsn_sac_code" name="hsn_sac_code" class="form-control unique-check" data-type="hsn_sac_code" placeholder="Enter HSN/SAC Code" autocomplete="off" required>
+
+            <div class="invalid-feedback"></div>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+            Cancel
+          </button>
+
+          <button type="submit" id="saveProductBtn" class="btn btn-danger">
+            <i class="ti ti-check me-1"></i>
+            Save
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+<div class="modal fade" id="editproductForm" tabindex="-1" aria-labelledby="editproductForm" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title d-flex align-items-center fw-semibold" id="editproductForm">
+          <i class="bi bi-plus-circle-fill me-2 text-primary"></i>
+          Edit Product
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="editProductForm" method="post" onsubmit="return confirm('Are you sure you want to update this product?');">
+
+        <input type="hidden" id="edit_product_id" name="id">
+
+        <div class="modal-body">
+
+          <div class="mb-3">
+
+            <label class="form-label fw-semibold">
+              Product Name *
+            </label>
+
+            <input type="text" id="edit_product_name" name="product_name" class="form-control unique-check" data-type="product_name" placeholder="Enter Product Name" autocomplete="off" required>
+
+            <div class="invalid-feedback"></div>
+
+          </div>
+
+          <div class="mb-3">
+
+            <label class="form-label fw-semibold">
+              HSN/SAC Code *
+            </label>
+
+            <input type="number" id="edit_hsn_sac_code" name="hsn_sac_code" class="form-control unique-check" data-type="hsn_sac_code" placeholder="Enter HSN/SAC Code" autocomplete="off" required>
+
+            <div class="invalid-feedback"></div>
+
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+            Cancel
+          </button>
+
+          <button type="submit" class="btn btn-danger">
+            <i class="ti ti-check me-1"></i>
+            Update
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<!------------------------------------------------------------------------------------- Quotation Items Heading  form --------------------------------------------------------------------------------->
+
+
+
+<div class="modal fade" id="addQuoationheading" tabindex="-1" aria-labelledby="addQuoationheading" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-semibold" id="addQuoationheading">
+          <i class="ti ti-file-text me-2 text-danger"></i> Quotation Items Heading
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form action="/configuration/save-quotationheading" method="post" onsubmit="return confirm('Are you sure you want to save this data?');">
+        <div class="modal-body">
+          <div class="col-12">
+            <label class="form-label fw-semibold">
+              Heading Name
+            </label>
+
+            <input type="text" id="quotation_heading" name="quotation_heading" class="form-control unique-check" data-type="quotation_heading" placeholder="Enter Heading" autocomplete="off" required>
+
+            <div class="invalid-feedback"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+            Cancel
+          </button>
+
+          <button type="submit" id="saveQuotationBtn" class="btn btn-danger">
+            <i class="ti ti-check me-1"></i>
+            Save
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<div class="modal fade" id="editQuoationheading" tabindex="-1" aria-labelledby="editQuoationheading" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-semibold" id="editQuoationheading">
+          <i class="ti ti-file-text me-2 text-danger"></i> Quotation Items Heading
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="editQuotationHeadingForm" method="post" onsubmit="return confirm('Are you sure you want to update this heading?');">
+
+        <input type="hidden" id="edit_heading_id" name="id">
+
+        <div class="modal-body">
+
+          <div class="col-12">
+
+            <label class="form-label fw-semibold">
+              Heading Name
+            </label>
+
+            <input type="text" id="edit_quotation_heading" name="quotation_heading" class="form-control unique-check" data-type="quotation_heading" placeholder="Enter Heading" autocomplete="off" required>
+
+            <div class="invalid-feedback"></div>
+
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+            Cancel
+          </button>
+
+          <button type="submit" class="btn btn-danger">
+            <i class="ti ti-check me-1"></i>
+            Update
+          </button>
+
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<!------------------------------------------------------------------------------------- UOM  form --------------------------------------------------------------------------------->
+
+
+
+<div class="modal fade" id="adduommodel" tabindex="-1" aria-labelledby="adduomlabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-semibold" id="adduomlabel">
+          <i class="ti ti-file-text me-2 text-danger"></i> Add Unit of Measurement
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form action="/configuration/uom/save" method="post" onsubmit="return confirm('Are you sure you want to save this data?');">
+        <div class="modal-body">
+          <div class="row">
+
+            <div class="col-12 mb-3">
+              <label class="form-label fw-semibold">
+                UOM Code
+              </label>
+
+              <input type="text" id="uom_code" name="code" class="form-control unique-check" data-type="uom_code" placeholder="Enter UOM Code" autocomplete="off" required>
+
+              <div class="invalid-feedback"></div>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label fw-semibold">
+                UOM Name
+              </label>
+
+              <input type="text" id="uom_name" name="code" class="form-control unique-check" data-type="uom_name" placeholder="Enter UOM Name" autocomplete="off" required>
+
+              <div class="invalid-feedback"></div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+            Cancel
+          </button>
+
+          <button type="submit" id="saveUomBtn" class="btn btn-danger">
+            <i class="ti ti-check me-1"></i>
+            Save
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!------------------------------------------------------------------------------------- thickness  form --------------------------------------------------------------------------------->
+
+
+
+<div class="modal fade" id="addthickness" tabindex="-1" aria-labelledby="addthicknesslable" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-semibold" id="addthicknesslable">
+          <i class="ti ti-file-text me-2 text-danger"></i> Add Thickness
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form action="/configuration/thickness/save" method="post" onsubmit="return confirm('Are you sure you want to save this data?')">
+
+        <div class="modal-body">
+          <div class="row">
+
+            <div class="col-12 mb-3">
+              <label class="form-label fw-semibold">
+                Thickness
+              </label>
+
+              <input type="text" id="value" name="value" class="form-control unique-check" data-type="thickness" data-field="value" placeholder="e.g. 0.35 mm" autocomplete="off" required>
+              <div class="invalid-feedback"></div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+            Cancel
+          </button>
+
+          <button type="submit" id="saveThicknessBtn" class="btn btn-danger" disabled>
+            <i class="ti ti-check me-1"></i>
+            Save
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+<!------------------------------------------------------------------------------------- Product Colour  form --------------------------------------------------------------------------------->
+
+
+
+<div class="modal fade" id="addcolor" tabindex="-1" aria-labelledby="addcolorlabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-semibold" id="addcolorlabel">
+          <i class="ti ti-file-text me-2 text-danger"></i> Add Color
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form action="/configuration/save-productcolor" method="post" onsubmit="return confirm('Are you sure you want to save this data?')">
+
+        <div class="modal-body">
+          <div class="row">
+
+            <div class="col-12 mb-3">
+              <label class="form-label fw-semibold">
+                Product Color
+              </label>
+
+              <input type="text" id="color_name" name="color_name" class="form-control unique-check" data-type="product_color" data-field="color_name" placeholder="e.g. Sky Blue" autocomplete="off" required>
+
+              <div class="invalid-feedback"></div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+            Cancel
+          </button>
+
+          <button type="submit" id="saveProductColorBtn" class="btn btn-danger" disabled>
+            <i class="ti ti-check me-1"></i>
+            Save
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+
+
+<!-----------------------------------------------------------------------------------------   --------------------------------------------------------------------------------->
+
+<script>
+  const timers = {};
+
+  document.querySelectorAll(".unique-check").forEach((input) => {
+
+    input.addEventListener("input", function() {
+
+      const type = this.dataset.type;
+      const value = this.value.trim();
+
+      const form = this.closest("form");
+      const submitBtn = form.querySelector('button[type="submit"]');
+
+      const error = this.nextElementSibling;
+
+      clearTimeout(timers[type]);
+
+      this.classList.remove("is-invalid");
+      this.classList.remove("is-valid");
+
+      error.textContent = "";
+      submitBtn.disabled = false;
+
+      if (!value) {
+        return;
+      }
+
+      timers[type] = setTimeout(async () => {
+
+        try {
+
+          const response = await fetch("/configuration/check-unique", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              type,
+              value,
+              id: form.querySelector('[name="id"]')?.value || null,
+            }),
+          });
+
+          const data = await response.json();
+
+          if (data.exists) {
+
+            this.classList.add("is-invalid");
+            error.textContent = "This value already exists. Please enter a different value.";
+            submitBtn.disabled = true;
+
+          } else {
+
+            this.classList.remove("is-invalid");
+            this.classList.add("is-valid");
+
+            error.textContent = "";
+            submitBtn.disabled = false;
+
+          }
+
+        } catch (err) {
+
+          this.classList.add("is-invalid");
+          error.textContent = "Unable to validate. Please try again.";
+          submitBtn.disabled = true;
+
+          console.error(err);
+
+        }
+
+      }, 400);
+
+    });
+
+  });
+</script>
+
+<script>
+  async function loadEditData({
+    buttonClass,
+    fetchUrl,
+    formId,
+    fields,
+    errorMessage,
+    actionUrl
+  }) {
+
+    document.addEventListener("click", async (e) => {
+
+      const btn = e.target.closest(buttonClass);
+
+      if (!btn) return;
+
+      try {
+
+        const response = await fetch(`${fetchUrl}/${btn.dataset.id}`);
+
+        if (!response.ok) {
+          throw new Error(errorMessage);
+        }
+
+        const result = await response.json();
+
+        if (!result.success) {
+          throw new Error(result.message || errorMessage);
+        }
+
+        Object.entries(fields).forEach(([elementId, key]) => {
+          document.getElementById(elementId).value = result.data[key] ?? "";
+        });
+
+        document.getElementById(formId).action = `${actionUrl}/${result.data.id}`;
+
+      } catch (err) {
+
+        console.error(err);
+        alert(errorMessage);
+
+      }
+
+    });
+
+  }
+
+  loadEditData({
+    buttonClass: ".edit-product-btn",
+    fetchUrl: "/configuration/configuration/product",
+    formId: "editProductForm",
+    actionUrl: "/configuration/configuration/update-product",
+    errorMessage: "Unable to load product details.",
+    fields: {
+      edit_product_id: "id",
+      edit_product_name: "product_name",
+      edit_hsn_sac_code: "hsn_sac_code"
+    }
+  });
+
+  loadEditData({
+    buttonClass: ".edit-heading-btn",
+    fetchUrl: "/configuration/configuration/quotation-heading",
+    formId: "editQuotationHeadingForm",
+    actionUrl: "/configuration/configuration/update-quotation-heading",
+    errorMessage: "Unable to load quotation heading.",
+    fields: {
+      edit_heading_id: "id",
+      edit_quotation_heading: "quotation_heading"
+    }
+  });
+</script>

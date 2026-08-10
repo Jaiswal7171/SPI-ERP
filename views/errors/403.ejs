@@ -1,0 +1,19 @@
+<h2><%= title %></h2>
+
+<p><%= message %></p>
+
+<p>
+  <strong>URL:</strong>
+  <%= requestedUrl %>
+</p>
+
+<p>
+  <strong>Required Permission(s):</strong>
+  <%= requiredPermissions.join(", ") %>
+</p>
+
+<p>
+  <strong>Your Permissions:</strong>
+</p>
+
+<pre><%= JSON.stringify(userPermissions, null, 2) %></pre>

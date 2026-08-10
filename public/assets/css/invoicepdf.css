@@ -1,0 +1,379 @@
+/* ===========================
+   A4 PAGE
+=========================== */
+
+@page {
+  size: A4;
+  margin: 10mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: #222;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  line-height: 1.35;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ===========================
+   WRAPPER
+=========================== */
+
+.wrapper,
+.content-page,
+.container-fluid,
+.container-xxl,
+#pdf-content {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.invoice-card {
+  background: #fff;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.card-body {
+  padding: 8px !important;
+}
+
+.no-break {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.invoice-header {
+  margin-bottom: 12px;
+}
+
+.invoice-header img {
+  width: 100%;
+  display: block;
+}
+
+/* ===========================
+   TITLE
+=========================== */
+
+.tax-invoice-title {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.tax-invoice-title h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+/* ===========================
+   INVOICE GRID
+=========================== */
+
+.inv-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid #cfd3d8;
+  margin-bottom: 12px;
+}
+
+.meta-cell {
+  border-right: 1px solid #cfd3d8;
+  border-bottom: 1px solid #cfd3d8;
+  min-height: 72px;
+  padding: 7px;
+}
+
+.meta-cell:nth-child(4n) {
+  border-right: none;
+}
+
+.meta-cell:nth-last-child(-n + 4) {
+  border-bottom: none;
+}
+
+.meta-lbl {
+  font-size: 9px;
+  color: #666;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.meta-val {
+  font-size: 11px;
+  color: #222;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+/* ===========================
+   ADDRESS
+=========================== */
+
+.address-section {
+  margin-bottom: 12px;
+}
+
+.addr-box {
+  border: 1px solid #cfd3d8;
+  min-height: 135px;
+  padding: 10px;
+}
+
+.addr-title {
+  margin: -10px -10px 10px;
+  padding: 7px 10px;
+  background: #f5f6f8;
+  border-bottom: 1px solid #cfd3d8;
+  font-size: 11px;
+  color: #666;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.addr-name {
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.addr-text {
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.addr-text strong {
+  font-weight: bold;
+}
+
+/* ===========================
+   TABLE
+=========================== */
+
+.tbl-wrap {
+  margin-bottom: 12px;
+}
+
+.inv-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.inv-table thead th {
+  background: #dbe4ef;
+  color: #222;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+  border: 1px solid #cfd3d8;
+  padding: 8px 6px;
+}
+
+.inv-table tbody td {
+  border: 1px solid #d7d7d7;
+  padding: 7px;
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.inv-table tbody tr {
+  height: 32px;
+}
+
+.inv-table .text-start {
+  text-align: left;
+}
+
+.inv-table .text-center {
+  text-align: center;
+}
+
+.inv-table .text-end {
+  text-align: right;
+}
+
+.total-row td {
+  font-weight: bold;
+  background: #fff;
+}
+
+.grand-total-row td {
+  font-weight: bold;
+  font-size: 12px;
+  background: #f8f8f8;
+}
+
+/* ===========================
+   AMOUNT WORDS
+=========================== */
+
+.amt-words-box {
+  border: 1px solid #cfd3d8;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.amt-words-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.amt-words-label {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.amt-words-text {
+  text-align: right;
+  font-weight: 600;
+}
+
+/* ===========================
+   BANK
+=========================== */
+
+.bank-box {
+  border: 1px solid #cfd3d8;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  background: #f5f6f8;
+  margin: -10px -10px 10px;
+  padding: 7px 10px;
+  border-bottom: 1px solid #cfd3d8;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: #666;
+  font-weight: bold;
+}
+
+.bank-box table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bank-box td {
+  padding: 5px 4px;
+  font-size: 11px;
+}
+
+.bank-box td:first-child {
+  width: 140px;
+  font-weight: bold;
+}
+
+/* ===========================
+   GST SUMMARY
+=========================== */
+
+.gst-summary-box {
+  border: 1px solid #cfd3d8;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.gst-summary-box table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.gst-summary-box th {
+  background: #dbe4ef;
+  border: 1px solid #cfd3d8;
+  padding: 6px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.gst-summary-box td {
+  border: 1px solid #cfd3d8;
+  padding: 6px;
+  font-size: 11px;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+.invoice-footer {
+  margin-top: 18px;
+  font-size: 10px;
+  color: #444;
+}
+
+.signature-box {
+  border-top: 1px solid #999;
+  margin-top: 50px;
+  padding-top: 5px;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* ===========================
+   PRINT
+=========================== */
+
+@media print {
+  html,
+  body {
+    width: 210mm;
+    height: 297mm;
+  }
+
+  .container-fluid,
+  .container-xxl {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .table-responsive {
+    overflow: visible !important;
+  }
+
+  .row {
+    page-break-inside: avoid;
+  }
+
+  .no-break {
+    page-break-inside: avoid;
+  }
+
+  .inv-table {
+    page-break-inside: auto;
+  }
+
+  .inv-table tr {
+    page-break-inside: avoid;
+  }
+
+  .inv-table thead {
+    display: table-header-group;
+  }
+
+  .inv-table tfoot {
+    display: table-footer-group;
+  }
+}

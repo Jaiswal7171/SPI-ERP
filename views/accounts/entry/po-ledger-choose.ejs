@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Purchase Invoice Create | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
+  <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
+  <meta name="author" content="Coderthemes" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <!-- Theme Config Js -->
+  <script src="/assets/js/config.js"></script>
+
+
+  <!-- Vendor css -->
+  <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- App css -->
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+    <%- include('../../partials/header.ejs') %> <%-
+      include('../../partials/navbar.ejs') %>
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Purchase Invoice Create</h4>
+
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item">
+                <a href="javascript: void(0);">Accounts</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a href="javascript: void(0);">Purchase Invoice</a>
+              </li>
+              <li class="breadcrumb-item active">Create</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="outlook-box gap-1">
+
+          <%- include('../accounts-commom.ejs') %>
+
+
+          <div data-table data-table-rows-per-page="15" class="card h-100 mb-0 rounded-start-0 flex-grow-1 border-start-0">
+            <div class="card-header card-bg justify-content-between">
+              <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="
+    background: #e8f8ee;
+    color: #198754;
+    border-left: 5px solid #198754;
+    box-shadow: 0 2px 8px rgba(25, 135, 84, 0.15);
+    font-size: 15px;
+">
+                <i class="bi bi-receipt me-2"></i>
+                <%= voucherType.voucher_type_name %> Invoice Create
+
+              </span>
+
+              <a href="/accounts/po-invoice-list" class="btn sidebar-menu fw-semibold shadow-sm" style="
+             background: #e0e7ff;
+                      color: #4338ca;
+                      border: 1px solid #c7d2fe;
+        ">
+                <i class="ti ti-file-text me-2"></i>
+                Invoice List
+              </a>
+
+
+
+            </div>
+            <div class="card-body p-0" style="height: calc(100% - 100px)" data-simplebar data-simplebar-md>
+
+              <div class="nested-sortable-handle">
+
+                <form id="purchaseEntryForm" action="/accounts/save-entry-orders" method="POST">
+
+                  <!-- Purchase Header -->
+                  <div class="card mb-4">
+                    <div class="card-body">
+                      <div class="row g-3">
+
+
+                        <div class="col-md-3">
+                          <label class="form-label">Party A/c Name *</label>
+
+                          <select name="party_account_id" class="form-select" required>
+                            <option value="">Select Party</option>
+
+                            <% supplierLedgers.forEach(ledger => { %>
+                            <option value="<%= ledger.id %>" data-state-id="<%= ledger.state_id %>">
+                              <%= ledger.ledger_name %>
+                            </option>
+                            <% }) %>
+
+                          </select>
+
+                          <small class="text-muted">
+                            Ledgers Under <strong>Sundry Creditors</strong>
+                          </small>
+                        </div>
+
+
+
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <%- include('../../partials/footer.ejs') %>
+    </div>
+
+  </div>
+
+  <script src="/assets/js/vendors.min.js"></script>
+
+
+  <script src="/assets/js/app.js"></script>
+
+
+  <script src="/assets/plugins/sortablejs/Sortable.min.js"></script>
+
+
+  <script src="/assets/js/pages/apps-todo.js"></script>
+</body>
+
+
+</html>
+
+
+
+<div class="modal fade" id="purchaseOrderModal">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5>Pending Purchase Orders</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+
+      <div class="modal-body">
+
+        <table class="table table-bordered" id="pendingOrdersTable">
+
+          <thead>
+            <tr>
+              <th>Sr No</th>
+              <th>PO No</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <!-- Purchase orders will be loaded here -->
+          </tbody>
+
+        </table>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+
+    const partySelect = document.querySelector(
+      "select[name='party_account_id']"
+    );
+
+    const modalElement = document.getElementById(
+      "purchaseOrderModal"
+    );
+
+    const tbody = document.querySelector(
+      "#pendingOrdersTable tbody"
+    );
+
+    if (!partySelect || !modalElement || !tbody) {
+      console.error("Required elements not found.");
+      return;
+    }
+
+    const purchaseOrderModal = new bootstrap.Modal(
+      modalElement
+    );
+
+    partySelect.addEventListener("change", async function() {
+
+      tbody.innerHTML = "";
+
+      const partyAccountId = this.value;
+
+      if (!partyAccountId) {
+        return;
+      }
+
+      tbody.innerHTML = `
+            <tr>
+                <td colspan="6" class="text-center text-muted">
+                    Loading pending purchase orders...
+                </td>
+            </tr>
+        `;
+
+      try {
+
+        const response = await fetch(
+          `/accounts/api/purchase-invoice/pending/${encodeURIComponent(partyAccountId)}`, {
+            method: "GET",
+            headers: {
+              Accept: "application/json"
+            }
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error(
+            `Failed to fetch pending purchase orders. HTTP ${response.status}`
+          );
+        }
+
+        const result = await response.json();
+
+        console.log("Pending Purchase Orders:", result);
+
+        if (
+          !result.success ||
+          !Array.isArray(result.data)
+        ) {
+          throw new Error("Invalid response.");
+        }
+
+        if (result.data.length === 0) {
+
+          tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">
+                            No pending purchase orders found.
+                        </td>
+                    </tr>
+                `;
+
+        } else {
+
+          tbody.innerHTML = "";
+
+          result.data.forEach((order, index) => {
+
+            tbody.insertAdjacentHTML(
+              "beforeend",
+              `
+                        <tr>
+                            <td>
+                                ${index + 1}
+                            </td>
+
+                            <td>
+                                ${order.purchase_order_no ?? "-"}
+                            </td>
+
+                            <td>
+                                    ${order.order_date ?? "-"}
+                            </td>
+
+                         
+                            <td>
+                                ${order.status ?? "-"}
+                            </td>
+
+                            <td>
+                                <button
+                                    type="button"
+                                    class="btn btn-primary btn-sm select-po"
+                                    data-id="${order.id}"
+                                    data-uuid="${order.uuid ?? ""}"
+                                >
+                                    Select
+                                </button>
+                            </td>
+                        </tr>
+                        `
+            );
+
+          });
+        }
+
+        purchaseOrderModal.show();
+
+      } catch (error) {
+
+        console.error(
+          "Pending Purchase Orders Error:",
+          error
+        );
+
+        tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="text-center text-danger">
+                        Unable to load pending purchase orders.
+                    </td>
+                </tr>
+            `;
+
+        alert(
+          "Unable to load pending purchase orders."
+        );
+      }
+    });
+
+    tbody.addEventListener("click", (event) => {
+
+      const button = event.target.closest(".select-po");
+
+      if (!button) {
+        return;
+      }
+
+      const purchaseOrderId = button.dataset.id;
+
+      if (!purchaseOrderId) {
+        alert("Invalid Purchase Order.");
+        return;
+      }
+
+      purchaseOrderModal.hide();
+
+      window.location.href =
+        `/accounts/purchase-invoice/create/${encodeURIComponent(purchaseOrderId)}`;
+    });
+
+  });
+</script>

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Purchase Invoice Create | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script src="/assets/js/accounts/createEntry.js"></script>
+  <script src="/assets/js/accounts/gstcalculation.js"></script>
+  <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+
+  <script src="/assets/js/config.js"></script>
+
+
+  <!-- Vendor css -->
+  <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- App css -->
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+    <%- include('../../partials/header.ejs') %> <%-
+      include('../../partials/navbar.ejs') %>
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Purchase Invoice Create</h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item">
+                <a href="javascript: void(0);">Accounts</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a href="javascript: void(0);">Purchase Invoices</a>
+              </li>
+              <li class="breadcrumb-item active">Create</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="outlook-box gap-1">
+
+          <%- include('../accounts-commom.ejs') %>
+
+
+          <div data-table data-table-rows-per-page="15" class="card h-100 mb-0 rounded-start-0 flex-grow-1 border-start-0">
+            <div class="card-header card-bg d-flex justify-content-between align-items-center">
+
+              <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="
+            background: #e8f8ee;
+            color: #198754;
+            border-left: 5px solid #198754;
+            box-shadow: 0 2px 8px rgba(25, 135, 84, 0.15);
+            font-size: 15px;
+        ">
+                <i class="bi bi-receipt me-2"></i>
+                <%= voucherType.voucher_type_name %> Invoice Create
+              </span>
+
+              <a href="/accounts/receipts" class="btn sidebar-menu fw-semibold shadow-sm" style="
+             background: #e0e7ff;
+                      color: #4338ca;
+                      border: 1px solid #c7d2fe;
+        ">
+                <i class="ti ti-file-text me-2"></i>
+                Purchase Invoices
+              </a>
+
+            </div>
+
+
+
+
+
+            <div class="card-body p-0" style="height: calc(100% - 100px)" data-simplebar data-simplebar-md>
+
+
+              <!-- Purchase Order Billing Summary -->
+              <div class="card mb-4 shadow-sm">
+
+
+
+              </div>
+              <div class="nested-sortable-handle">
+
+
+                <form id="purchaseInvoiceform" action="/accounts/purchase-invoice-save" method="POST">
+
+                  <!-- Purchase Header -->
+                  <div class="card mb-4">
+                    <div class="card-body">
+                      <div class="row g-3">
+
+                        <!-- Purchase Invoice No -->
+                        <div class="col-md-3">
+                          <label class="form-label">Purchase Invoice No *</label>
+
+                          <input type="text" name="voucher_number" value="<%= nextVoucherNumber %>" class="form-control" readonly required>
+                          <input type="hidden" name="voucher_type_id" value="<%= voucherType.id %>">
+                        </div>
+
+                        <!-- Purchase Order ID -->
+                        <input type="hidden" name="purchase_order_id" value="<%= purchaseOrderId %>">
+
+
+
+                        <!-- Party -->
+                        <div class="col-md-3">
+                          <label class="form-label">Party A/c Name *</label>
+
+                          <!-- Visible Party Name -->
+                          <input type="text" class="form-control" value="<%= findledger.ledger_name %>" readonly>
+
+                          <small class="text-muted">
+                            Ledgers Under <strong>Sundry Creditors</strong>
+                          </small>
+
+
+                          <select name="party_account_id" class="form-select d-none" required>
+                            <option value="<%= findledger.id %>" data-state-id="<%= findledger.state_id %>" selected>
+                              <%= findledger.ledger_name %>
+                            </option>
+                          </select>
+
+                          <!-- Company State ID -->
+                          <input type="hidden" id="mycompanyStateId" name="mycompanyStateId" value="<%= mycompanyStateId %>">
+                        </div>
+
+                        <!-- Purchase Ledger -->
+                        <div class="col-md-3">
+                          <label class="form-label">Purchase Ledger *</label>
+
+                          <input type="text" class="form-control" value="<%= purchaseLedgerData.ledger_name %>" readonly>
+
+                          <input type="hidden" name="purchase_ledger_id" value="<%= purchaseLedgerData.id %>">
+
+                          <small class="text-muted">
+                            Ledgers from <strong>Purchase Accounts</strong>
+                          </small>
+                        </div>
+
+                        <!-- Date -->
+                        <div class="col-md-3">
+                          <label class="form-label">Date *</label>
+
+                          <input type="date" name="invoice_date" class="form-control" value="<%= new Date().toISOString().split('T')[0] %>" required>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Purchase Items -->
+                  <div class="card mb-4 shadow-sm">
+
+                    <div class="card-header bg-white py-2 px-3 d-flex justify-content-between align-items-center">
+                      <span class="fw-semibold px-3 py-1 rounded-end" style="
+      background:#e8f8ee;
+      color:#198754;
+      border-left:5px solid #198754;
+    ">
+                        <i class="bi bi-box-seam-fill me-2"></i>
+                        <%= voucherType.voucher_type_name %> Entry Items
+                      </span>
+                    </div>
+
+
+                    <div class="card-body p-2 p-md-3">
+                      <div id="purchaseItems">
+
+                        <% purchaseOrderItems.forEach((item, index) => { %>
+
+                        <div class="row g-2 g-md-3 purchase-row align-items-end mb-3">
+
+                          <!-- Hidden Fields -->
+
+                          <!-- Purchase Order Item ID -->
+                          <input type="hidden" name="items[<%= index %>][purchase_order_item_id]" value="<%= item.id %>">
+
+                          <input type="hidden" name="items[<%= index %>][stock_item_id]" value="<%= item.stock_item_id || item.product?.id || '' %>">
+
+                          <input type="hidden" name="items[<%= index %>][uom_id]" value="<%= item.uom?.id || item.uom_id || '' %>">
+
+                          <input type="hidden" name="items[<%= index %>][product_id]" value="<%= item.product_id || item.product?.id || '' %>">
+
+                          <input type="hidden" name="items[<%= index %>][gst_rate]" value="<%= Number(item.gst_rate || 0) %>">
+
+                          <!-- Item Name -->
+                          <div class="col-12 col-md-6 col-lg-4">
+                            <label class="form-label mb-1 fw-medium">
+                              Item Name
+                            </label>
+
+                            <input type="text" class="form-control" value="<%= item.product?.item_name || '' %>" readonly>
+                          </div>
+
+                          <!-- GST -->
+                          <div class="col-md-1">
+                            <label class="form-label mb-1 fw-medium">
+                              GST %
+                            </label>
+
+                            <input type="text" class="form-control" value="<%= Number(item.gst_rate || 0).toFixed(2) %>" readonly>
+                          </div>
+
+                          <!-- UOM -->
+                          <div class="col-md-1">
+                            <label class="form-label mb-1 fw-medium">
+                              UOM
+                            </label>
+
+                            <input type="text" class="form-control" value="<%= item.uom?.name || item.uom_name || '' %>" readonly>
+                          </div>
+
+                          <!-- Quantity -->
+                          <div class="col-md-1">
+                            <label class="form-label mb-1 fw-medium">
+                              Quantity *
+                            </label>
+
+                            <input type="number" name="items[<%= index %>][quantity]" class="form-control qty" value="<%= Number(item.quantity || 0).toFixed(3) %>" step="0.001" min="0.001" required>
+                          </div>
+
+                          <!-- Rate -->
+                          <div class="col-md-2">
+                            <label class="form-label mb-1 fw-medium">
+                              Rate
+                            </label>
+
+                            <input type="number" name="items[<%= index %>][rate]" class="form-control rate" value="<%= Number(item.rate || 0).toFixed(2) %>" step="0.01" readonly>
+                          </div>
+
+                          <!-- Amount -->
+                          <div class="col-md-2">
+                            <label class="form-label mb-1 fw-medium">
+                              Amount
+                            </label>
+
+                            <input type="number" name="items[<%= index %>][amount]" class="form-control amount" value="<%= Number(item.amount || 0).toFixed(2) %>" step="0.01" readonly>
+                          </div>
+
+                        </div>
+                        <% }) %>
+
+                      </div>
+                    </div>
+
+
+
+                  </div>
+
+                  <!-- Invoice Summary -->
+                  <div class="card mb-4">
+
+                    <div class="card-header bg-white py-2 px-3">
+
+                      <span class="fw-semibold px-3 py-1 rounded-end" style="
+      background:#e8f8ee;
+      color:#198754;
+      border-left:5px solid #198754;
+    ">
+                        <i class="bi bi-calculator-fill me-2"></i>
+                        Invoice Summary
+                      </span>
+
+                    </div>
+
+                    <div class="card-body">
+
+                      <div class="row g-2">
+
+                        <!-- Total Qty -->
+                        <div class="col-md-3">
+                          <label>Total Qty</label>
+
+                          <input type="number" name="total_qty" class="form-control" value="<%= purchaseOrder.total_qty ?? 0 %>" readonly>
+                        </div>
+
+                        <!-- Sub Total -->
+                        <div class="col-md-3">
+                          <label>Sub Total</label>
+
+                          <input type="number" name="sub_total" class="form-control" value="<%= purchaseOrder.sub_total ?? 0 %>" readonly>
+                        </div>
+
+
+
+                        <!-- CGST -->
+                        <div class="col-md-3 <%= Number(mycompanyStateId) === Number(findledger?.state_id) ? '' : 'd-none' %>" id="cgstBox">
+                          <label>CGST</label>
+
+                          <input type="number" name="cgst" class="form-control" value="<%= purchaseOrder.cgst ?? 0 %>" readonly>
+                        </div>
+
+                        <!-- SGST -->
+                        <div class="col-md-3 <%= Number(mycompanyStateId) === Number(findledger?.state_id) ? '' : 'd-none' %>" id="sgstBox">
+                          <label>SGST</label>
+
+                          <input type="number" name="sgst" class="form-control" value="<%= purchaseOrder.sgst ?? 0 %>" readonly>
+                        </div>
+
+                        <!-- IGST -->
+                        <div class="col-md-3 <%= Number(mycompanyStateId) === Number(findledger?.state_id) ? 'd-none' : '' %>" id="igstBox">
+                          <label>IGST</label>
+
+                          <input type="number" name="igst" class="form-control" value="<%= purchaseOrder.igst ?? 0 %>" readonly>
+                        </div>
+
+                        <!-- Round Off -->
+                        <div class="col-md-3">
+                          <label>Round Off</label>
+
+                          <input type="number" name="round_off" class="form-control" value="<%= purchaseOrder.round_off ?? 0 %>" readonly>
+                        </div>
+
+                        <!-- GST Amount -->
+                        <div class="col-md-3">
+                          <label>GST Amount</label>
+
+                          <input type="number" name="gst_amount_total" class="form-control" value="<%= purchaseOrder.gst_amount_total ?? 0 %>" readonly>
+                        </div>
+
+                        <!-- Grand Total -->
+                        <div class="col-md-3">
+                          <label>Grand Total</label>
+
+                          <input type="number" name="grand_total" class="form-control fw-bold" value="<%= purchaseOrder.grand_total ?? 0 %>" readonly>
+                        </div>
+
+                      </div>
+
+                      <!-- Submit -->
+                      <div class="d-flex justify-content-end mt-4">
+
+                        <button type="submit" class="btn btn-success px-5">
+                          <i class="bi bi-check-circle me-2"></i>
+                          Save Invoice
+                        </button>
+
+                      </div>
+
+                    </div>
+
+
+
+
+
+                  </div>
+
+                </form>
+
+
+
+              </div>
+
+            </div>
+          </div>
+          <!-- end card-->
+        </div>
+      </div>
+      <!-- container -->
+
+
+      <%- include('../../partials/footer.ejs') %>
+    </div>
+
+  </div>
+
+  <script src="/assets/js/vendors.min.js"></script>
+
+
+  <script src="/assets/js/app.js"></script>
+
+
+  <script src="/assets/plugins/sortablejs/Sortable.min.js"></script>
+
+
+  <script src="/assets/js/pages/apps-todo.js"></script>
+</body>
+
+
+</html>
+
+
+
+<script>
+  window.addEventListener("pageshow", function() {
+    document.getElementById("purchaseInvoiceform").reset();
+  });
+</script>

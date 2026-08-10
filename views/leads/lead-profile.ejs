@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+
+<!-- Mirrored from coderthemes.com/paces/bootstrap/apps-users-profile.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:33:28 GMT -->
+
+<head>
+  <meta charset="utf-8" />
+  <title>Lead Profile | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <!-- App favicon -->
+
+  <!-- Theme Config Js -->
+  <script src="/assets/js/config.js"></script>
+
+  <!-- Vendor css -->
+  <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- App css -->
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+
+
+    <%- include('../partials/header.ejs') %>
+    <%- include('../partials/navbar.ejs') %>
+
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Lead Profile</h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Sales & Marketing</a></li>
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Leads</a></li>
+              <li class="breadcrumb-item active">Lead Profile</li>
+            </ol>
+          </div>
+        </div>
+
+
+        <div class="row">
+          <div class="col-12">
+            <article class="card overflow-hidden mb-0">
+              <div class="position-relative card-side-img overflow-hidden" style="min-height: 300px; background-image: url(/assets/images/2.png)">
+                <div class="p-4 card-img-overlay rounded-start-0 auth-overlay d-flex align-items-center flex-column justify-content-center">
+                  <h3 class="text-white mb-1 fst-italic">"Every lead is an opportunity. Manage it with precision."</h3>
+                  <p class="text-white mb-4">– Sai Prime Industries</p>
+                </div>
+              </div>
+            </article>
+          </div>
+          <!-- end col-->
+        </div>
+        <!-- end row-->
+
+        <div class="px-3 mt-n4">
+          <div class="row">
+            <div class="col-xl-4">
+              <div class="card card-top-sticky">
+                <div class="card-body">
+                  <div class="d-flex align-items-center mb-4">
+                    <div class="me-3 position-relative">
+                      <img src="/assets/images/leadprofileimage.jpg" alt="avatar" class="rounded-circle" width="72" height="72" />
+                    </div>
+                    <div>
+                      <h5 class="mb-0 d-flex align-items-center">
+                        <a href="#!" class="link-reset"> <%= capitalize(lead.lead_name) %>
+                        </a>
+                      </h5>
+                      <p class="text-muted mb-2"><%= capitalize(lead.industry) %></p>
+                      <span class="badge text-bg-light badge-label">
+                        Lead ID: SP-<%= String(lead.id).padStart(6, "0") %>
+                      </span>
+                    </div>
+                    <div class="ms-auto">
+                      <div class="dropdown">
+                        <a href="#" class="btn btn-icon btn-ghost-light text-muted" data-bs-toggle="dropdown">
+                          <i class="ti ti-dots-vertical fs-xl"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li>
+                            <a class="dropdown-item" href="/leads/edit/<%= lead.id %>/<%= lead.uuid %>">Edit Profile</a>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="">
+
+                    <!-- Lead Name -->
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-building fs-xl text-primary"></i>
+                      </div>
+
+                      <p class="mb-0 fs-sm">
+                        Lead Name
+                        <span class="text-dark fw-semibold">
+                          <%= capitalize(lead.lead_name || "NA") %>
+                        </span>
+                      </p>
+                    </div>
+
+                    <!-- Contact Person -->
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-user fs-xl text-success"></i>
+                      </div>
+
+                      <p class="mb-0 fs-sm">
+                        Contact Person
+                        <span class="text-dark fw-semibold">
+                          <%= capitalize(lead.contact_person_name || "NA") %>
+                        </span>
+                      </p>
+                    </div>
+
+                    <!-- Industry -->
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-briefcase fs-xl text-warning"></i>
+                      </div>
+
+                      <p class="mb-0 fs-sm">
+                        Industry
+                        <span class="text-dark fw-semibold">
+                          <%= capitalize(lead.industry || "NA") %>
+                        </span>
+                      </p>
+                    </div>
+
+                    <!-- GST Number -->
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-file-certificate fs-xl text-info"></i>
+                      </div>
+
+                      <p class="mb-0 fs-sm">
+                        GST Number
+                        <span class="text-dark fw-semibold">
+                          <%= lead.gst_no || "NA" %>
+                        </span>
+                      </p>
+                    </div>
+
+                    <!-- Country -->
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-world fs-xl text-primary"></i>
+                      </div>
+
+                      <p class="mb-0 fs-sm">
+                        Country
+                        <span class="text-dark fw-semibold">
+                          <%= capitalize(lead.country || "NA") %>
+                        </span>
+                      </p>
+                    </div>
+
+                    <!-- State -->
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-map fs-xl text-danger"></i>
+                      </div>
+
+                      <p class="mb-0 fs-sm">
+                        State
+                        <span class="text-dark fw-semibold">
+                          <%= lead.state ? capitalize(lead.state.name) : "NA" %>
+                        </span>
+                      </p>
+                    </div>
+
+                    <!-- City -->
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-building-community fs-xl text-secondary"></i>
+                      </div>
+
+                      <p class="mb-0 fs-sm">
+                        City
+                        <span class="text-dark fw-semibold">
+                          <%= capitalize(lead.city || "NA") %>
+                        </span>
+                      </p>
+                    </div>
+
+                    <% if (hasRole("SUPER_ADMIN")) { %>
+                    <!-- Added By -->
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-user-circle fs-xl text-primary"></i>
+                      </div>
+
+                      <p class="mb-0 fs-sm">
+                        Added By
+                        <span class="text-dark fw-semibold">
+                          <%= lead.creator
+          ? capitalize(lead.creator.first_name + " " + (lead.creator.last_name || ""))
+          : "System" %>
+                        </span>
+                      </p>
+                    </div>
+                    <% } %>
+
+                    <!-- Address -->
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-home fs-xl text-warning"></i>
+                      </div>
+
+                      <p class="mb-0 fs-sm">
+                        Address
+                        <span class="text-dark fw-semibold">
+                          <%= capitalize(lead.address || "NA") %>
+                        </span>
+                      </p>
+                    </div>
+
+                    <!-- Phone -->
+                    <%
+    const whatsappNumber = `${lead.country_code || ""}${lead.phone_number || ""}`
+      .replace(/\+/g, "")
+      .replace(/\s/g, "");
+  %>
+
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-phone fs-xl text-warning"></i>
+                      </div>
+
+                      <p class="mb-0 fs-sm">
+                        Phone
+                        <span class="text-dark fw-semibold">
+                          <%= `${lead.country_code || ""} ${lead.phone_number || ""}`.trim() || "NA" %>
+
+                          <% if (lead.phone_number) { %>
+                          &nbsp;
+                          <a href="https://wa.me/<%= whatsappNumber %>" target="_blank" rel="noopener noreferrer">
+                            <i class="bi bi-whatsapp text-success"></i>
+                          </a>
+                          <% } %>
+                        </span>
+                      </p>
+                    </div>
+
+                    <!-- Alternate Phone -->
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-phone-call fs-xl text-info"></i>
+                      </div>
+
+                      <p class="mb-0 fs-sm">
+                        Alternate Phone
+                        <span class="text-dark fw-semibold">
+                          <%= lead.alternate_phone_number
+          ? `${lead.alternate_country_code || ""} ${lead.alternate_phone_number}`.trim()
+          : "NA" %>
+                        </span>
+                      </p>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-mail fs-xl text-secondary"></i>
+                      </div>
+
+                      <p class="mb-0 fs-sm">
+                        Email
+                        <% if (lead.email) { %>
+                        <a href="mailto:<%= lead.email %>" class="text-primary fw-semibold">
+                          <%= lead.email %>
+                        </a>
+                        <% } else { %>
+                        <span class="text-dark fw-semibold">NA</span>
+                        <% } %>
+                      </p>
+                    </div>
+
+                    <!-- Lead Status -->
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-flag fs-xl text-dark"></i>
+                      </div>
+
+                      <p class="mb-0 fs-sm">
+                        Lead Status
+                        <span class="text-dark fw-semibold">
+                          <%= capitalize(lead.lead_status || "NA") %>
+                        </span>
+                      </p>
+                    </div>
+
+                    <!-- Lead Source -->
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-source-code fs-xl text-primary"></i>
+                      </div>
+
+                      <p class="mb-0 fs-sm">
+                        Lead Source
+                        <span class="text-dark fw-semibold">
+                          <%= capitalize(lead.lead_source || "NA") %>
+                        </span>
+                      </p>
+                    </div>
+
+                    <!-- Budget -->
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-wallet fs-xl text-success"></i>
+                      </div>
+
+                      <p class="mb-0 fs-sm">
+                        Budget :  ₹
+                        <span class="text-dark fw-semibold">
+                          <%= capitalize(lead.budget_range || "NA") %>
+                        </span>
+                      </p>
+                    </div>
+
+                    <!-- Requirement -->
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-list-details fs-xl text-danger"></i>
+                      </div>
+
+                      <p class="mb-0 fs-sm">
+                        Requirement
+                        <span class="text-dark fw-semibold">
+                          <%= lead.requirement || "NA" %>
+                        </span>
+                      </p>
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-notes fs-xl text-warning"></i>
+                      </div>
+
+                      <p class="mb-0 fs-sm">
+                        Notes
+                        <span class="text-dark fw-semibold">
+                          <%= lead.notes || "NA" %>
+                        </span>
+                      </p>
+                    </div>
+
+                  </div>
+
+
+
+                </div>
+                <!-- end card-body-->
+              </div>
+              <!-- end card-->
+            </div>
+            <!-- end col-->
+
+            <div class="col-xl-8">
+              <div class="card">
+                <div class="card-header card-tabs d-flex align-items-center">
+                  <div class="flex-grow-1">
+                    <h4 class="card-title">Lead Timeline</h4>
+                  </div>
+                  <ul class="nav nav-tabs card-header-tabs nav-bordered">
+                    <li class="nav-item">
+                      <a href="#about-me" data-bs-toggle="tab" aria-expanded="false" class="nav-link active">
+                        <i class="ti ti-user-circle d-md-none d-block fs-lg"></i>
+                        <span class="d-none d-md-block fw-bold">About Lead</span>
+                      </a>
+                    </li>
+
+
+                  </ul>
+                </div>
+
+                <div class="card-body">
+                  <div class="tab-content">
+
+                    <div class="tab-pane show active" id="about-me">
+                      <div class="timeline">
+
+                        <% if (leadHistory && leadHistory.length) { %>
+
+                        <% leadHistory.forEach((item) => { %>
+
+                        <div class="timeline-item d-flex align-items-stretch">
+
+
+                          <div class="timeline-dot bg-<%= item.color %>"></div>
+
+                          <div class="timeline-content ps-3 pb-4">
+
+                            <h5 class="mb-1">
+                              <%= item.title %>
+
+                              <% if (item.document_date) { %>
+                              <small class="text-muted ms-2">
+                                (Actual Date: <%= formatDate(item.document_date) %>)
+                              </small>
+                              <% } %>
+                            </h5>
+
+                            <p class="mb-1 text-muted">
+                              <%= item.description %>
+                            </p>
+
+                            <small class="text-secondary">
+                              Created On: <%= formatDateTime(item.date) %>
+                            </small>
+
+                          </div>
+
+                        </div>
+
+                        <% }) %>
+
+                        <% } else { %>
+
+                        <div class="text-center py-5 text-muted">
+                          No activity found.
+                        </div>
+
+                        <% } %>
+
+                      </div>
+                    </div>
+
+
+
+                    <div class="tab-pane" id="settings">
+                      <form>
+
+                        <h5 class="mb-3 text-uppercase bg-light-subtle p-1 border-dashed border rounded border-light">
+                          Lead Information
+                        </h5>
+
+                        <div class="row">
+
+
+                          <div class="col-md-6 mb-3">
+                            <label class="form-label">Lead Name *</label>
+                            <input type="text" class="form-control" name="lead_name" required placeholder="Enter lead name" />
+                          </div>
+
+                          <div class="col-md-6 mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" name="email" placeholder="Enter email" />
+                          </div>
+
+                          <div class="col-md-3 mb-3">
+                            <label class="form-label">Country Code</label>
+                            <input type="text" class="form-control" name="country_code" required placeholder="+91" />
+                          </div>
+
+                          <div class="col-md-3 mb-3">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="text" class="form-control" name="phone_number" required placeholder="Phone number" />
+                          </div>
+
+                          <div class="col-md-3 mb-3">
+                            <label class="form-label">Alt Country Code *</label>
+                            <input type="text" class="form-control" name="alternate_country_code" required placeholder="+91" />
+                          </div>
+
+                          <div class="col-md-3 mb-3">
+                            <label class="form-label">Alternate Phone</label>
+                            <input type="text" class="form-control" name="alternate_phone_number" placeholder="Optional" />
+                          </div>
+
+                          <div class="col-md-6 mb-3">
+                            <label class="form-label">Industry</label>
+                            <input type="text" class="form-control" name="industry" placeholder="Industry type" />
+                          </div>
+
+                          <div class="col-md-6 mb-3">
+                            <label class="form-label">Lead Source</label>
+                            <input type="text" class="form-control" name="lead_source" placeholder="Facebook, Website, etc." />
+                          </div>
+
+                          <div class="col-md-6 mb-3">
+                            <label class="form-label">Lead Status</label>
+                            <select class="form-control" name="lead_status">
+                              <option value="new">New</option>
+                              <option value="contacted">Contacted</option>
+                              <option value="qualified">Qualified</option>
+                              <option value="lost">Lost</option>
+                            </select>
+                          </div>
+
+                          <div class="col-md-6 mb-3">
+                            <label class="form-label">Budget Range</label>
+                            <input type="text" class="form-control" name="budget_range" placeholder="e.g. 50k - 1L" />
+                          </div>
+
+                          <div class="col-md-4 mb-3">
+                            <label class="form-label">Country</label>
+                            <input type="text" class="form-control" name="country" />
+                          </div>
+
+                          <div class="col-md-4 mb-3">
+                            <label class="form-label">State</label>
+                            <input type="text" class="form-control" name="state" />
+                          </div>
+
+                          <div class="col-md-4 mb-3">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-control" name="city" />
+                          </div>
+
+                          <div class="col-md-12 mb-3">
+                            <label class="form-label">Address</label>
+                            <input type="text" class="form-control" name="address" />
+                          </div>
+
+                          <div class="col-md-12 mb-3">
+                            <label class="form-label">Requirement</label>
+                            <textarea class="form-control" name="requirement" rows="3"></textarea>
+                          </div>
+
+                          <div class="col-md-12 mb-3">
+                            <label class="form-label">Notes</label>
+                            <textarea class="form-control" name="notes" rows="3"></textarea>
+                          </div>
+
+                          <!-- added_by should usually come from logged-in user -->
+                          <input type="hidden" name="added_by" value="1" />
+
+                        </div>
+
+                        <div class="text-end mt-3">
+                          <button type="submit" class="btn btn-success">Save Lead</button>
+                        </div>
+
+                      </form>
+                    </div>
+
+
+
+
+
+                    <!-- end settings Data-->
+                  </div>
+                  <!-- end tab content-->
+                </div>
+
+
+
+                <!-- end card-body -->
+              </div>
+              <!-- end card-->
+            </div>
+            <!-- end col-->
+          </div>
+          <!-- end row-->
+        </div>
+      </div>
+
+
+
+      <%- include('../partials/footer.ejs') %>
+
+
+
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- End of Main Content -->
+    <!-- ============================================================== -->
+  </div>
+  <!-- END wrapper -->
+
+  <!-- end offcanvas-->
+  <!-- Vendor js -->
+  <script src="/assets/js/vendors.min.js"></script>
+
+  <!-- App js -->
+  <script src="/assets/js/app.js"></script>
+
+</body>
+
+<!-- Mirrored from coderthemes.com/paces/bootstrap/apps-users-profile.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:33:29 GMT -->
+
+</html>

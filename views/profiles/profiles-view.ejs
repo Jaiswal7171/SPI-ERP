@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+
+
+<head>
+  <meta charset="utf-8" />
+  <title><%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <link rel="shortcut icon" href="<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
+  <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
+  <meta name="author" content="Coderthemes" />
+
+
+
+  <script src="assets/js/config.js"></script>
+  <script src="demo.js"></script>
+
+
+  <link href="assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+
+  <link id="app-style" href="assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body>
+
+  <div class="wrapper">
+
+
+
+    <%- include('../partials/header.ejs') %>
+
+    <%- include('../partials/navbar.ejs') %>
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Profile</h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Paces</a></li>
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Pages</a></li>
+              <li class="breadcrumb-item active">Profile</li>
+            </ol>
+          </div>
+        </div>
+
+
+        <div class="row">
+          <div class="col-12">
+            <article class="card overflow-hidden mb-0">
+              <div class="position-relative card-side-img overflow-hidden" style="min-height: 300px; background-image: url(assets/images/2.png)">
+                <div class="p-4 card-img-overlay rounded-start-0 auth-overlay d-flex align-items-center flex-column justify-content-center">
+                  <h3 class="text-white mb-1 fst-italic">"Crafting innovation through clean design"</h3>
+                  <p class="text-white mb-4">– MyStatus</p>
+                </div>
+              </div>
+            </article>
+          </div>
+          <!-- end col-->
+        </div>
+        <!-- end row-->
+
+        <div class="px-3 mt-n4">
+          <div class="row">
+            <div class="col-xl-4">
+              <div class="card card-top-sticky">
+                <div class="card-body">
+                  <div class="d-flex align-items-center mb-4">
+                    <div class="me-3 position-relative">
+                      <img src="assets/images/users/user-1.jpg" alt="avatar" class="rounded-circle" width="72" height="72" />
+                    </div>
+                    <div>
+                      <h5 class="mb-0 d-flex align-items-center">
+                        <a href="#!" class="link-reset">David Dev</a>
+                        <img src="assets/images/flags/us.svg" alt="US" class="ms-2 rounded-circle" height="16" />
+                      </h5>
+                      <p class="text-muted mb-2">Senior Developer</p>
+                      <span class="badge text-bg-light badge-label">Team Lead</span>
+                    </div>
+                    <div class="ms-auto">
+                      <div class="dropdown">
+                        <a href="#" class="btn btn-icon btn-ghost-light text-muted" data-bs-toggle="dropdown">
+                          <i class="ti ti-dots-vertical fs-xl"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li>
+                            <a class="dropdown-item" href="#">Edit Profile</a>
+                          </li>
+                          <li>
+                            <a class="dropdown-item text-danger" href="#">Report</a>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-briefcase fs-xl"></i>
+                      </div>
+                      <p class="mb-0 fs-sm">UI/UX Designer & Full-Stack Developer</p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-school fs-xl"></i>
+                      </div>
+                      <p class="mb-0 fs-sm">
+                        Studied at
+                        <span class="text-dark fw-semibold">Stanford University</span>
+                      </p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-map-pin fs-xl"></i>
+                      </div>
+                      <p class="mb-0 fs-sm">
+                        Lives in
+                        <span class="text-dark fw-semibold">San Francisco, CA</span>
+                      </p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-users fs-xl"></i>
+                      </div>
+                      <p class="mb-0 fs-sm">
+                        Followed by
+                        <span class="text-dark fw-semibold">25.3k People</span>
+                      </p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-mail fs-xl"></i>
+                      </div>
+                      <p class="mb-0 fs-sm">
+                        Email
+                        <a href="mailto:hello&#64;example.com" class="text-primary fw-semibold">hello&#64;example.com</a>
+                      </p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-link fs-xl"></i>
+                      </div>
+                      <p class="mb-0 fs-sm">
+                        Website
+                        <a href="https://www.example.dev/" class="text-primary fw-semibold">www.example.dev</a>
+                      </p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="avatar-sm text-bg-light bg-opacity-75 d-flex align-items-center justify-content-center rounded-circle">
+                        <i class="ti ti-world fs-xl"></i>
+                      </div>
+                      <p class="mb-0 fs-sm">
+                        Languages
+                        <span class="text-dark fw-semibold">English, Japanese</span>
+                      </p>
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-2 mt-4 mb-2">
+                      <a href="#!" class="btn btn-icon rounded-circle btn-primary" title="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-facebook">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                          <path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" />
+                        </svg>
+                      </a>
+                      <a href="#!" class="btn btn-icon rounded-circle btn-info" title="Twitter-x">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-x">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                          <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+                          <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+                        </svg>
+                      </a>
+                      <a href="#!" class="btn btn-icon rounded-circle btn-danger" title="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-instagram">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                          <path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z" />
+                          <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                          <path d="M16.5 7.5v.01" />
+                        </svg>
+                      </a>
+                      <a href="#!" class="btn btn-icon rounded-circle btn-success" title="Dribbble">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-dribbble">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                          <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                          <path d="M9 3.6c5 6 7 10.5 7.5 16.2" />
+                          <path d="M6.4 19c3.5 -3.5 6 -6.5 14.5 -6.4" />
+                          <path d="M3.1 10.75c5 0 9.814 -.38 15.314 -5" />
+                        </svg>
+                      </a>
+                      <a href="#!" class="btn btn-icon rounded-circle btn-secondary" title="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-linkedin">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                          <path d="M8 11v5" />
+                          <path d="M8 8v.01" />
+                          <path d="M12 16v-5" />
+                          <path d="M16 16v-3a2 2 0 1 0 -4 0" />
+                          <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" />
+                        </svg>
+                      </a>
+                      <a href="#!" class="btn btn-icon rounded-circle btn-danger" title="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-youtube">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                          <path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" />
+                          <path d="M10 9l5 3l-5 3z" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                  <!---->
+                  <h4 class="card-title mb-3 mt-4">Skills</h4>
+
+                  <div class="d-flex flex-wrap gap-1">
+                    <a class="btn btn-light btn-sm" href="#">Product Design</a>
+                    <a class="btn btn-light btn-sm" href="#">UI/UX</a>
+                    <a class="btn btn-light btn-sm" href="#">Tailwind CSS</a>
+                    <a class="btn btn-light btn-sm" href="#">Bootstrap</a>
+                    <a class="btn btn-light btn-sm" href="#">React.js</a>
+                    <a class="btn btn-light btn-sm" href="#">Next.js</a>
+                    <a class="btn btn-light btn-sm" href="#">Vue.js</a>
+                    <a class="btn btn-light btn-sm" href="#">Figma</a>
+                    <a class="btn btn-light btn-sm" href="#">Design Systems</a>
+                    <a class="btn btn-light btn-sm" href="#">Template Authoring</a>
+                    <a class="btn btn-light btn-sm" href="#">Responsive Design</a>
+                    <a class="btn btn-light btn-sm" href="#">Component Libraries</a>
+                  </div>
+                </div>
+                <!-- end card-body-->
+              </div>
+              <!-- end card-->
+            </div>
+            <!-- end col-->
+
+            <div class="col-xl-8">
+              <div class="card">
+                <div class="card-header card-tabs d-flex align-items-center">
+                  <div class="flex-grow-1">
+                    <h4 class="card-title">My Account</h4>
+                  </div>
+                  <ul class="nav nav-tabs card-header-tabs nav-bordered">
+
+                    <li class="nav-item">
+                      <a href="#settings" data-bs-toggle="tab" aria-expanded="false" class="nav-link">
+                        <i class="ti ti-settings d-md-none d-block fs-lg"></i>
+                        <span class="d-none d-md-block fw-bold">Settings</span>
+                      </a>
+                    </li>
+
+
+                    <li class="nav-item">
+                      <a href="#configuration" data-bs-toggle="tab" aria-expanded="true" class="nav-link active">
+                        <i class="ti ti-clock d-md-none d-block fs-lg"></i>
+                        <span class="d-none d-md-block fw-bold">Configuration</span>
+                      </a>
+                    </li>
+
+                  </ul>
+                </div>
+
+
+
+
+                <div class="card-body">
+                  <div class="tab-content">
+                    <div class="tab-pane" id="about-me">
+                      <p>I'm an Admin Template Author dedicated to building clean, efficient, and highly customizable dashboards for developers and businesses. My goal is to create UI solutions that are modern, scalable, and easy to integrate.</p>
+
+                      <p>
+                        I specialize in crafting developer-friendly admin panels and UI kits using frameworks like Bootstrap, Tailwind CSS, React, Vue, Angular, Laravel, and Next.js. My templates are designed to accelerate development and provide a
+                        strong foundation for web apps, SaaS platforms, and enterprise tools.
+                      </p>
+
+                      <p class="mb-0">
+                        I focus on delivering well-structured, pixel-perfect layouts with a user-centric approach—ensuring responsive design, clean code, and seamless user experiences. Whether you're building a CRM, analytics dashboard, or backend
+                        system, my templates are made to help you build faster and smarter.
+                      </p>
+
+                      <h4 class="card-title my-3 text-uppercase fs-sm">
+                        <i class="ti ti-briefcase"></i>
+                        Professional Experience:
+                      </h4>
+
+                      <div class="timeline">
+                        <!-- Experience 1 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                          <div class="timeline-time pe-3 text-muted">2023 – Present</div>
+                          <div class="timeline-dot bg-primary"></div>
+                          <div class="timeline-content ps-3 pb-4">
+                            <h5 class="mb-1">Lead UI Developer</h5>
+                            <p class="mb-1 text-muted">Developing scalable and reusable UI components for SaaS dashboards using React, Tailwind CSS, and TypeScript.</p>
+                            <span class="text-muted fw-semibold">at CraftCode Studio</span>
+                          </div>
+                        </div>
+
+                        <!-- Experience 2 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                          <div class="timeline-time pe-3 text-muted">2021 – 2023</div>
+                          <div class="timeline-dot bg-success"></div>
+                          <div class="timeline-content ps-3 pb-4">
+                            <h5 class="mb-1">Frontend Engineer</h5>
+                            <p class="mb-1 text-muted">Built modern, responsive admin templates and UI kits using Vue, Bootstrap 5, and Laravel Blade.</p>
+                            <span class="text-muted fw-semibold">at CodeNova</span>
+                          </div>
+                        </div>
+
+                        <!-- Experience 3 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                          <div class="timeline-time pe-3 text-muted">2019 – 2021</div>
+                          <div class="timeline-dot bg-warning"></div>
+                          <div class="timeline-content ps-3 pb-4">
+                            <h5 class="mb-1">UI/UX Designer & Developer</h5>
+                            <p class="mb-1 text-muted">Designed and developed dashboard layouts and admin panel concepts, focusing on accessibility and performance.</p>
+                            <span class="text-muted fw-semibold">as Freelancer</span>
+                          </div>
+                        </div>
+
+                        <!-- Experience 4 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                          <div class="timeline-time pe-3 text-muted">2017 – 2019</div>
+                          <div class="timeline-dot bg-info"></div>
+                          <div class="timeline-content ps-3 pb-4">
+                            <h5 class="mb-1">Web Designer</h5>
+                            <p class="mb-1 text-muted">Created responsive HTML/CSS templates and themes for clients in eCommerce and portfolio niches.</p>
+                            <span class="text-muted fw-semibold">at PixelFrame Agency</span>
+                          </div>
+                        </div>
+
+                        <!-- Experience 5 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                          <div class="timeline-time pe-3 text-muted">2015 – 2017</div>
+                          <div class="timeline-dot bg-secondary"></div>
+                          <div class="timeline-content ps-3">
+                            <h5 class="mb-1">Junior Frontend Developer</h5>
+                            <p class="mb-1 text-muted">Maintained and updated legacy UI projects, gaining hands-on experience in HTML, CSS, jQuery, and Bootstrap 3.</p>
+                            <span class="text-muted fw-semibold">at DevLaunch</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <h4 class="card-title my-3 text-uppercase fs-sm">
+                        <i class="ti ti-list-check"></i>
+                        Tasks Overview:
+                      </h4>
+
+                      <div class="table-responsive">
+                        <table class="table table-centered table-custom table-sm table-nowrap table-hover mb-0">
+                          <thead class="bg-light bg-opacity-25 thead-sm">
+                            <tr class="text-uppercase fs-xxs">
+                              <th data-table-sort="task">Task</th>
+                              <th data-table-sort>Status</th>
+                              <th data-table-sort="name">Assigned By</th>
+                              <th data-table-sort>Start Date</th>
+                              <th data-table-sort>Priority</th>
+                              <th data-table-sort>Progress</th>
+                              <th data-table-sort>Total Time Spent</th>
+                              <th style="width: 30px"></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>
+                                <h5 class="fs-sm my-1">
+                                  <a href="#" class="text-body">Blazor Admin Theme – Final QA</a>
+                                </h5>
+                                <span class="text-muted fs-xs">Due in 3 days</span>
+                              </td>
+                              <td>
+                                <span class="badge badge-soft-warning">In-progress</span>
+                              </td>
+                              <td>
+                                <div class="d-flex align-items-center gap-2">
+                                  <div class="avatar avatar-sm">
+                                    <img src="assets/images/users/user-7.jpg" alt="avatar" class="img-fluid rounded-circle" />
+                                  </div>
+                                  <div>
+                                    <h5 class="text-nowrap fs-sm mb-0">Jordan Walsh</h5>
+                                    <p class="text-muted fs-xs mb-0">jordan&#64;uxlabs.io</p>
+                                  </div>
+                                </div>
+                              </td>
+                              <td>Jul 20, 2025</td>
+                              <td>
+                                <span class="badge badge-soft-danger">High</span>
+                              </td>
+                              <td>60%</td>
+                              <td>9h 10min</td>
+                              <td>
+                                <a href="#" class="text-muted fs-xxl">
+                                  <i class="ti ti-pencil"></i>
+                                </a>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <h5 class="fs-sm my-1">
+                                  <a href="#" class="text-body">Vue 3 UI Kit Refactor</a>
+                                </h5>
+                                <span class="text-muted fs-xs">Due in 8 days</span>
+                              </td>
+                              <td>
+                                <span class="badge badge-soft-success">Completed</span>
+                              </td>
+                              <td>
+                                <div class="d-flex align-items-center gap-2">
+                                  <div class="avatar avatar-sm">
+                                    <img src="assets/images/users/user-8.jpg" alt="avatar" class="img-fluid rounded-circle" />
+                                  </div>
+                                  <div>
+                                    <h5 class="text-nowrap fs-sm mb-0">Emily Foster</h5>
+                                    <p class="text-muted fs-xs mb-0">emily&#64;devspark.pro</p>
+                                  </div>
+                                </div>
+                              </td>
+                              <td>Jul 10, 2025</td>
+                              <td>
+                                <span class="badge badge-soft-success">Low</span>
+                              </td>
+                              <td>100%</td>
+                              <td>27h 20min</td>
+                              <td>
+                                <a href="#" class="text-muted fs-xxl">
+                                  <i class="ti ti-pencil"></i>
+                                </a>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <h5 class="fs-sm my-1">
+                                  <a href="#" class="text-body">HTML Email Templates Pack</a>
+                                </h5>
+                                <span class="text-muted fs-xs">Due in 1 day</span>
+                              </td>
+                              <td>
+                                <span class="badge badge-soft-warning">In-progress</span>
+                              </td>
+                              <td>
+                                <div class="d-flex align-items-center gap-2">
+                                  <div class="avatar avatar-sm">
+                                    <img src="assets/images/users/user-9.jpg" alt="avatar" class="img-fluid rounded-circle" />
+                                  </div>
+                                  <div>
+                                    <h5 class="text-nowrap fs-sm mb-0">Ella Newman</h5>
+                                    <p class="text-muted fs-xs mb-0">ella&#64;mailgenius.app</p>
+                                  </div>
+                                </div>
+                              </td>
+                              <td>Jul 18, 2025</td>
+                              <td>
+                                <span class="badge badge-soft-primary">Medium</span>
+                              </td>
+                              <td>55%</td>
+                              <td>5h 40min</td>
+                              <td>
+                                <a href="#" class="text-muted fs-xxl">
+                                  <i class="ti ti-pencil"></i>
+                                </a>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <h5 class="fs-sm my-1">
+                                  <a href="#" class="text-body">Bootstrap 5 Theme Migration</a>
+                                </h5>
+                                <span class="text-muted fs-xs">Due in 6 days</span>
+                              </td>
+                              <td>
+                                <span class="badge badge-soft-dark">On Hold</span>
+                              </td>
+                              <td>
+                                <div class="d-flex align-items-center gap-2">
+                                  <div class="avatar avatar-sm">
+                                    <img src="assets/images/users/user-10.jpg" alt="avatar" class="img-fluid rounded-circle" />
+                                  </div>
+                                  <div>
+                                    <h5 class="text-nowrap fs-sm mb-0">Daniel Rhodes</h5>
+                                    <p class="text-muted fs-xs mb-0">daniel&#64;uideck.net</p>
+                                  </div>
+                                </div>
+                              </td>
+                              <td>Jul 16, 2025</td>
+                              <td>
+                                <span class="badge badge-soft-secondary">Low</span>
+                              </td>
+                              <td>25%</td>
+                              <td>4h 15min</td>
+                              <td>
+                                <a href="#" class="text-muted fs-xxl">
+                                  <i class="ti ti-pencil"></i>
+                                </a>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <h5 class="fs-sm my-1">
+                                  <a href="#" class="text-body">SaaS Dashboard: UX Testing</a>
+                                </h5>
+                                <span class="text-muted fs-xs">Due in 9 days</span>
+                              </td>
+                              <td>
+                                <span class="badge badge-soft-danger">Outdated</span>
+                              </td>
+                              <td>
+                                <div class="d-flex align-items-center gap-2">
+                                  <div class="avatar avatar-sm">
+                                    <img src="assets/images/users/user-2.jpg" alt="avatar" class="img-fluid rounded-circle" />
+                                  </div>
+                                  <div>
+                                    <h5 class="text-nowrap fs-sm mb-0">Leo Patterson</h5>
+                                    <p class="text-muted fs-xs mb-0">leo&#64;uxcore.studio</p>
+                                  </div>
+                                </div>
+                              </td>
+                              <td>Jul 05, 2025</td>
+                              <td>
+                                <span class="badge badge-soft-danger">High</span>
+                              </td>
+                              <td>20%</td>
+                              <td>12h 30min</td>
+                              <td>
+                                <a href="#" class="text-muted fs-xxl">
+                                  <i class="ti ti-pencil"></i>
+                                </a>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <!-- end About Me data-->
+
+                    <div class="tab-pane" id="settings">
+                      <form action="/Profile/update" method="POST" class="mb-3">
+
+                        <!-- Personal Info -->
+                        <h5 class="mb-3 text-uppercase bg-light-subtle p-1 border-dashed border rounded border-light d-flex justify-content-center align-items-center gap-1">
+                          <i class="ti ti-user-circle fs-lg"></i>
+                          Personal Info
+                        </h5>
+
+                        <div class="row">
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">First Name</label>
+                              <input type="text" class="form-control" name="first_name" placeholder="Enter first name" value="<%=getstaffprofile.first_name %>" />
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Middle Name</label>
+                              <input type="text" class="form-control" name="middle_name" placeholder="Enter middle name" value="<%=getstaffprofile.middle_name %>" />
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Last Name</label>
+                              <input type="text" class="form-control" name="last_name" placeholder="Enter last name" value="<%=getstaffprofile.last_name %>" />
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Employee Code</label>
+                              <input type="text" class="form-control" name="employee_code" placeholder="Employee Code" value="<%=getstaffprofile.employee_code %>" />
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Email Address</label>
+                              <input type="email" class="form-control" name="email" placeholder="Enter email" value="<%=getstaffprofile.email %>" />
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Phone Number</label>
+                              <input type="text" class="form-control" name="phone_number" placeholder="+1 234 567 8901" value="<%=getstaffprofile.phone_number %>" />
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Date of Birth</label>
+                              <input type="date" class="form-control" name="date_of_birth" value="<%=getstaffprofile.date_of_birth %>" />
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Gender</label>
+                              <select class="form-select" name="gender" value="<%=getstaffprofile.gender %>">
+                                <option value="">Select Gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Nationality</label>
+                              <input type="text" class="form-control" name="nationality" placeholder="Nationality" value="<%=getstaffprofile.nationality %>" />
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Marital Status</label>
+                              <select class="form-select" name="marital_status" value="<%=getstaffprofile.marital_status %>">
+                                <option value="">Select Status</option>
+                                <option>Single</option>
+                                <option>Married</option>
+                                <option>Divorced</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Password</label>
+                              <input type="password" class="form-control" name="password" placeholder="Enter password" />
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Employment Info -->
+                        <h5 class="mb-3 text-uppercase bg-light-subtle p-1 border-dashed border rounded border-light d-flex justify-content-center align-items-center gap-1">
+                          <i class="ti ti-briefcase fs-lg"></i>
+                          Employment Info
+                        </h5>
+
+                        <div class="row">
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Department</label>
+                              <input type="text" class="form-control" name="department" placeholder="Department" value="<%=getstaffprofile.department %>" />
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Role</label>
+                              <input type="text" class="form-control" name="role" placeholder="Role" value="<%=getstaffprofile.role %>" />
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Designation</label>
+                              <input type="text" class="form-control" name="designation" placeholder="Designation" value="<%=getstaffprofile.designation %>" />
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Employment Type</label>
+                              <select class="form-select" name="employment_type" value="<%=getstaffprofile.employment_type %>">
+                                <option value="">Select Type</option>
+                                <option>Full Time</option>
+                                <option>Part Time</option>
+                                <option>Contract</option>
+                                <option>Intern</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Joining Date</label>
+                              <input type="date" class="form-control" name="joining_date" value="<%=getstaffprofile.joining_date %>" />
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Employment Status</label>
+                              <select class="form-select" name="employment_status" value="<%=getstaffprofile.employment_status %>">
+                                <option value="">Select Status</option>
+                                <option>Active</option>
+                                <option>Inactive</option>
+                                <option>Resigned</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Salary</label>
+                              <input type="number" class="form-control" name="salary" placeholder="Salary" value="<%=getstaffprofile.salary %>" />
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Experience -->
+                        <h5 class="mb-3 text-uppercase bg-light-subtle p-1 border-dashed border rounded border-light d-flex justify-content-center align-items-center gap-1">
+                          <i class="ti ti-clock-hour-4 fs-lg"></i>
+                          Experience Info
+                        </h5>
+
+                        <div class="row">
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Experience Type</label>
+                              <select class="form-select" name="experience_type" value="<%=getstaffprofile.experience_type %>">
+                                <option value="">Select Type</option>
+                                <option>Fresher</option>
+                                <option>Experienced</option>
+                              </select>
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Total Experience</label>
+                              <input type="text" class="form-control" name="total_experience" placeholder="Total Experience" value="<%=getstaffprofile.total_experience %>" />
+                            </div>
+                          </div>
+
+                          <div class="col-md-4">
+                            <div class="mb-3">
+                              <label class="form-label">Previous Company</label>
+                              <input type="text" class="form-control" name="previous_company" placeholder="Previous Company" value="<%=getstaffprofile.previous_company %>" />
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Address Info -->
+                        <h5 class="mb-3 text-uppercase bg-light-subtle p-1 border-dashed border rounded border-light d-flex justify-content-center align-items-center gap-1">
+                          <i class="ti ti-map-pin fs-lg"></i>
+                          Address Info
+                        </h5>
+
+                        <div class="row">
+                          <div class="col-md-12">
+                            <div class="mb-3">
+                              <label class="form-label">Address</label>
+                              <textarea class="form-control" rows="3" name="address" placeholder="Enter address">value="<%=getstaffprofile.address %>"</textarea>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Emergency Contact -->
+                        <h5 class="mb-3 text-uppercase bg-light-subtle p-1 border-dashed border rounded border-light d-flex justify-content-center align-items-center gap-1">
+                          <i class="ti ti-phone fs-lg"></i>
+                          Emergency Contact
+                        </h5>
+
+                        <div class="row">
+                          <div class="col-md-6">
+                            <div class="mb-3">
+                              <label class="form-label">Emergency Contact Number</label>
+                              <input type="text" class="form-control" name="emergency_contact_number" placeholder="Emergency Contact Number" value="<%=getstaffprofile.emergency_contact_number %>" />
+                            </div>
+                          </div>
+
+                          <div class="col-md-6">
+                            <div class="mb-3">
+                              <label class="form-label">Emergency Contact Relation</label>
+                              <input type="text" class="form-control" name="emergency_contact_relation" placeholder="Relation" value="<%=getstaffprofile.emergency_contact_relation %>" />
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Documents -->
+                        <h5 class="mb-3 text-uppercase bg-light-subtle p-1 border-dashed border rounded border-light d-flex justify-content-center align-items-center gap-1">
+                          <i class="ti ti-id fs-lg"></i>
+                          Documents
+                        </h5>
+
+                        <div class="row">
+                          <div class="col-md-6">
+                            <div class="mb-3">
+                              <label class="form-label">PAN Card</label>
+                              <input type="text" class="form-control" name="pan_card" placeholder="PAN Card Number" value="<%=getstaffprofile.pan_card %>" />
+                            </div>
+                          </div>
+
+                          <div class="col-md-6">
+                            <div class="mb-3">
+                              <label class="form-label">Aadhar Card</label>
+                              <input type="text" class="form-control" name="aadhar_card" placeholder="Aadhar Card Number" value="<%=getstaffprofile.aadhar_card %>" />
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Profile Photo -->
+                        <div class="mb-4">
+                          <label class="form-label">Profile Photo</label>
+                          <input class="form-control" type="file" id="profilephoto" name="profilephoto" value="<%=getstaffprofile.profilephoto %>" />
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="text-end mt-4">
+                          <button type="submit" class="btn btn-success">
+                            Save Changes
+                          </button>
+                        </div>
+
+                      </form>
+                    </div>
+
+
+
+
+
+                    <div class="tab-pane show active" id="configuration">
+
+                      <form action="/profile/update" method="POST" class="mb-3">
+                        <div class="row g-3">
+
+                          <!-- Row 1 -->
+                          <div class="col-md-4">
+                            <label class="form-label">Client Name</label>
+                            <input type="text" name="client_name" class="form-control" placeholder="Enter Client Name" value="<%= configuration ? configuration.client_name : '' %>">
+                          </div>
+
+                          <div class="col-md-4">
+                            <label class="form-label">Owner Name</label>
+                            <input type="text" name="owner_name" class="form-control" placeholder="Enter Owner Name" value="<%= configuration ? configuration.owner_name : '' %>">
+                          </div>
+
+                          <div class="col-md-4">
+                            <label class="form-label">Mobile Number 1</label>
+                            <input type="text" name="mobile_no_1" class="form-control" placeholder="Primary Mobile Number" value="<%= configuration ? configuration.mobile_no_1  : '' %>">
+                          </div>
+
+                          <!-- Row 2 -->
+                          <div class="col-md-4">
+                            <label class="form-label">Mobile Number 2</label>
+                            <input type="text" name="mobile_no_2" class="form-control" placeholder="Secondary Mobile Number" value="<%= configuration ? configuration.mobile_no_2  : '' %>">
+                          </div>
+
+                          <div class="col-md-4">
+                            <label class="form-label">WhatsApp Number</label>
+                            <input type="text" name="whatsapp_no" class="form-control" placeholder="WhatsApp Number" value="<%= configuration ? configuration.whatsapp_no  : '' %>">
+                          </div>
+
+                          <div class="col-md-4">
+                            <label class="form-label">Business Email</label>
+                            <input type="email" name="business_email" class="form-control" placeholder="Business Email" value="<%= configuration ? configuration.business_email  : '' %>">
+                          </div>
+
+                          <!-- Row 3 -->
+                          <div class="col-md-4">
+                            <label class="form-label">Software URL</label>
+                            <input type="url" name="software_url" class="form-control" placeholder="https://example.com" value="<%= configuration ? configuration.software_url  : '' %>">
+                          </div>
+
+                          <div class="col-md-4">
+                            <label class="form-label">Favicon Title</label>
+                            <input type="text" name="favicon_title" class="form-control" placeholder="Favicon Title" value="<%= configuration ? configuration.favicon_title  : '' %>">
+                          </div>
+
+                          <div class="col-md-4">
+                            <label class="form-label">Software Activation Date</label>
+                            <input type="date" name="software_activation_date" class="form-control" value="<%= configuration ? configuration.software_activation_date  : '' %>">
+                          </div>
+
+                          <!-- Row 4 (Assets) -->
+                          <div class="col-md-4">
+                            <label class="form-label">Company Logo</label>
+                            <input type="file" name="company_logo" class="form-control" accept="image/*" value="<%= configuration ? configuration.company_logo  : '' %>">
+                          </div>
+
+                          <div class="col-md-4">
+                            <label class="form-label">Favicon Icon</label>
+                            <input type="file" name="favicon_icon" class="form-control" accept="image/*" value="<%= configuration ? configuration.favicon_icon  : '' %>">
+                          </div>
+
+                          <div class="col-md-4">
+                            <label class="form-label">Profile Wallpaper</label>
+                            <input type="file" name="profile_wallpaper" class="form-control" accept="image/*" value="<%= configuration ? configuration.profile_wallpaper  : '' %>">
+                          </div>
+
+                          <!-- Row 5 -->
+                          <div class="col-md-4">
+                            <label class="form-label">Facebook URL</label>
+                            <input type="url" name="facebook_url" class="form-control" placeholder="Facebook Page Link" value="<%= configuration ? configuration.facebook_url  : '' %>">
+                          </div>
+
+                          <div class="col-md-4">
+                            <label class="form-label">Instagram URL</label>
+                            <input type="url" name="instagram_url" class="form-control" placeholder="Instagram Profile Link" value="<%= configuration ? configuration.instagram_url : '' %>">
+                          </div>
+
+                          <div class="col-md-4">
+                            <label class="form-label">LinkedIn URL</label>
+                            <input type="url" name="linkedin_url" class="form-control" placeholder="LinkedIn Profile Link" value="<%= configuration ? configuration.linkedin_url:''  %>">
+                          </div>
+
+                          <!-- Row 6 -->
+                          <div class="col-md-4">
+                            <label class="form-label">GST Number</label>
+                            <input type="text" name="gst_number" class="form-control" placeholder="GST Number" value="<%=  configuration ?  configuration.gst_number : '' %>">
+                          </div>
+
+                          <div class="col-md-4">
+                            <label class="form-label">Business Category</label>
+                            <select name="business_type" class="form-select" value="<%= configuration ? configuration.business_type : '' %>">
+                              <option value="">Select Business Type</option>
+                              <option>Private Limited</option>
+                              <option>Public Limited</option>
+                              <option>Partnership</option>
+                              <option>Sole Proprietorship</option>
+                              <option>Startup</option>
+                            </select>
+                          </div>
+
+                          <div class="col-md-4">
+                            <label class="form-label">Admin Username</label>
+                            <input type="text" name="admin_username" class="form-control" placeholder="Admin Username" value="<%= configuration ? configuration.admin_username:''  %>">
+                          </div>
+
+                          <!-- Row 7 -->
+                          <div class="col-md-4">
+                            <label class="form-label">Admin Password</label>
+                            <input type="password" name="admin_password" class="form-control" placeholder="Admin Password" value="< %= configuration ? configuration.admin_password: '' %>">
+                          </div>
+
+                          <!-- Full width -->
+                          <div class="col-md-12">
+                            <label class="form-label">Business Address</label>
+                            <textarea name="business_address" class="form-control" rows="3" placeholder="Enter Complete Business Address" value="<%= configuration ? configuration.business_address : ''  %>"></textarea>
+                          </div>
+
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                          <button type="reset" class="btn btn-light">Reset</button>
+                          <button type="submit" class="btn btn-dark">Save Configuration</button>
+                        </div>
+                      </form>
+
+                    </div>
+
+
+
+
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <footer class="footer">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-6 text-center text-md-start">
+              <script>
+                document.write(new Date().getFullYear())
+              </script>
+              © Paces - By <span class="fw-bold text-decoration-underline text-uppercase text-reset fs-12">Coderthemes</span>
+            </div>
+            <div class="col-md-6">
+              <div class="d-none d-md-flex justify-content-end gap-3">
+                <a href="javascript: void(0);" class="link-reset">About</a>
+                <a href="javascript: void(0);" class="link-reset">Support</a>
+                <a href="javascript: void(0);" class="link-reset">Contact Us</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <!-- end Footer -->
+
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- End of Main Content -->
+    <!-- ============================================================== -->
+  </div>
+
+
+  <script src="assets/js/vendors.min.js"></script>
+
+  <!-- App js -->
+  <script src="assets/js/app.js"></script>
+
+</body>
+
+<!-- Mirrored from coderthemes.com/paces/bootstrap/apps-users-profile.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:33:29 GMT -->
+
+</html>

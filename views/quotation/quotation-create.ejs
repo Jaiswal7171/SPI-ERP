@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Create Quotation | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+  <script src="/assets/js/config.js"></script>
+  <script src="demo.js"></script>
+
+  <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+
+<style>
+  .remove-row-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #212529;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+
+  .remove-row-btn:hover {
+    background: #dc3545;
+    transform: scale(1.12) rotate(90deg);
+    box-shadow: 0 6px 14px rgba(220, 53, 69, 0.35);
+  }
+
+  .remove-row-btn:active {
+    transform: scale(0.95);
+  }
+
+  .remove-row-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.25);
+  }
+</style>
+
+
+
+<body>
+
+  <div class="wrapper">
+
+
+    <%- include('../partials/header.ejs') %>
+    <%- include('../partials/navbar.ejs') %>
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Quotation Creation</h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Sales & Marketing</a></li>
+              <li class="breadcrumb-item"><a href="/quotation">Quotation</a></li>
+              <li class="breadcrumb-item active">Create</li>
+            </ol>
+          </div>
+        </div>
+
+
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header">
+                <h4 class="card-title mb-0">1. Client Details</h4>
+              </div>
+              <div class="card-body">
+
+
+
+
+
+                <form id="quoatationCreateForm" action="/quotation/save-quotation" method="post">
+
+
+
+                  <input type="hidden" name="lead_id" value="<%= leadinfo?.id || '1' %>">
+
+                  <div class="row g-3">
+
+
+
+                    <div class="col-12 col-md-4">
+                      <label class="form-label">Quotation Date*</label>
+                      <input type="datetime-local" name="quotation_date" data-provider="flatpickr" data-altFormat="F j, Y" class="form-control flatpickr-input" id="orderDate" required />
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                      <label class="form-label">Delivery Date*</label>
+                      <input type="datetime-local" name="delivery_date" data-provider="flatpickr" data-altFormat="F j, Y" class="form-control flatpickr-input" id="deliveryDate" required />
+                    </div>
+
+                    <!-- Marketing Person -->
+<div class="col-12 col-md-4">
+    <div class="d-flex align-items-center justify-content-between mb-1">
+        <label for="marketingPerson" class="form-label mb-0">
+            Marketing Person <span class="text-danger">*</span>
+        </label>
+        <small class="text-muted">Read Only</small>
+    </div>
+
+    <input
+        type="text"
+        class="form-control"
+        name="marketing_person"
+        id="marketingPerson"
+        value="<%= leadinfo?.contact_person_name || '' %>"
+        placeholder="Marketing Person"
+        readonly
+        required>
+</div>
+
+<!-- Party / Company Name -->
+<div class="col-12 col-md-4">
+    <div class="d-flex align-items-center justify-content-between mb-1">
+        <label for="partyName" class="form-label mb-0">
+            <input type="radio" name="display_name_type" value="company" checked>
+            Party / Company Name <span class="text-danger">*</span>
+        </label>
+        <small class="text-muted">Read Only</small>
+    </div>
+
+    <input
+        type="text"
+        class="form-control"
+        id="partyName"
+        name="lead_name"
+        value="<%= leadinfo?.lead_name || '' %>"
+        placeholder="Party / Company Name"
+        readonly>
+</div>
+
+<!-- Contact Person Name -->
+<div class="col-12 col-md-4">
+    <div class="d-flex align-items-center justify-content-between mb-1">
+        <label for="contact_person_name" class="form-label mb-0">
+            <input type="radio" name="display_name_type" value="contact">
+            Contact Person Name <span class="text-danger">*</span>
+        </label>
+        <small class="text-muted">Read Only</small>
+    </div>
+
+    <input
+        type="text"
+        class="form-control"
+        id="contact_person_name"
+        name="contact_person_name"
+        value="<%= leadinfo?.contact_person_name || '' %>"
+        placeholder="Contact Person Name"
+        readonly>
+</div>
+
+
+
+
+
+
+
+
+
+                    <div class="col-12 col-md-4">
+                      <div class="d-flex align-items-center justify-content-between mb-1">
+                        <label for="email" class="form-label mb-0">Email <span class="text-danger">*</span></label>
+                        <small class="text-muted">Read Only</small>
+                      </div>
+
+                      <input type="email" class="form-control" name="email" id="email" value="<%= leadinfo?.email || '' %>" placeholder="mason.carter@shopmail.com" readonly required />
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                      <div class="d-flex align-items-center justify-content-between mb-1">
+                        <label for="contact" class="form-label mb-0">Contact <span class="text-danger">*</span></label>
+                        <small class="text-muted">Read Only</small>
+                      </div>
+
+                      <input type="text" class="form-control" name="contact" id="contact" value="<%= leadinfo?.phone_number ? (leadinfo.country_code ? leadinfo.country_code + ' ' : '') + leadinfo.phone_number : '' %>" placeholder="Contact Number" readonly required />
+                    </div>
+
+
+
+                    <div class="col-12 col-md-4">
+                      <label class="form-label">GST No.</label>
+                      <input type="text" class="form-control" name="gst_no" id="gstNo" value="<%= leadinfo?.gst_no || '' %>" placeholder="GST Number" / >
+                    </div>
+
+
+
+                    <div class="card-header">
+                      <h4 class="card-title mb-0">2. Product Details</h4>
+                    </div>
+
+                    <div id="dynamic-blocks-container"></div>
+
+                    <div class="mt-3 d-flex gap-2">
+                      <button type="button" id="add-block-btn" class="btn btn-primary">
+                        Add More Item Block
+                      </button>
+                    </div>
+
+
+                    <template id="block-template">
+                      <div class="dynamic-block-item border rounded p-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+
+                          <!-- HEADER -->
+                          <div class="row g-2">
+                            <div class="col-md-6">
+                              <select class="form-select heading-select" required>
+                                <option value="">Select Heading</option>
+
+                                <% quotationItemHeading.forEach(product => { %>
+                                <option value="<%= product.id %>">
+                                  <%= product.quotation_heading %>
+                                </option>
+                                <% }) %>
+                              </select>
+                            </div>
+
+                            <div class="col-md-6">
+                              <select class="form-select unit-select" required>
+                                <option value="">Select Unit</option>
+
+                                <option value="NOS">NOS (Numbers)</option>
+                                <option value="RMT">Running Meter</option>
+                                <option value="PCS">PCS (Pieces)</option>
+                                <option value="KG">KG (Kilogram)</option>
+                                <option value="G">G (Gram)</option>
+                                <option value="TON">TON (Metric Ton)</option>
+
+                                <option value="M">M (Meter)</option>
+                                <option value="MM">MM (Millimeter)</option>
+                                <option value="CM">CM (Centimeter)</option>
+                                <option value="FT">FT (Feet)</option>
+                                <option value="IN">IN (Inch)</option>
+
+                                <option value="SQFT">SQFT (Square Feet)</option>
+                                <option value="SQM">SQM (Square Meter)</option>
+
+                              </select>
+                            </div>
+                          </div>
+
+
+                          <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-secondary btn-sm add-row-btn">
+                              + Add Row
+                            </button>
+                            <button type="button" class="btn btn-danger btn-sm remove-block-btn">
+                              Remove Block
+                            </button>
+                          </div>
+                        </div>
+                        <div class="rows-container"></div>
+                      </div>
+                    </template>
+
+
+
+
+                    <template id="row-template">
+                      <div class="dynamic-row position-relative mb-4 p-3 border rounded bg-light">
+
+                        <!-- Small Remove Button -->
+                        <button type="button" class="btn btn-dark btn-sm remove-row-btn position-absolute" style="top:10px; right:10px; width:28px; height:28px; padding:0; border-radius:50%; line-height:1;">
+                          ✕
+                        </button>
+
+                        <input type="hidden" name="quotation_item_heading_id[]" class="row-header-id">
+                        <input type="hidden" name="quotation_item_unit[]" class="row-header-unit-id">
+
+                        <div class="row g-2 align-items-end mb-2">
+
+                          <div class="col-xl-3 col-md-6 col-12">
+                            <label class="form-label">Product</label>
+                            <select name="product_id[]" class="form-select product-select" required>
+                              <option value="">Select Product</option>
+
+                              <% products.forEach(product => { %>
+                              <option value="<%= product.id %>">
+                                <%= product.product_name %>
+                              </option>
+                              <% }) %>
+                            </select>
+                          </div>
+                          <div class="col-xl-3 col-md-6 col-12">
+                            <label class="form-label">Description <small class="text-muted">(20-25 chars max)</small></label>
+                            <input type="text" value="You Can Add Other Data here" name="quotation_item_des[]" class="form-control" required>
+                          </div>
+
+                          <div class="col-xl-2 col-sm-4 col-6">
+                            <label class="form-label">UOM</label>
+                            <select name="uom_id[]" class="form-select uom-select" required>
+                              <option value="">Select UOM</option>
+                            </select>
+                          </div>
+
+                          <div class="col-xl-2 col-sm-4 col-6">
+                            <label class="form-label">Color</label>
+                            <select name="color_id[]" class="form-select color-select" required>
+                              <option value="">Color</option>
+                              <% productColors.forEach(color => { %>
+                              <option value="<%= color.id %>"><%= color.color_name %></option>
+                              <% }) %>
+                            </select>
+                          </div>
+
+                          <div class="col-xl-2 col-sm-4 col-12">
+                            <label class="form-label">Thickness</label>
+                            <select name="thickness_id[]" class="form-select thickness-select" required>
+                              <option value="">Select Thickness</option>
+                            </select>
+                          </div>
+
+
+
+
+
+                          <!-- new -->
+
+
+
+
+                        </div>
+
+                        <!-- Second Row -->
+                        <div class="row g-2 align-items-end">
+
+                          <div class="col-md-2">
+                            <label>Length</label>
+                            <input type="text" step="0.01" name="length[]" class="form-control" required>
+                          </div>
+
+                          <div class="col-md-2">
+                            <label>Width</label>
+                            <input type="text" step="0.01" name="width[]" class="form-control" required>
+                          </div>
+
+                          <div class="col-md-2">
+                            <label>Qty</label>
+                            <input type="text" name="qty[]" class="form-control" required>
+                          </div>
+
+                          <div class="col-md-2">
+                            <label>Weight</label>
+                            <input type="text" name="weight[]" class="form-control weight-input" readonly>
+                          </div>
+
+                          <div class="col-md-2">
+                            <label>Rate</label>
+                            <input type="text" name="rate[]" class="form-control" required>
+                          </div>
+
+                          <div class="col-md-2">
+                            <label>Amount</label>
+                            <input type="text" name="amount[]" class="form-control amount-input" readonly>
+                          </div>
+
+                        </div>
+
+                      </div>
+                    </template>
+
+
+
+                    <div class="col-12 text-center mt-4">
+                      <div class="row mt-4">
+
+                        <div class="col-md-12 text-end">
+
+                          <h4>
+                            Total Amount :
+                            ₹ <span id="grand-total">0.00</span>
+                          </h4>
+
+                        </div>
+
+                      </div>
+
+                      <button type="button" class="btn btn-light me-2">Cancel</button>
+                      <button type="submit" class="btn btn-primary">Save Order</button>
+                    </div>
+
+                  </div>
+
+
+
+                </form>
+
+
+
+              </div>
+              <!-- end card-body-->
+            </div>
+            <!-- end card-->
+          </div>
+          <!-- end col-->
+        </div>
+        <!-- end row-->
+      </div>
+
+
+      <%- include('../partials/footer.ejs') %>
+
+
+
+    </div>
+
+
+  </div>
+
+
+
+
+  <script src="/assets/js/vendors.min.js"></script>
+  <script src="/assets/js/app.js"></script>
+
+  <script>
+    window.RULE_MAP = <%- JSON.stringify(ruleMap) %>;
+  </script>
+
+  <script src="/assets/js/quotation/quotation-blocks.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/13.0.3/math.min.js"></script>
+  <script src="/assets/js/quotation/quotation-calculator.js"></script>
+  <script src="/assets/js/quotation/quotation-dependent-dropdown.js"></script>
+
+</body>
+
+
+</html>
+<script>
+  window.addEventListener("pageshow", function() {
+    document.getElementById("quoatationCreateForm").reset();
+  });
+</script>

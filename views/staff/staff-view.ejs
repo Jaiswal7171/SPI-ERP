@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+
+
+<head>
+  <meta charset="utf-8" />
+  <title><%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
+  <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
+  <meta name="author" content="Coderthemes" />
+
+  <!-- App favicon -->
+  <link rel="shortcut icon" href="<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <!-- Theme Config Js -->
+  <script src="assets/js/config.js"></script>
+  <script src="demo.js"></script>
+
+  <!-- Vendor css -->
+  <link href="assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- App css -->
+  <link id="app-style" href="assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+
+
+
+    <%- include('../partials/header.ejs') %>
+
+    <%- include('../partials/navbar.ejs') %>
+
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Staff Management</h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">HRMS</a></li>
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Our staff</a></li>
+
+            </ol>
+          </div>
+        </div>
+
+
+        <div class="row">
+          <div class="col-lg-12">
+            <form class="card border p-3">
+              <div class="row gap-3">
+                <!-- Search Input -->
+                <div class="col-lg-4">
+                  <div class="app-search">
+                    <input type="text" class="form-control" placeholder="Search" />
+                    <i class="ti ti-search app-search-icon text-muted"></i>
+                  </div>
+                </div>
+
+                <div class="col">
+                  <div class="d-flex flex-wrap align-items-center gap-2">
+                    <span class="me-2 fw-semibold">Filter By:</span>
+
+                    <!-- Designation Filter -->
+                    <div class="app-search">
+                      <select class="form-select form-control my-1 my-md-0">
+                        <option selected>Designation</option>
+                        <option value="Backend Engineer">Backend Engineer</option>
+                        <option value="Content Strategist">Content Strategist</option>
+                        <option value="Full Stack Developer">Full Stack Developer</option>
+                        <option value="Data Scientist">Data Scientist</option>
+                      </select>
+                      <i class="ti ti-user-check app-search-icon text-muted"></i>
+                    </div>
+
+
+
+                    <!-- Department Filter -->
+                    <div class="app-search">
+                      <select class="form-select form-control my-1 my-md-0">
+                        <option selected>Department</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Development">Development</option>
+                        <option value="Data">Data</option>
+                      </select>
+                      <i class="ti ti-stack-2 app-search-icon text-muted"></i>
+                    </div>
+
+
+                    <a href="/staff/create" class="btn btn-warning d-inline-flex align-items-center gap-2">
+                      <i class="ri-add-line"></i>
+                      Add New
+                    </a>
+
+                    <!-- Layout Toggle Buttons -->
+
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="row">
+
+
+
+          <% allStaffs.forEach((staff) => { %>
+
+          <div class="col-md-6 col-xxl-3">
+            <div class="card card-h-100">
+              <div class="card-body">
+
+                <div class="d-flex align-items-center mb-4">
+                  <div class="me-3 position-relative avatar-hover-zoom">
+                    <img src="<%= staff.avatar%>" class="rounded-circle" width="72" height="72" />
+                  </div>
+
+                  <div>
+                    <h5 class="mb-1 d-flex align-items-center">
+                      <a href="/staff/profile/<%= staff.uuid %>" class="link-reset">
+                        <%= capitalize(staff.first_name) %> <%= capitalize(staff.last_name) %>
+                      </a>
+                    </h5>
+
+                    <p class="text-muted mb-1">
+                      <%= staff.department && staff.department.department_name
+      ? capitalize(staff.department.department_name)
+      : 'NA'
+    %>
+                    </p>
+                  </div>
+                  <div class="ms-auto">
+                    <div class="dropdown">
+                      <a href="#" class="btn btn-icon btn-ghost-light text-muted" data-bs-toggle="dropdown">
+                        <i class="ti ti-dots-vertical fs-xl"></i>
+                      </a>
+                      <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="/staff/edit/<%= staff.uuid %>"><i class="ti ti-edit me-2"></i>Edit</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="ti ti-ban me-2"></i>Block</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <ul class="list-unstyled text-muted mb-4">
+
+                  <!-- ROLE -->
+                  <li class="mb-2">
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="avatar-xs">
+                        <span class="avatar-title text-bg-light rounded-circle">
+                          <i class="ti ti-user"></i>
+                        </span>
+                      </div>
+
+                      <h5 class="fs-base mb-0 fw-medium">
+                        <%= staff.designation
+      ? capitalize(staff.designation.designation_name)
+      : 'NA'
+  %>
+                      </h5>
+                      </h5>
+                    </div>
+                  </li>
+
+                  <!-- EMAIL -->
+                  <li class="mb-2">
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="avatar-xs">
+                        <span class="avatar-title text-bg-light rounded-circle">
+                          <i class="ti ti-mail"></i>
+                        </span>
+                      </div>
+
+                      <h5 class="fs-base mb-0 fw-medium">
+                        <% if (staff.email) { %>
+                        <a href="mailto:<%= staff.email %>" class="link-reset">
+                          <%= staff.email %>
+                        </a>
+                        <% } else { %>
+                        NA
+                        <% } %>
+                      </h5>
+                    </div>
+                  </li>
+
+                  <!-- PHONE -->
+                  <li class="mb-2">
+                    <div class="d-flex align-items-center gap-2">
+
+                      <div class="avatar-xs">
+                        <span class="avatar-title text-bg-light rounded-circle">
+                          <i class="ti ti-phone"></i>
+                        </span>
+                      </div>
+
+                      <h5 class="fs-base mb-0 fw-medium">
+                        <% if (staff.phone_number) { %>
+
+                        <a href="tel:<%= staff.phone_number %>" class="link-reset me-2">
+                          <%= staff.phone_number %>
+                        </a>
+
+                        <!-- WhatsApp Icon -->
+                        <a href="https://wa.me/<%= staff.phone_number.replace(/[^0-9]/g, '') %>" target="_blank" class="link-reset" title="Chat on WhatsApp">
+                          <i class="ti ti-brand-whatsapp text-success fs-5"></i>
+                        </a>
+
+                        <% } else { %>
+                        NA
+                        <% } %>
+                      </h5>
+
+                    </div>
+                  </li>
+
+                </ul>
+
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="text-muted fs-xs">
+                    <p>Created At: <%= formatDateTime(staff.created_at) %></p>
+                  </span>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <% }) %>
+
+
+
+
+
+        </div>
+
+
+
+      </div>
+      <!-- container -->
+
+      <%- include('../partials/footer.ejs') %>
+
+
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- End of Main Content -->
+    <!-- ============================================================== -->
+  </div>
+  <!-- END wrapper -->
+
+
+  <!-- end offcanvas-->
+  <!-- Vendor js -->
+  <script src="assets/js/vendors.min.js"></script>
+
+  <!-- App js -->
+  <script src="assets/js/app.js"></script>
+
+</body>
+
+<!-- Mirrored from coderthemes.com/paces/bootstrap/apps-users-contacts.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:33:28 GMT -->
+
+</html>

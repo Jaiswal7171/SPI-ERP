@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+
+
+<head>
+  <meta charset="utf-8" />
+  <title>Dashboard | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+  <link rel="shortcut icon" href="<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+
+
+  <!-- Theme Config Js -->
+  <script src="assets/js/config.js"></script>
+  <script src="demo.js"></script>
+
+  <!-- Vendor css -->
+  <link href="assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- App css -->
+  <link id="app-style" href="assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+
+
+
+    <%- include('../partials/header.ejs') %>
+    <%- include('../partials/navbar.ejs') %>
+
+
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Dashboard</h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Sai Prime Industries</a></li>
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Sales Dashboard</a></li>
+            </ol>
+          </div>
+        </div>
+
+
+        <div class="row">
+          <div class="col-xxl-9">
+            <div class="card">
+              <div class="card-body p-0">
+                <div class="row row-cols-xxl-5 row-cols-md-3 row-cols-1 g-0 text-center align-items-center">
+
+
+
+                  <div class="col border-end border-light border-dashed">
+                    <div class="mt-3 mt-md-0 p-3">
+                      <h5 class="text-muted fs-13 text-uppercase" title="Number of Orders">Leads</h5>
+                      <div class="d-flex align-items-center justify-content-center gap-2 my-3">
+                        <div class="avatar-sm flex-shrink-0">
+                          <span class="avatar-title bg-secondary-subtle text-secondary rounded-circle fs-22">
+                            <i class="ti ti-briefcase"></i>
+                          </span>
+                        </div>
+                        <h3 class="mb-0 fw-bold">
+                          <span data-target=""><%= leadCount %></span>
+                        </h3>
+                      </div>
+                      <p class="mb-0 text-muted">
+                        <span class="text-primary me-2">
+                          <i class="ti ti-users"></i>
+                        </span>
+                        <span class="fw-semibold"><%= leadCount %></span>
+                        <span class="text-nowrap">Leads</span>
+                      </p>
+                    </div>
+                  </div>
+                  <!-- end col -->
+
+                  <div class="col border-end border-light border-dashed">
+                    <div class="mt-3 mt-md-0 p-3">
+                      <h5 class="text-muted fs-13 text-uppercase" title="Number of Orders">Follow-ups</h5>
+                      <div class="d-flex align-items-center justify-content-center gap-2 my-3">
+                        <div class="avatar-sm flex-shrink-0">
+                          <span class="avatar-title bg-primary-subtle text-primary rounded-circle fs-22">
+                            <i class="ti ti-message-circle"></i>
+                          </span>
+                        </div>
+                        <h3 class="mb-0 fw-bold">
+                          <span data-target=""><%= followUpCount %></span>
+                        </h3>
+                      </div>
+                      <p class="mb-0 text-muted">
+                        <span class="text-success me-2">
+                          <i class="ti ti-message-circle"></i>
+                        </span>
+                        <span class="fw-semibold"><%= followUpCount %></span>
+                        <span class="text-nowrap">Follow-ups</span>
+                      </p>
+                    </div>
+                  </div>
+                  <!-- end col -->
+
+                  <div class="col border-end border-light border-dashed">
+                    <div class="mt-3 mt-md-0 p-3">
+                      <h5 class="text-muted fs-13 text-uppercase" title="Number of Orders">Completed Follow-ups</h5>
+                      <div class="d-flex align-items-center justify-content-center gap-2 my-3">
+                        <div class="avatar-sm flex-shrink-0">
+                          <span class="avatar-title bg-primary-subtle text-primary rounded-circle fs-22">
+                            <i class="ti ti-circle-check"></i>
+                          </span>
+                        </div>
+                        <h3 class="mb-0 fw-bold">
+                          <span data-target=""><%= completedFollowups %></span>
+                        </h3>
+                      </div>
+                      <p class="mb-0 text-muted">
+                        <span class="text-warning me-2">
+                          <i class="ti ti-check"></i>
+                        </span>
+                        <span class="fw-semibold"><%= completedFollowups %></span>
+                        <span class="text-nowrap">Completed</span>
+                      </p>
+                    </div>
+                  </div>
+                  <!-- end col -->
+
+                  <div class="col border-end border-light border-dashed">
+                    <div class="mt-3 mt-md-0 p-3">
+                      <h5 class="text-muted fs-13 text-uppercase" title="Number of Orders">Canceled Follow-ups</h5>
+                      <div class="d-flex align-items-center justify-content-center gap-2 my-3">
+                        <div class="avatar-sm flex-shrink-0">
+                          <span class="avatar-title bg-primary-subtle text-primary rounded-circle fs-22">
+                            <i class="ti ti-circle-x"></i>
+                          </span>
+                        </div>
+                        <h3 class="mb-0 fw-bold">
+                          <span data-target=""><%= canceledFollowups %></span>
+                        </h3>
+                      </div>
+                      <p class="mb-0 text-muted">
+                        <span class="text-danger me-2">
+                          <i class="ti ti-x"></i>
+                        </span>
+                        <span class="fw-semibold"><%= canceledFollowups %></span>
+                        <span class="text-nowrap">Canceled</span>
+                      </p>
+                    </div>
+                  </div>
+                  <!-- end col -->
+
+                  <div class="col">
+                    <div class="mt-3 mt-md-0 p-3">
+                      <h5 class="text-muted fs-13 text-uppercase" title="Number of Orders">Converted to Clients</h5>
+                      <div class="d-flex align-items-center justify-content-center gap-2 my-3">
+                        <div class="avatar-sm flex-shrink-0">
+                          <span class="avatar-title bg-primary-subtle text-primary rounded-circle fs-22">
+                            <i class="ti ti-user-check"></i>
+                          </span>
+                        </div>
+                        <h3 class="mb-0 fw-bold">
+                          <span data-target=""><%= convertedLead %></span>
+                        </h3>
+                      </div>
+                      <p class="mb-0 text-muted">
+                        <span class="text-info me-2">
+                          <i class="ti ti-user-check"></i>
+                        </span>
+                        <span class="fw-semibold"><%= convertedLead %></span>
+                        <span class="text-nowrap">Clients</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-xxl-12">
+                <div data-table data-table-rows-per-page="5" class="card">
+                  <div class="card-header border-light justify-content-between">
+                    <h4 class="card-title">Ongoing Projects</h4>
+                  </div>
+                  <div class="bg-light bg-opacity-25 p-2 text-center border-bottom border-dashed">
+                    <p class="m-0"><b>31</b> Active projects out of <span class="fw-medium">958</span></p>
+                  </div>
+
+                  <div class="table-responsive">
+                    <table class="table table-custom table-nowrap table-centered table-hover w-100 mb-0">
+                      <tbody>
+                        <!-- Row 1 -->
+                        <tr>
+                          <td>
+                            <span class="text-muted fs-12">Google</span>
+                            <h5 class="fs-base mb-0"><a href="javascript:void(0);" class="text-body">New Dashboard</a></h5>
+                          </td>
+                          <td>
+                            <span class="text-muted fs-12">Deadline</span> <br />
+                            <h5 class="fs-base mb-0 fw-normal">17 Aug, 26</h5>
+                          </td>
+                          <td>
+                            <span class="text-muted fs-12">Budget</span>
+                            <h5 class="fs-base mb-0 fw-normal">$8,950</h5>
+                          </td>
+                          <td>
+                            <div class="d-flex align-items-center">
+                              <div>
+                                <span class="text-muted fs-12">UI/UX Team</span>
+                                <h5 class="fs-base mb-0 fw-normal">Sean Kemper</h5>
+                              </div>
+                            </div>
+                          </td>
+                          <td>
+                            <span class="text-muted fs-12">Status</span>
+                            <h5 class="fs-base mb-0 fw-normal"><i class="ti ti-circle fs-12 text-info"></i> Early Stage</h5>
+                          </td>
+                          <td style="width: 30px">
+                            <div class="dropdown">
+                              <a href="#" class="btn btn-sm btn-default btn-icon" data-bs-toggle="dropdown">
+                                <i class="ti ti-dots-vertical fs-lg"></i>
+                              </a>
+                              <div class="dropdown-menu dropdown-menu-end">
+                                <a href="javascript:void(0);" class="dropdown-item">View Project</a>
+                                <a href="javascript:void(0);" class="dropdown-item">Edit Project</a>
+                                <a href="javascript:void(0);" class="dropdown-item">Archive Project</a>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+
+                        <!-- Row 2 -->
+
+                        <!-- Row 3 -->
+                        <tr>
+                          <td>
+                            <span class="text-muted fs-12">Amazon</span>
+                            <h5 class="fs-base mb-0"><a href="#" class="text-body">E-Commerce Redesign</a></h5>
+                          </td>
+                          <td>
+                            <span class="text-muted fs-12">Deadline</span><br />
+                            <h5 class="fs-base mb-0 fw-normal">29 Oct, 26</h5>
+                          </td>
+                          <td>
+                            <span class="text-muted fs-12">Budget</span>
+                            <h5 class="fs-base mb-0 fw-normal">$18,200</h5>
+                          </td>
+                          <td>
+                            <div class="d-flex align-items-center">
+                              <div>
+                                <span class="text-muted fs-12">Frontend Team</span>
+                                <h5 class="fs-base mb-0 fw-normal">Jacob Wilson</h5>
+                              </div>
+                            </div>
+                          </td>
+                          <td>
+                            <span class="text-muted fs-12">Status</span>
+                            <h5 class="fs-base mb-0 fw-normal"><i class="ti ti-circle fs-12 text-success"></i> On Track</h5>
+                          </td>
+                          <td style="width: 30px">
+                            <div class="dropdown">
+                              <a href="#" class="btn btn-sm btn-default btn-icon" data-bs-toggle="dropdown">
+                                <i class="ti ti-dots-vertical fs-lg"></i>
+                              </a>
+                              <div class="dropdown-menu dropdown-menu-end">
+                                <a class="dropdown-item" href="#">View Project</a>
+                                <a class="dropdown-item" href="#">Edit Project</a>
+                                <a class="dropdown-item" href="#">Archive Project</a>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+
+                        <!-- Row 4 -->
+                        <tr>
+                          <td>
+                            <span class="text-muted fs-12">Spotify</span>
+                            <h5 class="fs-base mb-0"><a href="#" class="text-body">Music Analytics Tool</a></h5>
+                          </td>
+                          <td>
+                            <span class="text-muted fs-12">Deadline</span><br />
+                            <h5 class="fs-base mb-0 fw-normal">11 Nov, 26</h5>
+                          </td>
+                          <td>
+                            <span class="text-muted fs-12">Budget</span>
+                            <h5 class="fs-base mb-0 fw-normal">$9,750</h5>
+                          </td>
+                          <td>
+                            <div class="d-flex align-items-center">
+                              <div>
+                                <span class="text-muted fs-12">Analytics Team</span>
+                                <h5 class="fs-base mb-0 fw-normal">Laura Chen</h5>
+                              </div>
+                            </div>
+                          </td>
+                          <td>
+                            <span class="text-muted fs-12">Status</span>
+                            <h5 class="fs-base mb-0 fw-normal"><i class="ti ti-circle fs-12 text-danger"></i> Delayed</h5>
+                          </td>
+                          <td style="width: 30px">
+                            <div class="dropdown">
+                              <a href="#" class="btn btn-sm btn-default btn-icon" data-bs-toggle="dropdown">
+                                <i class="ti ti-dots-vertical fs-lg"></i>
+                              </a>
+                              <div class="dropdown-menu dropdown-menu-end">
+                                <a class="dropdown-item" href="#">View Project</a>
+                                <a class="dropdown-item" href="#">Edit Project</a>
+                                <a class="dropdown-item" href="#">Archive Project</a>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+
+                        <!-- Row 5 -->
+                        <tr>
+                          <td>
+                            <span class="text-muted fs-12">Tesla</span>
+                            <h5 class="fs-base mb-0"><a href="#" class="text-body">EV Monitoring System</a></h5>
+                          </td>
+                          <td>
+                            <span class="text-muted fs-12">Deadline</span><br />
+                            <h5 class="fs-base mb-0 fw-normal">06 Dec, 26</h5>
+                          </td>
+                          <td>
+                            <span class="text-muted fs-12">Budget</span>
+                            <h5 class="fs-base mb-0 fw-normal">$21,300</h5>
+                          </td>
+                          <td>
+                            <div class="d-flex align-items-center">
+                              <div>
+                                <span class="text-muted fs-12">Tech Team</span>
+                                <h5 class="fs-base mb-0 fw-normal">Daniel Foster</h5>
+                              </div>
+                            </div>
+                          </td>
+                          <td>
+                            <span class="text-muted fs-12">Status</span>
+                            <h5 class="fs-base mb-0 fw-normal"><i class="ti ti-circle fs-12 text-success"></i> On Schedule</h5>
+                          </td>
+                          <td style="width: 30px">
+                            <div class="dropdown">
+                              <a href="#" class="btn btn-sm btn-default btn-icon" data-bs-toggle="dropdown">
+                                <i class="ti ti-dots-vertical fs-lg"></i>
+                              </a>
+                              <div class="dropdown-menu dropdown-menu-end">
+                                <a class="dropdown-item" href="#">View Project</a>
+                                <a class="dropdown-item" href="#">Edit Project</a>
+                                <a class="dropdown-item" href="#">Archive Project</a>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="card-footer border-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div data-table-pagination-info="projects"></div>
+
+                      <div data-table-pagination></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+            </div>
+            <!-- end row-->
+          </div>
+          <!-- end col-->
+
+
+
+
+
+          <div class="col-xxl-3">
+            <div class="card">
+
+              <div class="card-header justify-content-between">
+                <!-- 3. Your Heading Code -->
+                <h4 class="card-title d-flex align-items-center gap-2">
+                  <i class="ti ti-loader-2 spin-icon text-primary" style="font-size: 22px;"></i>
+                  Recent Leads Timeline 
+                </h4>
+                <style>
+                  @keyframes spin-continuous {
+                    from {
+                      transform: rotate(0deg);
+                    }
+
+                    to {
+                      transform: rotate(360deg);
+                    }
+                  }
+
+                  .spin-icon {
+                    display: inline-block;
+                    /* Crucial: CSS transforms don't work on inline elements without this */
+                    animation: spin-continuous 1.5s linear infinite;
+                  }
+                </style>
+
+              </div>
+<div class="card-body">
+
+  <div style="max-height: 700px; overflow-y: auto; padding-right: 8px;">
+
+    <div class="timeline">
+
+      <% if (
+          (latestLeads && latestLeads.length > 0) ||
+          (latestFollowUps && latestFollowUps.length > 0)
+      ) { %>
+
+        <% const timeline = []; %>
+
+        <% if (latestLeads) { %>
+          <% latestLeads.forEach(lead => timeline.push({
+              type: 'lead',
+              created_at: lead.created_at,
+              data: lead
+          })); %>
+        <% } %>
+
+        <% if (latestFollowUps) { %>
+          <% latestFollowUps.forEach(followUp => timeline.push({
+              type: 'followup',
+              created_at: followUp.created_at,
+              data: followUp
+          })); %>
+        <% } %>
+
+        <% timeline.sort((a, b) => new Date(b.created_at) - new Date(a.created_at)); %>
+
+        <% timeline.forEach((item, index) => { %>
+
+          <div class="timeline-item d-flex align-items-stretch">
+
+            <div class="timeline-dot <%= index % 3 === 0 ? 'bg-primary' : index % 3 === 1 ? 'bg-success' : 'bg-danger' %>"></div>
+
+            <div class="timeline-content ps-3 <%= index === timeline.length - 1 ? '' : 'pb-4' %>">
+
+              <% if (item.type === 'lead') { %>
+
+                <h5 class="mb-1 d-flex align-items-center">
+                  <%= item.data.lead_name ? capitalize(item.data.lead_name) : 'NA' %>
+
+                  <a href="/leads/profile/<%= item.data.id %>/<%= item.data.uuid %>"
+                    class="ms-2 text-primary"
+                    title="View Lead Profile">
+                    <i class="ti ti-eye fs-5"></i>
+                  </a>
+                </h5>
+
+                <p class="mb-1 text-muted">
+                  New Lead -
+                  <%= item.data.industry ? capitalize(item.data.industry) : 'NA' %>
+                </p>
+
+                Created At :
+                <span class="text-primary">
+                  <%= formatDateTime(item.data.created_at) %>
+                </span>
+
+              <% } else { %>
+
+                <h5 class="mb-1 d-flex align-items-center">
+                  <%= item.data.lead?.lead_name ? capitalize(item.data.lead.lead_name) : 'NA' %>
+
+                  <a href="/leads/profile/<%= item.data.lead.id %>/<%= item.data.lead.uuid %>"
+                    class="ms-2 text-primary"
+                    title="View Lead Profile">
+                    <i class="ti ti-eye fs-5"></i>
+                  </a>
+                </h5>
+
+                <p class="mb-1 text-muted">
+                  <strong>Follow-up:</strong>
+                  <span class="text-primary">
+                    <%= capitalize(item.data.status) %>
+                  </span>
+                </p>
+
+                Follow-up Date :
+                <span class="text-primary">
+                  <%= item.data.followup_date ? formatDateTime(item.data.followup_date) : 'NA' %>
+                </span>
+
+              <% } %>
+
+            </div>
+
+          </div>
+
+        <% }) %>
+
+      <% } else { %>
+
+        <div class="text-center text-muted py-3">
+          No recent activity found.
+        </div>
+
+      <% } %>
+
+    </div>
+
+  </div>
+
+</div>
+
+            </div>
+          </div>
+          <!-- end card-->
+        </div>
+        <!-- end col-->
+      </div>
+
+
+
+    </div>
+    <!-- container -->
+    <%- include('../partials/footer.ejs') %>
+
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- End of Main Content -->
+  <!-- ============================================================== -->
+  </div>
+
+  <script src="assets/js/vendors.min.js"></script>
+
+  <!-- App js -->
+  <script src="assets/js/app.js"></script>
+
+
+  <!-- Apex Chart js -->
+  <script src="assets/plugins/apexcharts/apexcharts.min.js"></script>
+
+  <!-- Custom table -->
+  <script src="assets/js/pages/custom-table.js"></script>
+
+  <!-- Dashboard js -->
+  <script src="assets/js/pages/dashboard-projects.js"></script>
+</body>
+
+<!-- Mirrored from coderthemes.com/paces/bootstrap/dashboard-projects.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:32:42 GMT -->
+
+</html>

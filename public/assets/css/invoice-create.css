@@ -1,0 +1,141 @@
+.summary-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border: 1px solid #dcdfe4;
+  font-size: 14px;
+  color: #212529;
+  background: #fff;
+}
+
+/* Header */
+.summary-table thead th {
+  background: #f4f6f9;
+  color: #343a40;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+  padding: 12px 14px;
+  border: 1px solid #dcdfe4;
+}
+
+/* Body */
+.summary-table tbody td {
+  padding: 12px 14px;
+  vertical-align: middle;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+}
+
+/* Alternate Rows */
+.summary-table tbody tr:nth-child(even) {
+  background: #fcfcfd;
+}
+
+/* Hover */
+.summary-table tbody tr:hover {
+  background: #f8fbff;
+  transition: background 0.2s ease-in-out;
+}
+
+/* Column Alignment */
+.summary-table td:first-child,
+.summary-table th:first-child {
+  text-align: center;
+}
+
+.summary-table td:nth-child(2),
+.summary-table th:nth-child(2) {
+  text-align: left;
+  font-weight: 600;
+}
+
+.summary-table td:nth-child(3),
+.summary-table th:nth-child(3) {
+  text-align: center;
+}
+
+.summary-table td:nth-child(4),
+.summary-table td:nth-child(5),
+.summary-table td:nth-child(6),
+.summary-table td:nth-child(7),
+.summary-table th:nth-child(4),
+.summary-table th:nth-child(5),
+.summary-table th:nth-child(6),
+.summary-table th:nth-child(7) {
+  text-align: right;
+}
+
+/* Inputs */
+.summary-table input.form-control-sm {
+  width: 100%;
+  min-width: 150px;
+  height: 38px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: right;
+  background: #fff;
+  padding: 6px 10px;
+  box-shadow: none;
+  transition: all 0.2s ease;
+}
+
+.summary-table input.form-control-sm:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15);
+}
+
+/* Badge */
+.summary-table .badge {
+  min-width: 55px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 5px;
+}
+
+/* Amount Column */
+.summary-table tbody td:last-child {
+  font-weight: 700;
+  color: #198754;
+  white-space: nowrap;
+}
+
+/* Prevent wrapping */
+.summary-table th,
+.summary-table td {
+  white-space: nowrap;
+}
+
+/* Product Heading */
+.summary-table td:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Print */
+@media print {
+  .summary-table {
+    border-color: #000;
+  }
+
+  .summary-table th,
+  .summary-table td {
+    border: 1px solid #000;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .summary-table input {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    padding: 0;
+  }
+}

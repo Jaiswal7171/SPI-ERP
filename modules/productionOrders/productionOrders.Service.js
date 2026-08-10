@@ -1,0 +1,372 @@
+const {
+  Product,
+  QuotationItemHeading,
+  ProductUom,
+  UomList,
+
+  Formula,
+  ProductFormulaMapping,
+  Uom,
+  ProductCalculationRule,
+  Thickness,
+  ProductColor,
+  Lead,
+  QuotationItem,
+  sequelize,
+  Quotation,
+  StockGroup,
+  StockItem,
+  Staff,
+} = require("../../models");
+const { Op } = require("sequelize");
+class ProductionOrdersService {
+
+
+  static async getProductionOrderByIdPdf(orderId, uuid) {
+
+    const productionOrder = await Quotation.findOne({
+      where: {
+        id: orderId,
+        uuid
+      },
+
+      include: [
+        {
+          model: QuotationItem,
+          as: "items",
+          required: false,
+
+          include: [
+            {
+              model: QuotationItemHeading,
+              as: "quotationItemHeading",
+              attributes: [
+                "id",
+                "uuid",
+                "quotation_heading"
+              ]
+            },
+            {
+              model: Product,
+              as: "product",
+              attributes: [
+                "id",
+                "uuid",
+                "product_name"
+              ]
+            },
+            {
+              model: Thickness,
+              as: "thickness"
+            },
+            {
+              model: UomList,
+              as: "uom"
+            },
+            {
+              model: ProductColor,
+              as: "color",
+              attributes: [
+                "id",
+                "uuid",
+                "color_name"
+              ]
+            }
+          ]
+        },
+        {
+          model: Lead,
+          as: "lead",
+          required: false
+        }
+      ],
+
+      order: [
+        [
+          { model: QuotationItem, as: "items" },
+          "quotation_item_heading_id",
+          "ASC"
+        ],
+        [
+          { model: QuotationItem, as: "items" },
+          "product_id",
+          "ASC"
+        ],
+        [
+          { model: QuotationItem, as: "items" },
+          "id",
+          "ASC"
+        ]
+      ]
+    });
+
+    if (!productionOrder) {
+      throw new ApiError(
+        HTTP_STATUS.NOT_FOUND,
+        "Production order not found"
+      );
+    }
+
+    return productionOrder;
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  static async productionorderView(id, uuid) {
+
+
+    const quotation = await Quotation.findOne({
+      where: { id, uuid },
+
+      include: [
+        {
+          model: QuotationItem,
+          as: "items",
+          required: false,
+
+          include: [
+            {
+              model: QuotationItemHeading,
+              as: "quotationItemHeading",
+              attributes: ["id", "uuid", "quotation_heading"],
+            },
+
+            {
+              model: Product,
+              as: "product",
+              attributes: ["id", "uuid", "product_name"],
+            },
+
+            {
+              model: Thickness,
+              as: "thickness",
+            },
+            {
+              model: UomList,
+              as: "uom",
+            },
+            {
+              model: ProductColor,
+              as: "color",
+              attributes: ["id", "uuid", "color_name"],
+            },
+          ],
+        },
+
+        {
+          model: Lead,
+          as: "lead",
+          required: false,
+        },
+      ],
+
+      order: [
+        [
+          { model: QuotationItem, as: "items" },
+          "quotation_item_heading_id",
+          "ASC",
+        ],
+        [{ model: QuotationItem, as: "items" }, "product_id", "ASC"],
+        [{ model: QuotationItem, as: "items" }, "id", "ASC"],
+      ],
+    });
+
+    if (!quotation) {
+      throw new Error("Quotation not found");
+    }
+
+    return quotation;
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  static async productionOrdersList(filters = {}) {
+    const where = {
+      is_approved: true,
+    };
+
+
+    if (filters.processing_status) {
+      where.processing_status = filters.processing_status;
+    }
+
+
+    if (filters.start_date && filters.end_date) {
+      where.created_at = {
+        [Op.between]: [
+          `${filters.start_date} 00:00:00`,
+          `${filters.end_date} 23:59:59`,
+        ],
+      };
+    } else if (filters.start_date) {
+      where.created_at = {
+        [Op.gte]: `${filters.start_date} 00:00:00`,
+      };
+    } else if (filters.end_date) {
+      where.created_at = {
+        [Op.lte]: `${filters.end_date} 23:59:59`,
+      };
+    }
+
+    return await Quotation.findAll({
+      where,
+
+      attributes: [
+        "id",
+        "uuid",
+        "quotation_no",
+        "processing_status",
+        "production_start_date",
+        "quotation_date",
+        "production_completed_date",
+        "created_at",
+      ],
+
+      include: [
+        {
+          model: Lead,
+          as: "lead",
+          required: false,
+          attributes: [
+            "id",
+            "uuid",
+            "lead_name",
+            "industry",
+            "phone_number",
+            "alternate_country_code",
+          ],
+        },
+        {
+          model: Staff,
+          as: "creator",
+          required: false,
+          attributes: [
+            "id",
+            "uuid",
+            "first_name",
+            "last_name",
+          ],
+        },
+      ],
+
+      order: [["id", "DESC"]],
+    });
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  static async updateProductionStatus(id, uuid, status) {
+    const allowedStatuses = [
+      "pending",
+      "processing",
+      "completed",
+      "cancelled",
+    ];
+
+    if (!allowedStatuses.includes(status)) {
+      throw new Error("Invalid production status");
+    }
+
+    const productionOrder = await Quotation.findOne({
+      where: {
+        id,
+        uuid,
+      },
+    });
+
+    if (!productionOrder) {
+      throw new Error("Production order not found");
+    }
+
+    const updateData = {
+      processing_status: status,
+    };
+
+    if (
+      status === "processing" &&
+      !productionOrder.production_start_date
+    ) {
+      updateData.production_start_date = new Date();
+    }
+
+    if (
+      status === "completed" &&
+      !productionOrder.production_completed_date
+    ) {
+      updateData.production_completed_date = new Date();
+    }
+
+    await productionOrder.update(updateData);
+
+    return productionOrder;
+  }
+
+
+
+
+}
+
+module.exports = ProductionOrdersService;

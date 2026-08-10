@@ -1,0 +1,66 @@
+@page {
+  size: A4;
+  margin: 8mm;
+}
+
+@media print {
+  html,
+  body {
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  #pdf-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+
+  .container,
+  .container-fluid,
+  .container-xxl {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin: 0 !important;
+  }
+
+  .row {
+    margin: 0 !important;
+  }
+
+  .col-12,
+  .col-xxl-11 {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    padding: 0 !important;
+  }
+
+  .invoice-card {
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .tbl-wrap {
+    overflow: visible !important;
+    border: none !important;
+  }
+
+  .table-responsive {
+    overflow: visible !important;
+  }
+
+  .btn,
+  .navbar,
+  .sidebar,
+  .footer,
+  .header,
+  .no-print {
+    display: none !important;
+  }
+}

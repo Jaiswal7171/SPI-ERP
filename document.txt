@@ -1,0 +1,7 @@
+POLYCARBONATE SHEET   :  Width * Qty * Length 
+
+How many Uom Comes here  ?
+eg. Nos
+
+
+Consatnt value not come 

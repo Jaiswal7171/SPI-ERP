@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+
+
+<head>
+  <meta charset="utf-8" />
+   <title><%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
+  <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
+  <meta name="author" content="Coderthemes" />
+
+  <!-- App favicon -->
+<link rel="shortcut icon" href="<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <!-- Theme Config Js -->
+  <script src="../../assets/js/config.js"></script>
+  <script src="demo.js"></script>
+
+  <!-- Vendor css -->
+  <link href="../../assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- App css -->
+  <link id="app-style" href="../../assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+
+
+    <%- include('../partials/header.ejs') %>
+
+    <%- include('../partials/navbar.ejs') %>
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Staff Profile</h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Paces</a></li>
+              <li class="breadcrumb-item"><a href="javascript: void(0);">HRM</a></li>
+              <li class="breadcrumb-item active">Staff Profile</li>
+            </ol>
+          </div>
+        </div>
+
+
+        <div class="container-xxl">
+          <div class="row">
+            <div class="col-xl-4">
+              <div class="card">
+                <div class="card-body">
+
+
+                  <div class="d-flex align-items-center mb-4">
+                    <div class="me-3 position-relative">
+                      <img src="../../<%= staff.avatar %>" alt="avatar" class="rounded-circle" width="72" height="72" />
+                    </div>
+                    <div>
+                      <h5 class="mb-0 d-flex align-items-center">
+                        <a href="#!" class="link-reset">
+                          <%= (staff.first_name || 'NA') %>
+                          <%= (staff.middle_name || 'NA') %>
+                          <%= (staff.last_name || 'NA') %>
+                        </a>
+                      </h5>
+
+                      <p class="text-muted mb-2">
+                        <%= staff.role || 'NA' %>
+                        (
+                        <%= (staff.department && staff.department.department_name) ? staff.department.department_name : 'NA' %>
+                        )
+                      </p>
+                      <span class="badge text-bg-light badge-label">
+                        <%= staff.employee_code || 'NA' %>
+                      </span>
+                    </div>
+
+                    <div class="ms-auto">
+                      <div class="dropdown">
+                        <a href="#" class="btn btn-icon btn-ghost-light text-muted" data-bs-toggle="dropdown">
+                          <i class="ti ti-dots-vertical fs-xl"></i>
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+                          <li><a class="dropdown-item" href="#">Edit Profile</a></li>
+                          <li><a class="dropdown-item text-danger" href="#">Report</a></li>
+                        </ul>
+                      </div>
+                    </div>
+
+                  </div>
+
+
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <div class="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <i class="ti ti-phone fs-xl text-secondary"></i>
+                    </div>
+                    <p class="mb-0 fs-sm">
+                      Phone Number
+                      <span class="text-dark fw-semibold"><%= staff.phone_number || 'NA' %></span>
+                    </p>
+                  </div>
+
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <div class="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <i class="ti ti-gender-bigender fs-xl text-secondary"></i>
+                    </div>
+                    <p class="mb-0 fs-sm">
+                      Gender
+                      <span class="text-dark fw-semibold"><%= capitalize(staff.gender) %></span>
+                    </p>
+                  </div>
+
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <div class="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <i class="ti ti-mail fs-xl text-secondary"></i>
+                    </div>
+
+                    <p class="mb-0 fs-sm">
+                      Email
+                      <% if (staff.email) { %>
+                      <a href="mailto:<%= staff.email %>" class="text-primary fw-semibold">
+                        <%= staff.email %>
+                      </a>
+                      <% } else { %>
+                      <span class="text-dark fw-semibold">NA</span>
+                      <% } %>
+                    </p>
+                  </div>
+
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <div class="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <i class="ti ti-calendar-event fs-xl text-secondary"></i>
+                    </div>
+                    <p class="mb-0 fs-sm">
+                      Date Of Birth
+                      <span class="text-dark fw-semibold">
+                        <%= staff.date_of_birth ? capitalize(staff.date_of_birth) : 'NA' %>
+                      </span>
+                    </p>
+                  </div>
+
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <div class="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <i class="ti ti-droplet fs-xl text-secondary"></i>
+                    </div>
+                    <p class="mb-0 fs-sm">
+                      Blood Group
+                      <span class="text-dark fw-semibold"><%= capitalize(staff.blood_group) %></span>
+                    </p>
+                  </div>
+
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <div class="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <i class="ti ti-map-pin fs-xl text-secondary"></i>
+                    </div>
+                    <p class="mb-0 fs-sm">
+                      Address
+                      <span class="text-dark fw-semibold"><%= staff.address || 'NA' %></span>
+                    </p>
+                  </div>
+
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <div class="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <i class="ti ti-heart-handshake fs-xl text-secondary"></i>
+                    </div>
+                    <p class="mb-0 fs-sm">
+                      Marital Status
+                      <span class="text-dark fw-semibold"><%= capitalize(staff.marital_status) %></span>
+                    </p>
+                  </div>
+
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <div class="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <i class="ti ti-calendar-event fs-xl text-secondary"></i>
+                    </div>
+                    <p class="mb-0 fs-sm">
+                      Joining Date
+                      <span class="text-dark fw-semibold">
+                        <%= staff.joining_date ? capitalize(staff.joining_date) : 'NA' %>
+                      </span>
+                    </p>
+                  </div>
+
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <div class="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <i class="ti ti-clock-hour-8 fs-xl text-secondary"></i>
+                    </div>
+                    <p class="mb-0 fs-sm">
+                      Shift
+                      <span class="text-dark fw-semibold"><%= capitalize(staff.shift) %></span>
+                    </p>
+                  </div>
+
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <div class="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <i class="ti ti-device-laptop fs-xl text-secondary"></i>
+                    </div>
+                    <p class="mb-0 fs-sm">
+                      Work Mode
+                      <span class="text-dark fw-semibold"><%= capitalize(staff.work_mode) %></span>
+                    </p>
+                  </div>
+
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <div class="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <i class="ti ti-briefcase fs-xl text-secondary"></i>
+                    </div>
+                    <p class="mb-0 fs-sm">
+                      Employment Type
+                      <span class="text-dark fw-semibold"><%= capitalize(staff.employment_type) %></span>
+                    </p>
+                  </div>
+
+
+
+
+                </div>
+              </div>
+            </div>
+
+
+
+            <div class="col-xl-8">
+
+
+
+           <div class="card">
+  <div class="card-header">
+    <h4 class="card-title">Emergency Contact Details</h4>
+  </div>
+
+  <div class="card-body">
+    <div class="row g-3">
+
+      <div class="col-md-4">
+        <p class="mb-1 text-muted fw-medium">Contact Name</p>
+        <p class="mb-0"><%= capitalize(staff.emergency_contact_person_name) %></p>
+      </div>
+
+      <div class="col-md-4">
+        <p class="mb-1 text-muted fw-medium">Relationship</p>
+        <p class="mb-0"><%= capitalize(staff.emergency_contact_person_relation) %></p>
+      </div>
+
+      <div class="col-md-4">
+        <p class="mb-1 text-muted fw-medium">Phone</p>
+        <p class="mb-0"><%= staff.emergency_contact_person_number || 'NA' %></p>
+      </div>
+
+      <div class="col-md-12">
+        <p class="mb-1 text-muted fw-medium">Address</p>
+        <p class="mb-0"><%= staff.emergency_contact_person_address || 'NA' %></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<div class="card">
+  <div class="card-header">
+    <h4 class="card-title">Bank Details</h4>
+  </div>
+
+  <div class="card-body">
+    <div class="row g-3">
+
+      <div class="col-md-4">
+        <p class="mb-1 text-muted fw-medium">Bank Name</p>
+        <p class="mb-0"><%= capitalize(staff.bank_name) %></p>
+      </div>
+
+      <div class="col-md-4">
+        <p class="mb-1 text-muted fw-medium">Account Number</p>
+        <p class="mb-0">
+          <%= staff.account_number ? staff.account_number.replace(/.(?=.{4})/g, '*') : 'NA' %>
+        </p>
+      </div>
+
+      <div class="col-md-4">
+        <p class="mb-1 text-muted fw-medium">IFSC / SWIFT Code</p>
+        <p class="mb-0"><%= staff.ifsc_swift_code || 'NA' %></p>
+      </div>
+
+      <div class="col-md-4">
+        <p class="mb-1 text-muted fw-medium">Branch Name</p>
+        <p class="mb-0"><%= capitalize(staff.branch_name) %></p>
+      </div>
+
+      <div class="col-md-4">
+        <p class="mb-1 text-muted fw-medium">Salary (Monthly)</p>
+        <p class="mb-0"><%= staff.salary || '0.00' %></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<div class="card">
+  <div class="card-header">
+    <h4 class="card-title">Account Details</h4>
+  </div>
+
+  <div class="card-body">
+    <div class="row g-3">
+
+      <div class="col-md-4">
+        <p class="mb-1 text-muted fw-medium">Username</p>
+        <p class="mb-0"><%= staff.username || 'NA' %></p>
+      </div>
+
+      <div class="col-md-4">
+        <p class="mb-1 text-muted fw-medium">Password</p>
+        <p class="mb-0">••••••••</p>
+      </div>
+
+      <div class="col-md-4">
+        <p class="mb-1 text-muted fw-medium">Account Created On</p>
+        <p class="mb-0">
+          <%= staff.createdAt ? new Date(staff.createdAt).toLocaleDateString('en-GB') : 'NA' %>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+            </div>
+
+
+
+
+            <!-- end col-->
+          </div>
+          <!-- end row-->
+        </div>
+        <!-- end container -->
+      </div>
+      <!-- container-fluid -->
+
+      <!-- Footer Start -->
+      <footer class="footer">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-6 text-center text-md-start">
+              <script>
+                document.write(new Date().getFullYear())
+              </script>
+              © Paces - By <span class="fw-bold text-decoration-underline text-uppercase text-reset fs-12">Coderthemes</span>
+            </div>
+            <div class="col-md-6">
+              <div class="d-none d-md-flex justify-content-end gap-3">
+                <a href="javascript: void(0);" class="link-reset">About</a>
+                <a href="javascript: void(0);" class="link-reset">Support</a>
+                <a href="javascript: void(0);" class="link-reset">Contact Us</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <!-- end Footer -->
+
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- End of Main Content -->
+    <!-- ============================================================== -->
+  </div>
+  <!-- END wrapper -->
+
+  <!-- end offcanvas-->
+  <!-- Vendor js -->
+  <script src="../../assets/js/vendors.min.js"></script>
+
+  <!-- App js -->
+  <script src="../../assets/js/app.js"></script>
+
+</body>
+
+<!-- Mirrored from coderthemes.com/paces/bootstrap/apps-hrm-staff-profile.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:33:38 GMT -->
+
+</html>

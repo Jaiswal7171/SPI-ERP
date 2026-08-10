@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+
+<!-- Mirrored from coderthemes.com/paces/bootstrap/auth-card-sign-in.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:34:43 GMT -->
+
+<head>
+  <meta charset="utf-8" />
+  <title>ERP | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <link rel="shortcut icon" href="<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+  <!-- Theme Config Js -->
+  <script src="assets/js/config.js"></script>
+  <script src="demo.js"></script>
+
+  <!-- Vendor css -->
+  <link href="assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- App css -->
+  <link id="app-style" href="assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body>
+  <div class="position-absolute top-0 end-0">
+    <img src="assets/images/auth-card-bg.svg" class="auth-card-bg-img" alt="auth-card-bg" />
+  </div>
+  <div class="position-absolute bottom-0 start-0" style="transform: rotate(180deg)">
+    <img src="assets/images/auth-card-bg.svg" class="auth-card-bg-img" alt="auth-card-bg" />
+  </div>
+  <div class="auth-box d-flex align-items-center">
+    <div class="container-xxl">
+      <div class="row align-items-center justify-content-center">
+        <div class="col-xl-10">
+          <div class="card">
+            <div class="row justify-content-between g-0">
+              <div class="col-lg-6">
+                <div class="card-body">
+                  <div class="auth-brand text-center mb-4 position-relative">
+
+                    <a href="#" class="logo-dark d-inline-block">
+                      <img src="assets/images/logos/saiprime_login.png" alt="SAI PRIME Logo" style="height: 45px;">
+                    </a>
+
+                    <a href="#" class="logo-light d-none">
+                      <img src="assets/images/logos/saiprime_login.png" alt="SAI PRIME Logo" style="height: 45px;">
+                    </a>
+
+                    <h4 class="fw-bold text-dark mt-3 mb-2">
+                      Sign In to ERP 👋
+                    </h4>
+
+                    <p class="text-muted mx-auto" style="max-width: 380px;">
+                      Let’s get you signed in. Enter your email and password to continue.
+                    </p>
+
+                  </div>
+
+
+                  <p class="text-center text-muted my-3 auth-line">
+                    <span> Continue with Email </span><br>
+                    <% if (error) { %>
+<div class="alert alert-danger">
+    <%= error %>
+</div>
+<% } %>
+
+                  </p>
+
+                  <form action="/login" method="POST">
+                    <div class="mb-3">
+                      <label for="userEmail" class="form-label">
+                        Email address
+                        <span class="text-danger">*</span>
+                      </label>
+                      <div class="app-search">
+                        <input type="email" class="form-control" name="username" id="userEmail" placeholder="you&#64;example.com" required />
+                        <i class="ti ti-mail app-search-icon text-muted"></i>
+                      </div>
+                    </div>
+
+                    <div class="mb-3">
+                      <label for="userPassword" class="form-label">
+                        Password
+                        <span class="text-danger">*</span>
+                      </label>
+                      <div class="app-search">
+                        <input type="password" class="form-control" name="password" id="userPassword" value="1234" placeholder="••••••••" required />
+                        <i class="ti ti-lock-password app-search-icon text-muted"></i>
+                      </div>
+                    </div>
+
+                  
+
+                    <div class="d-grid">
+                      <button type="submit" class="btn btn-primary fw-semibold py-2">Sign In</button>
+                    </div>
+                  </form>
+
+
+
+                  <p class="text-center text-muted mt-4 mb-0">
+                    ©
+                    <script>
+                      document.write(new Date().getFullYear())
+                    </script>
+                    Developed By
+                    <span class="fw-bold"><a href="#">Cronico Digital Pvt Ltd</a> </span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-lg-6 d-none d-lg-block">
+                <div class="h-100 position-relative card-side-img rounded-end overflow-hidden" style="background-image: url(assets/images/loginauth.jpg)">
+                  <div class="p-4 card-img-overlay rounded-end auth-overlay d-flex align-items-end justify-content-center"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- end auth-fluid-->
+
+  <!-- Vendor js -->
+  <script src="assets/js/vendors.min.js"></script>
+
+  <!-- App js -->
+  <script src="assets/js/app.js"></script>
+
+</body>
+
+<!-- Mirrored from coderthemes.com/paces/bootstrap/auth-card-sign-in.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:34:43 GMT -->
+
+</html>
