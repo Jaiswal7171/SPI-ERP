@@ -35,7 +35,7 @@ module.exports = {
 
       thickness_id: {
         type: Sequelize.BIGINT.UNSIGNED,
-        allowNull: false,
+        allowNull: true,
         references: {
           model: "thicknesses",
           key: "id",

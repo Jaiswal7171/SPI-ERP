@@ -1,8 +1,11 @@
 const { Op, fn, col } = require("sequelize");
 
-const { Invoice, Lead, Staff, Quotation, QuotationItem, DeliveryChallan, LeadFollowUp } = require("../../models");
+const { Invoice, Lead, Staff,
+  InvoiceItem, StockItem,
+  QuotationItemHeading, Expense, ExpenseCategory, PurchaseInvoice, Sequelize, BankTransactionDetail, PurchaseInvoiceItem, Quotation, QuotationItem, DeliveryChallan, LeadFollowUp } = require("../../models");
 
 class RevenueService {
+
   static async getRevenueStats(year) {
     const startDate = new Date(`${year}-01-01`);
     const endDate = new Date(`${year + 1}-01-01`);
@@ -148,6 +151,233 @@ class RevenueService {
       quotationItems,
       totalChallans,
       totalInvoices,
+    };
+  }
+
+
+
+
+
+  static async getProfitLoss() {
+    const [salesInvoices, purchaseInvoices, expenses] =
+      await Promise.all([
+        Invoice.findAll({
+          attributes: ["id", "grand_total_amount"],
+          raw: true,
+        }),
+
+        PurchaseInvoice.findAll({
+          attributes: ["id", "grand_total"],
+          raw: true,
+        }),
+
+        Expense.findAll({
+          attributes: [
+            "expense_category_id",
+            [Sequelize.fn("SUM", Sequelize.col("amount")), "total_amount"],
+            [Sequelize.fn("COUNT", Sequelize.col("Expense.id")), "expense_count"],
+          ],
+          include: [
+            {
+              model: ExpenseCategory,
+              as: "category",
+              attributes: ["id", "category_name", "category_code"],
+            },
+          ],
+          group: ["expense_category_id", "category.id"],
+          raw: true,
+          nest: true,
+        }),
+      ]);
+
+    // -------------------------
+    // Payments
+    // -------------------------
+
+    const [salesPayments, purchasePayments] = await Promise.all([
+      BankTransactionDetail.findAll({
+        attributes: [
+          "sales_invoice_id",
+          [Sequelize.fn("SUM", Sequelize.col("amount")), "paid_amount"],
+        ],
+        where: {
+          sales_invoice_id: {
+            [Op.in]: salesInvoices.map((invoice) => invoice.id),
+          },
+          transaction_type: "BANK_RECEIPT",
+        },
+        group: ["sales_invoice_id"],
+        raw: true,
+      }),
+
+      BankTransactionDetail.findAll({
+        attributes: [
+          "purchase_invoice_id",
+          [Sequelize.fn("SUM", Sequelize.col("amount")), "paid_amount"],
+        ],
+        where: {
+          purchase_invoice_id: {
+            [Op.in]: purchaseInvoices.map((invoice) => invoice.id),
+          },
+          transaction_type: "BANK_PAYMENT",
+        },
+        group: ["purchase_invoice_id"],
+        raw: true,
+      }),
+    ]);
+
+    const salesPaid = Object.fromEntries(
+      salesPayments.map((row) => [
+        row.sales_invoice_id,
+        Number(row.paid_amount || 0),
+      ])
+    );
+
+    const purchasePaid = Object.fromEntries(
+      purchasePayments.map((row) => [
+        row.purchase_invoice_id,
+        Number(row.paid_amount || 0),
+      ])
+    );
+
+    // -------------------------
+    // Sales
+    // -------------------------
+
+    const salesInvoiceAmount = salesInvoices.reduce(
+      (sum, invoice) =>
+        sum + Number(invoice.grand_total_amount || 0),
+      0
+    );
+
+    const salesOutstanding = salesInvoices.reduce(
+      (sum, invoice) => {
+        const total = Number(invoice.grand_total_amount || 0);
+        const paid = salesPaid[invoice.id] || 0;
+
+        return sum + Math.max(total - paid, 0);
+      },
+      0
+    );
+
+    const salesReturnsDiscounts = 0;
+
+    const netRevenue =
+      salesInvoiceAmount - salesReturnsDiscounts;
+
+    // -------------------------
+    // Purchases
+    // -------------------------
+
+    const purchaseInvoiceAmount = purchaseInvoices.reduce(
+      (sum, invoice) =>
+        sum + Number(invoice.grand_total || 0),
+      0
+    );
+
+    const purchaseOutstanding = purchaseInvoices.reduce(
+      (sum, invoice) => {
+        const total = Number(invoice.grand_total || 0);
+        const paid = purchasePaid[invoice.id] || 0;
+
+        return sum + Math.max(total - paid, 0);
+      },
+      0
+    );
+
+    // -------------------------
+    // Expenses
+    // -------------------------
+
+    const expenseData = expenses.map((row) => ({
+      category_id: row.expense_category_id,
+      category_name:
+        row.category?.category_name || "Uncategorized",
+      category_code:
+        row.category?.category_code || null,
+      total_amount: Number(row.total_amount || 0),
+      expense_count: Number(row.expense_count || 0),
+    }));
+
+    const totalExpenses = expenseData.reduce(
+      (sum, expense) =>
+        sum + expense.total_amount,
+      0
+    );
+
+    // -------------------------
+    // COGS
+    // -------------------------
+
+    // Temporary hardcoded value.
+    // Replace with actual COGS calculation later.
+    const cogs = 500000;
+
+    // -------------------------
+    // Gross Profit
+    // -------------------------
+
+    const grossProfit =
+      netRevenue - cogs;
+
+    // -------------------------
+    // Profit Margins
+    // -------------------------
+
+    const grossMargin =
+      netRevenue > 0
+        ? (grossProfit / netRevenue) * 100
+        : 0;
+
+    // -------------------------
+    // Net Profit / Loss
+    // -------------------------
+
+    const netProfitLoss =
+      grossProfit - totalExpenses;
+
+    const netProfitMargin =
+      netRevenue > 0
+        ? (netProfitLoss / netRevenue) * 100
+        : 0;
+
+    // -------------------------
+    // Final Result
+    // -------------------------
+
+    return {
+      sales: {
+        invoice_count: salesInvoices.length,
+        invoice_amount: salesInvoiceAmount,
+        outstanding: salesOutstanding,
+        returns_discounts: salesReturnsDiscounts,
+        net_revenue: netRevenue,
+      },
+
+      purchases: {
+        invoice_count: purchaseInvoices.length,
+        invoice_amount: purchaseInvoiceAmount,
+        outstanding: purchaseOutstanding,
+      },
+
+      cogs,
+
+      gross_profit: grossProfit,
+
+      expenses: {
+        total_amount: totalExpenses,
+        categories: expenseData,
+      },
+
+      profitability: {
+        gross_profit: grossProfit,
+        gross_margin: grossMargin,
+        operating_expenses: totalExpenses,
+        net_profit: netProfitLoss,
+        net_profit_margin: netProfitMargin,
+      },
+
+      net_profit_loss: netProfitLoss,
     };
   }
 }

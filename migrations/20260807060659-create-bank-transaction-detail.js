@@ -22,22 +22,45 @@ module.exports = {
         allowNull: false,
       },
 
-
-
-      voucher_id: {
+      purchase_invoice_id: {
         type: Sequelize.BIGINT.UNSIGNED,
-        allowNull: false,
-        unique: true,
+        allowNull: true,
 
         references: {
-          model: "vouchers",
+          model: "purchase_invoices",
           key: "id",
         },
 
         onUpdate: "CASCADE",
-        onDelete: "CASCADE",
+        onDelete: "SET NULL",
       },
 
+      sales_invoice_id: {
+        type: Sequelize.BIGINT.UNSIGNED,
+        allowNull: true,
+
+        references: {
+          model: "invoices",
+          key: "id",
+        },
+
+        onUpdate: "CASCADE",
+        onDelete: "SET NULL",
+      },
+
+  
+      party_ledger_id: {
+        type: Sequelize.BIGINT.UNSIGNED,
+        allowNull: false,
+
+        references: {
+          model: "ledgers",
+          key: "id",
+        },
+
+        onUpdate: "CASCADE",
+        onDelete: "RESTRICT",
+      },
 
       bank_ledger_id: {
         type: Sequelize.BIGINT.UNSIGNED,
@@ -52,24 +75,20 @@ module.exports = {
         onDelete: "RESTRICT",
       },
 
-
       transaction_type: {
         type: Sequelize.STRING(50),
         allowNull: false,
       },
-
 
       transaction_mode: {
         type: Sequelize.STRING(30),
         allowNull: true,
       },
 
-
       entry_type: {
         type: Sequelize.STRING(30),
         allowNull: true,
       },
-
 
       cheque_number: {
         type: Sequelize.STRING(50),
@@ -81,41 +100,27 @@ module.exports = {
         allowNull: true,
       },
 
-
       utr_number: {
         type: Sequelize.STRING(100),
         allowNull: true,
       },
 
-
-
       amount: {
         type: Sequelize.DECIMAL(12, 2),
         allowNull: false,
-        defaultValue: 0.0,
+        defaultValue: 0,
       },
 
-
-
-      /*
-       * Bank generated reference number
-       */
       bank_reference_number: {
         type: Sequelize.STRING(100),
         allowNull: true,
       },
 
-      /*
-       * Bank value date
-       */
       value_date: {
         type: Sequelize.DATEONLY,
         allowNull: true,
       },
 
-      /*
-       * Bank Reconciliation
-       */
       reconciliation_status: {
         type: Sequelize.STRING(30),
         allowNull: false,
@@ -127,9 +132,6 @@ module.exports = {
         allowNull: true,
       },
 
-      /*
-       * Timestamps
-       */
       created_at: {
         type: Sequelize.DATE,
         allowNull: false,
@@ -144,9 +146,6 @@ module.exports = {
         ),
       },
 
-      /*
-       * Soft Delete
-       */
       deleted_at: {
         type: Sequelize.DATE,
         allowNull: true,
@@ -156,6 +155,30 @@ module.exports = {
     /*
      * Indexes
      */
+
+    await queryInterface.addIndex(
+      "bank_transaction_details",
+      ["purchase_invoice_id"],
+      {
+        name: "idx_bank_transaction_details_purchase_invoice_id",
+      }
+    );
+
+    await queryInterface.addIndex(
+      "bank_transaction_details",
+      ["sales_invoice_id"],
+      {
+        name: "idx_bank_transaction_details_sales_invoice_id",
+      }
+    );
+
+    await queryInterface.addIndex(
+      "bank_transaction_details",
+      ["party_ledger_id"],
+      {
+        name: "idx_bank_transaction_details_party_ledger_id",
+      }
+    );
 
     await queryInterface.addIndex(
       "bank_transaction_details",

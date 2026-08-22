@@ -93,6 +93,8 @@ class QuotationController {
 
 
 
+
+
   static async quotationCreatePage(req, res, next) {
     try {
       const { leadId, leadUuid } = req.params;
@@ -113,38 +115,58 @@ class QuotationController {
 
 
 
-
-  static async saveQuotation(req, res, next) {
+  static async editQuotationPage(req, res, next) {
     try {
-      const staffId = req.user?.id ?? 1; // temporary fallback
+      const { id, uuid } = req.params;
 
-      const result = await QuotationService.saveQuotation(req.body, staffId);
+      const data = await QuotationService.getQuotationForEdit({
+        id,
+        uuid,
+      });
 
-      return res.redirect(
-        `/quotation/view/${result.quotation_id}/${result.quotation_uuid}`,
+      if (!data) {
+        return res.status(404).render("errors/404", {
+          message: "Quotation not found",
+        });
+      }
+
+      return res.render("quotation/quotation-edit", data);
+
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  static async updateQuotation(req, res, next) {
+    try {
+      const { id, uuid } = req.params;
+
+      await QuotationService.updateQuotation(
+        {
+          id,
+          uuid,
+          ...req.body,
+        },
+        req.user.id
       );
+
+      return res.redirect(`/quotation/view/${id}/${uuid}`);
+
     } catch (error) {
       next(error);
     }
   }
 
 
-
-
-
-
-
-  static async getQuotationEdit(req, res, next) {
+  static async saveQuotation(req, res, next) {
     try {
-
-      const { quotationId, uuid } = req.params;
-
-      const data = await QuotationService.editQuotationPage(quotationId, uuid);
+      const staffId = req.user?.id ?? 1;
+      const result = await QuotationService.saveQuotation(req.body, staffId);
 
 
-
-
-      return res.render("quotation/quotation-edit", data);
+      return res.redirect(
+        `/quotation/view/${result.quotation_id}/${result.quotation_uuid}`,
+      );
     } catch (error) {
       next(error);
     }
@@ -233,11 +255,6 @@ class QuotationController {
 
 
 
-
-
-
-
-
   static async getQuotationPageDropdowns(req, res) {
     try {
       const { productId } = req.params;
@@ -247,7 +264,10 @@ class QuotationController {
           where: {
             product_id: productId,
           },
-          attributes: [],
+
+
+          attributes: ["input_type"],
+
           include: [
             {
               model: UomList,
@@ -261,7 +281,9 @@ class QuotationController {
           where: {
             product_id: productId,
           },
+
           attributes: [],
+
           include: [
             {
               model: Thickness,
@@ -269,7 +291,17 @@ class QuotationController {
               attributes: ["id", "value"],
             },
           ],
-          order: [[{ model: Thickness, as: "thickness" }, "value", "ASC"]],
+
+          order: [
+            [
+              {
+                model: Thickness,
+                as: "thickness",
+              },
+              "value",
+              "ASC",
+            ],
+          ],
         }),
       ]);
 
@@ -287,15 +319,6 @@ class QuotationController {
       });
     }
   }
-
-
-
-
-
-
-
-
-
 
 
 
@@ -343,6 +366,63 @@ class QuotationController {
       next(error);
     }
   }
+
+
+
+  static async deleteQuotationItem(req, res, next) {
+  const { id } = req.params;
+
+  if (!id || isNaN(Number(id))) {
+    throw new AppError("Invalid quotation item id", 400);
+  }
+
+  const deletedCount = await QuotationItem.destroy({
+    where: {
+      id: Number(id),
+    },
+  });
+
+  if (deletedCount === 0) {
+    throw new AppError("Quotation item not found", 404);
+  }
+
+  return res.status(200).json({
+    success: true,
+    message: "Quotation item deleted successfully",
+  });
+}
+
+
+
+
+  static async deleteQuotationBlock(req, res, next) {
+ const { quotationId, headingId } = req.params;
+
+    if (!quotationId || isNaN(Number(quotationId)) || !headingId || isNaN(Number(headingId))) {
+        throw new AppError('Invalid quotation or heading id', 400);
+    }
+
+    const deletedCount = await QuotationItem.destroy({
+        where: {
+            quotation_id: Number(quotationId),
+            quotation_item_heading_id: Number(headingId)
+        }
+    });
+
+    if (deletedCount === 0) {
+        throw new AppError('No items found for this heading in the quotation', 404);
+    }
+
+    return res.status(200).json({
+        success: true,
+        message: `Deleted ${deletedCount} item(s) from block`,
+        deletedCount
+    });
+}
+
+
+
+
 
 
 }

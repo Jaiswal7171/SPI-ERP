@@ -44,19 +44,33 @@ router.post(
     QuotationController.saveQuotation
 );
 
+router.delete(
+    '/delete/item/:id',
+    QuotationController.deleteQuotationItem
+);
+
+router.delete(
+    '/delete/block/:quotationId/:headingId',
+    QuotationController.deleteQuotationBlock
+);
+
 /* ==========================================================================
    Edit
 ========================================================================== */
 
 router.get(
-    "/edit/:quotationId/:uuid",
+    "/edit/:id/:uuid",
     authMiddleware,
     permissionMiddleware("QUOTATION_EDIT"),
-    QuotationController.getQuotationEdit
+    QuotationController.editQuotationPage
 );
 
-
-
+router.post(
+    "/edit/:id/:uuid",
+    authMiddleware,
+    permissionMiddleware("QUOTATION_EDIT"),
+    QuotationController.updateQuotation
+);
 /* ==========================================================================
    View
 ========================================================================== */

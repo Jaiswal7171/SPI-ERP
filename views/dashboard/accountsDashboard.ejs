@@ -1,1 +1,247 @@
-ss
+<!doctype html>
+<html lang="en">
+
+<!-- Mirrored from coderthemes.com/paces/bootstrap/tables-datatables-basic.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:36:40 GMT -->
+
+<head>
+  <meta charset="utf-8" />
+  <title>Accounts Dashboard | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
+  <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
+  <meta name="author" content="Coderthemes" />
+
+  <link rel="shortcut icon" href="<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+
+
+  <!-- Datatables css -->
+  <link href="assets/plugins/datatables/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- Theme Config Js -->
+  <script src="assets/js/config.js"></script>
+  <script src="demo.js"></script>
+
+  <!-- Vendor css -->
+  <link href="assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- App css -->
+  <link id="app-style" href="assets/css/app.min.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+
+
+    <%- include('../partials/header.ejs') %>
+    <%- include('../partials/navbar.ejs') %>
+
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Accounts Dashboard</h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">SPI Industries</a></li>
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Accounts Dashboard</a></li>
+              <li class="breadcrumb-item active"></li>
+            </ol>
+          </div>
+        </div>
+
+
+        <div class="row">
+          <div class="col-12">
+
+
+            <div class="card">
+              <div class="card-header d-flex justify-content-between align-items-center">
+
+                <h4 class="card-title mb-0">Sales & Payment Transaction Summary</h4>
+
+                <div class="d-flex align-items-center gap-2">
+
+                  <a href="/accounts/po-invoice-list" class="btn btn-sm shadow-sm px-3 py-2" style="background:#fffbeb; color:#b45309; border:1px solid #fde68a; border-radius:6px; font-weight:600;">
+                    <i class="bi bi-clock-history me-1"></i>
+                    Purchase Entries
+                  </a>
+
+            
+
+                  <a href="/accounts/bank-entries" class="btn btn-sm shadow-sm px-3 py-2" style="background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:6px; font-weight:600;">
+                    <i class="bi bi-shield-exclamation me-1"></i>
+                    Bank Transactions
+                  </a>
+
+                </div>
+
+              </div>
+              <div class="card-body">
+
+
+                <table data-tables="basic" class="table table-bordered dt-responsive align-middle mb-0">
+                  <thead class="thead-sm text-uppercase fs-xxs">
+
+                    <tr>
+                      <th>Sr No.</th>
+                      <th>Invoice No.</th>
+                      <th>Invoice Date</th>
+                      <th>Customer</th>
+                      <th>Invoice Amount</th>
+                      <th>Paid</th>
+                      <th>Balance</th>
+                      <th>Created</th>
+                      <th>Action</th>
+                    </tr>
+
+                  </thead>
+                  <tbody>
+                    <% if (invoices && invoices.length) { %>
+
+                    <% invoices.forEach((invoice, index) => { %>
+                    <tr>
+
+                      <!-- Sr No. -->
+                      <td>
+                        <%= index + 1 %>
+                      </td>
+
+                      <!-- Invoice No. -->
+                      <td>
+                        <%= invoice.invoice_no || "-" %>
+                      </td>
+
+                      <!-- Invoice Date -->
+                      <td>
+                        <%= invoice.invoice_date
+            ? formatDate(invoice.invoice_date)
+            : "-" %>
+                      </td>
+
+                      <!-- Customer -->
+                      <td>
+                        <%= invoice.lead?.lead_name
+            ? capitalize(invoice.lead.lead_name)
+            : "-" %>
+
+                        <% if (invoice.lead?.contact_person_name) { %>
+                        <br>
+
+                        <small class="text-muted">
+                          <%= capitalize(invoice.lead.contact_person_name) %>
+                        </small>
+                        <% } %>
+                      </td>
+
+                      <!-- Invoice Amount -->
+                      <td>
+                        <%= NumberHelper.indianCurrency(
+            invoice.invoiceAmount || 0
+          ) %>
+                      </td>
+
+                      <!-- Paid Amount -->
+                      <td>
+                        <span class="text-success fw-semibold">
+                          <%= NumberHelper.indianCurrency(
+              invoice.paidAmount || 0
+            ) %>
+                        </span>
+                      </td>
+
+                      <!-- Outstanding Amount -->
+                      <td>
+                        <% if (Number(invoice.outstandingAmount || 0) > 0) { %>
+
+                        <span class="text-danger fw-semibold">
+                          <%= NumberHelper.indianCurrency(
+                invoice.outstandingAmount
+              ) %>
+                        </span>
+
+                        <% } else { %>
+
+                        <span class="text-success fw-semibold">
+                          <%= NumberHelper.indianCurrency(0) %>
+                        </span>
+
+                        <% } %>
+                      </td>
+
+                      <!-- Created At -->
+                      <td>
+                        <%= invoice.created_at
+            ? formatDateTime(invoice.created_at)
+            : "-" %>
+                      </td>
+
+                      <!-- Action -->
+                      <td>
+                        <a href="/invoice/view/<%= invoice.id %>" target="_blank" rel="noopener noreferrer" class="btn btn-default btn-icon btn-sm" title="View Invoice">
+                          <i class="ti ti-eye fs-lg text-info"></i>
+                        </a>
+                      </td>
+
+                    </tr>
+                    <% }) %>
+
+                    <% } else { %>
+
+                    <tr>
+                      <td colspan="9" class="text-center text-muted py-4">
+                        No invoices found
+                      </td>
+                    </tr>
+
+                    <% } %>
+                  </tbody>
+                </table>
+
+
+              </div>
+              <!-- end card-body-->
+            </div>
+            <!-- end card-->
+          </div>
+        </div>
+      </div>
+
+
+
+      <%- include('../partials/footer.ejs') %>
+
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- End of Main Content -->
+    <!-- ============================================================== -->
+  </div>
+  <!-- END wrapper -->
+
+  <script src="assets/js/vendors.min.js"></script>
+
+  <!-- App js -->
+  <script src="assets/js/app.js"></script>
+
+
+  <!-- Jquery for Datatables-->
+  <script src="assets/plugins/jquery/jquery.min.js"></script>
+
+  <!-- Datatables js -->
+  <script src="assets/plugins/datatables/dataTables.min.js"></script>
+  <script src="assets/plugins/datatables/dataTables.bootstrap5.min.js"></script>
+  <script src="assets/plugins/datatables/dataTables.responsive.min.js"></script>
+  <script src="assets/plugins/datatables/responsive.bootstrap5.min.js"></script>
+
+  <!-- Page js -->
+  <script src="assets/js/pages/datatables-basic.js"></script>
+</body>
+
+<!-- Mirrored from coderthemes.com/paces/bootstrap/tables-datatables-basic.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:36:44 GMT -->
+
+</html>

@@ -23,10 +23,6 @@ module.exports = (sequelize) => {
         as: "productUoms",
       });
 
-      Product.hasMany(models.ProductUom, {
-        foreignKey: "product_id",
-        as: "product_uoms",
-      });
 
 
       //new
@@ -44,10 +40,31 @@ module.exports = (sequelize) => {
       });
 
 
-      Product.hasMany(models.ProductStockMapping, {
+
+      Product.hasMany(models.ProductRate, {
         foreignKey: "product_id",
-        as: "stockMappings",
+        as: "productRates",
       });
+
+
+      // for purchaser order item 
+
+      Product.hasMany(models.PurchaseOrderItem, {
+        foreignKey: 'product_id',
+        as: 'purchaseOrderItems',
+      });
+
+
+      Product.hasMany(models.PurchaseInvoiceItem, {
+        foreignKey: 'stock_item_id',
+        as: 'purchaseInvoiceItems',
+      });
+
+      Product.hasOne(models.StockItem, {
+        foreignKey: "stock_product_id",
+        as: "stockItem",
+      });
+
 
 
     }
@@ -76,11 +93,44 @@ module.exports = (sequelize) => {
         allowNull: false,
       },
 
+      product_stock_name: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+      },
+
+      product_item_code: {
+        type: DataTypes.STRING(50),
+        allowNull: true,
+      },
+
+      description: {
+        type: DataTypes.TEXT,
+        allowNull: true,
+      },
+
+
+
+      gst_rate: {
+        type: DataTypes.DECIMAL(10, 2),
+        allowNull: false,
+        defaultValue: 0,
+      },
+
+
+
+
+
       hsn_sac_code: {
         type: DataTypes.STRING(20),
         allowNull: false,
         comment: "HSN or SAC code",
       },
+
+      amount_calculation_type: {
+        type: DataTypes.STRING(250),
+        allowNull: true,
+      },
+
 
 
       status: {

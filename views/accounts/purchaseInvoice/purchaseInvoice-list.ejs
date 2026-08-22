@@ -3,20 +3,11 @@
 
 <head>
   <meta charset="utf-8" />
-  <title>Ledger Create | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <title>Purchase Invoice List| <%= locals.clientConfig?.favicon_title || "ERP" %></title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-
-
   <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
-  <!-- Theme Config Js -->
   <script src="/assets/js/config.js"></script>
-
-
-  <!-- Vendor css -->
   <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
-
-  <!-- App css -->
   <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
 
 
@@ -33,7 +24,7 @@
       <div class="container-fluid">
         <div class="page-title-head d-flex align-items-center">
           <div class="flex-grow-1">
-            <h4 class="page-main-title m-0">Purchase Invoice List</h4>
+            <h4 class="page-main-title m-0">Purchase Orders Invoice Overview</h4>
           </div>
 
           <div class="text-end">
@@ -56,19 +47,19 @@
 
           <div class="card h-100 mb-0 rounded-start-0 flex-grow-1 border-start-0">
             <div class="card-header card-bg d-flex justify-content-between align-items-center">
-
               <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="
-            background: #e8f8ee;
-            color: #198754;
-            border-left: 5px solid #198754;
-            box-shadow: 0 2px 8px rgba(25, 135, 84, 0.15);
-            font-size: 15px;
-        ">
+    background: #e8f8ee;
+    color: #198754;
+    border-left: 5px solid #198754;
+    box-shadow: 0 2px 8px rgba(25, 135, 84, 0.15);
+    font-size: 15px;
+  ">
                 <i class="bi bi-receipt me-2"></i>
-                Purchase Invoice List
+                Purchase Orders Invoice List
               </span>
-            </div>
 
+        
+            </div>
 
 
 
@@ -93,19 +84,23 @@
 
                     </div>
 
+
+
                     <div class="card-body p-0">
                       <div class="table-responsive">
 
-                        <table class="table table-custom table-centered table-select table-hover w-100 mb-0">
+                        <table id="invoiceTable" class="table table-custom table-centered table-select table-hover w-100 mb-0">
+
                           <thead class="bg-light align-middle bg-opacity-25 thead-sm text-nowrap">
                             <tr class="text-uppercase fs-xxs">
-                              <th data-table-sort>Sr No.</th>
+                              <th>Sr No.</th>
                               <th>Invoice No.</th>
                               <th>PO No.</th>
                               <th>Invoice Date</th>
                               <th>Supplier</th>
                               <th>PO Amount</th>
-                              <th>Invoiced Amount</th>
+                              <th>Invoice Amount</th>
+                              <th>Paid</th>
                               <th>Balance</th>
                               <th>Created</th>
                             </tr>
@@ -125,12 +120,12 @@
                               </td>
 
                               <!-- Invoice No -->
-                              <td>
+                              <td class="text-primary fw-semibold">
                                 <%= invoice.purchase_invoice_no || "-" %>
                               </td>
 
                               <!-- PO No -->
-                              <td>
+                              <td class="text-danger fw-semibold">
                                 <%= invoice.purchaseOrder?.purchase_order_no || "-" %>
                               </td>
 
@@ -154,17 +149,24 @@
             ) %>
                               </td>
 
-                              <!-- Invoiced Amount -->
+                              <!-- Invoice Amount -->
                               <td>
                                 <%= NumberHelper.indianCurrency(
-              Number(invoice.invoicedAmount || 0)
+              Number(invoice.invoiceAmount || 0)
+            ) %>
+                              </td>
+
+                              <!-- Paid -->
+                              <td class="text-success fw-semibold">
+                                <%= NumberHelper.indianCurrency(
+              Number(invoice.paidAmount || 0)
             ) %>
                               </td>
 
                               <!-- Balance -->
-                              <td>
+                              <td class="text-danger fw-semibold">
                                 <%= NumberHelper.indianCurrency(
-              Number(invoice.pendingAmount || 0)
+              Number(invoice.outstandingAmount || 0)
             ) %>
                               </td>
 
@@ -183,7 +185,7 @@
                             <% } else { %>
 
                             <tr>
-                              <td colspan="9" class="text-center py-4">
+                              <td colspan="10" class="text-center py-4">
                                 No purchase invoices found.
                               </td>
                             </tr>
@@ -192,8 +194,6 @@
 
                           </tbody>
                         </table>
-                     
-
                       </div>
                     </div>
 
@@ -242,3 +242,6 @@
 
 
 </html>
+
+
+

@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
 
-<!-- Mirrored from coderthemes.com/paces/bootstrap/apps-ecommerce-orders.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:32:51 GMT -->
+<!-- Mirrored from coderthemes.com/paces/bootstrap/tables-datatables-column-searching.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:37:01 GMT -->
 
 <head>
   <meta charset="utf-8" />
-  <title><%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <title>Stock Management | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
   <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
@@ -13,6 +13,11 @@
 
   <!-- App favicon -->
   <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+
+
+  <!-- Datatables css -->
+  <link href="/assets/plugins/datatables/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+
   <!-- Theme Config Js -->
   <script src="/assets/js/config.js"></script>
   <script src="demo.js"></script>
@@ -29,6 +34,8 @@
   <!-- Begin page -->
   <div class="wrapper">
 
+
+
     <%- include('../partials/header.ejs') %>
     <%- include('../partials/navbar.ejs') %>
 
@@ -38,60 +45,128 @@
       <div class="container-fluid">
         <div class="page-title-head d-flex align-items-center">
           <div class="flex-grow-1">
-            <h4 class="page-main-title m-0">Stock Dashboard</h4>
+            <h4 class="page-main-title m-0">Stock Overview</h4>
           </div>
 
           <div class="text-end">
             <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Dashboard</a></li>
               <li class="breadcrumb-item"><a href="javascript: void(0);">Inventory</a></li>
-              <li class="breadcrumb-item"><a href="javascript: void(0);">Stock</a></li>
-              <li class="breadcrumb-item active">Dashboard</li>
+              <li class="breadcrumb-item active">Overview</li>
             </ol>
           </div>
         </div>
 
-        <div class="row row-cols-xxl-5 row-cols-md-3 row-cols-1 g-2">
-          <% 
-        const icons = [
-            { icon: "ti ti-package", color: "primary" },
-            { icon: "ti ti-box", color: "success" },
-            { icon: "ti ti-box-multiple", color: "warning" },
-            { icon: "ti ti-archive", color: "info" },
-            { icon: "ti ti-building-warehouse", color: "danger" },
-            { icon: "ti ti-stack", color: "secondary" },
-            { icon: "ti ti-cube", color: "dark" },
-            { icon: "ti ti-category", color: "primary" }
-        ];
-    %>
 
-          <% stockGroups.forEach((group, index) => { 
-        const item = icons[index % icons.length];
-    %>
-          <div class="col">
-            <div class="card mb-1">
-              <div class="card-body">
-                <div class="d-flex align-items-center justify-content-between">
-                  <div>
-                    <h5 class="mb-1"><a href="/Inventory/stock-item-list/<%= group.id %>/<%= group.uuid %>"><%= group.group_name %></a></h5>
-                    <small class="text-muted">Stock Group</small>
-                  </div>
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header justify-content-between">
+                <h4 class="card-title">Stock Control Dashboard</h4>
 
-                  <div class="avatar-md flex-shrink-0">
-                    <span class="avatar-title text-bg-<%= item.color %> rounded-circle fs-22">
-                      <i class="<%= item.icon %>"></i>
-                    </span>
-                  </div>
-                </div>
               </div>
+
+              <div class="card-body">
+                <table id="column-search-data" class="table dt-responsive align-middle mb-0">
+                  <thead class="thead-sm text-uppercase fs-xxs">
+                    <tr>
+                      <th>Sr. No.</th>
+                      <th>Product UOM</th>
+                      <th>Opening Quantity</th>
+                      <th>Inward Quantity</th>
+                      <th>Outward Quantity</th>
+                      <th>Current Quantity</th>
+                      <th>Status</th>
+                    </tr>
+
+                    <tr id="column-search-inputs" class="column-search-input-bar">
+                      <th></th>
+
+                      <th>
+                        <input type="text" placeholder="Product UOM" class="form-control form-control-sm bg-light-subtle border-light" />
+                      </th>
+
+                      <th>
+                        <input type="text" placeholder="Opening Quantity" class="form-control form-control-sm bg-light-subtle border-light" />
+                      </th>
+
+                      <th>
+                        <input type="text" placeholder="Inward Quantity" class="form-control form-control-sm bg-light-subtle border-light" />
+                      </th>
+
+                      <th>
+                        <input type="text" placeholder="Outward Quantity" class="form-control form-control-sm bg-light-subtle border-light" />
+                      </th>
+
+
+
+                      <th>
+                        <input type="text" placeholder="Current Quantity" class="form-control form-control-sm bg-light-subtle border-light" />
+                      </th>
+
+                      <th>
+                        <input type="text" placeholder="Status" class="form-control form-control-sm bg-light-subtle border-light" />
+                      </th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <% getInventoryDashboard.forEach((stock, index) => { %>
+                    <tr>
+                      <!-- Sr. No. -->
+                      <td>
+                        <%= index + 1 %>
+                      </td>
+
+                      <!-- Product UOM -->
+                  <td>
+  <%= stock.Product?.product_name || "-" %><br>
+  <small style="color:#7a8793; font-size:12px;">
+    <%= stock.Product?.product_stock_name || "-" %>
+  </small>
+</td>
+                      <!-- Opening Quantity -->
+                      <td>
+                        <%= Number(stock.opening_quantity || 0).toFixed(3) %>
+                      </td>
+
+                      <!-- Inward Quantity -->
+                      <td>
+                        <%= Number(stock.inward_quantity || 0).toFixed(3) %>
+                      </td>
+
+                      <!-- Outward Quantity -->
+                      <td>
+                        <%= Number(stock.outward_quantity || 0).toFixed(3) %>
+                      </td>
+
+
+
+                      <!-- Current Quantity -->
+                      <td>
+                        <%= Number(stock.current_quantity || 0).toFixed(3) %>
+                      </td>
+
+                      <!-- Status -->
+                      <td>
+                        <span class="badge badge-label <%= stock.is_active ? 'badge-soft-success' : 'badge-soft-danger' %>">
+                          <%= stock.is_active ? "Active" : "Inactive" %>
+                        </span>
+                      </td>
+                    </tr>
+                    <% }) %>
+                  </tbody>
+                </table>
+              </div>
+
             </div>
+            <!-- end card-->
           </div>
-          <% }) %>
         </div>
       </div>
       <!-- container -->
 
       <%- include('../partials/footer.ejs') %>
-
 
     </div>
 
@@ -106,10 +181,19 @@
   <script src="/assets/js/app.js"></script>
 
 
-  <!-- Custom table -->
-  <script src="/assets/js/pages/custom-table.js"></script>
+  <!-- Jquery for Datatables-->
+  <script src="/assets/plugins/jquery/jquery.min.js"></script>
+
+  <!-- Datatables js -->
+  <script src="/assets/plugins/datatables/dataTables.min.js"></script>
+  <script src="/assets/plugins/datatables/dataTables.bootstrap5.min.js"></script>
+  <script src="/assets/plugins/datatables/dataTables.responsive.min.js"></script>
+  <script src="/assets/plugins/datatables/responsive.bootstrap5.min.js"></script>
+
+  <!-- Page js -->
+  <script src="/assets/js/pages/datatables-column-search.js"></script>
 </body>
 
-<!-- Mirrored from coderthemes.com/paces/bootstrap/apps-ecommerce-orders.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:32:53 GMT -->
+<!-- Mirrored from coderthemes.com/paces/bootstrap/tables-datatables-column-searching.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:37:02 GMT -->
 
 </html>

@@ -54,18 +54,8 @@ module.exports = {
       },
     });
 
-    await queryInterface.addIndex("expense_categories", ["uuid"], {
-      unique: true,
-      name: "idx_expense_categories_uuid",
-    });
-
     await queryInterface.addIndex("expense_categories", ["category_name"], {
       name: "idx_expense_categories_category_name",
-    });
-
-    await queryInterface.addIndex("expense_categories", ["category_code"], {
-      unique: true,
-      name: "idx_expense_categories_category_code",
     });
   },
 

@@ -220,33 +220,49 @@ class ProductionOrdersService {
 
 
 
-
-
-
-  static async productionOrdersList(filters = {}) {
+  static async productionOrdersList(
+    getLoginUserId,
+    getLoginUserRole,
+    filters = {}
+  ) {
     const where = {
       is_approved: true,
     };
 
+    const roles = Array.isArray(getLoginUserRole)
+      ? getLoginUserRole
+      : [getLoginUserRole];
+
+    const canViewAll =
+      roles.includes("SUPER_ADMIN") ||
+      roles.includes("PRODUCTION");
+
+    // Restrict normal users to their own records
+    if (!canViewAll) {
+      if (!getLoginUserId) {
+        throw new Error("Invalid login user.");
+      }
+
+      where.added_by = getLoginUserId;
+    }
 
     if (filters.processing_status) {
       where.processing_status = filters.processing_status;
     }
 
-
     if (filters.start_date && filters.end_date) {
-      where.created_at = {
+      where.quotation_date = {
         [Op.between]: [
           `${filters.start_date} 00:00:00`,
           `${filters.end_date} 23:59:59`,
         ],
       };
     } else if (filters.start_date) {
-      where.created_at = {
+      where.quotation_date = {
         [Op.gte]: `${filters.start_date} 00:00:00`,
       };
     } else if (filters.end_date) {
-      where.created_at = {
+      where.quotation_date = {
         [Op.lte]: `${filters.end_date} 23:59:59`,
       };
     }
@@ -316,8 +332,6 @@ class ProductionOrdersService {
 
 
 
-
-
   static async updateProductionStatus(id, uuid, status) {
     const allowedStatuses = [
       "pending",
@@ -339,6 +353,14 @@ class ProductionOrdersService {
 
     if (!productionOrder) {
       throw new Error("Production order not found");
+    }
+
+  
+    if (
+      productionOrder.processing_status === "pending" &&
+      status === "processing"
+    ) {
+      await this.deduct(id, uuid);
     }
 
     const updateData = {
@@ -364,6 +386,93 @@ class ProductionOrdersService {
     return productionOrder;
   }
 
+  static async deduct(id, uuid) {
+    const quotation = await Quotation.findOne({
+      where: {
+        id,
+        uuid,
+      },
+      include: [
+        {
+          model: QuotationItem,
+          as: "items",
+        },
+      ],
+    });
+
+    if (!quotation) {
+      throw new Error("Quotation not found");
+    }
+
+    for (const item of quotation.items || []) {
+      const productId = Number(item.product_id);
+      const unit = String(item.quotation_item_unit || "").toUpperCase();
+
+      let deductQuantity = 0;
+
+      switch (unit) {
+        case "NOS":
+        case "PCS":
+          deductQuantity = Number(item.qty || 0);
+          break;
+
+        case "KG":
+        case "G":
+        case "TON":
+          deductQuantity = Number(item.weight || 0);
+          break;
+
+        case "RMT":
+        case "M":
+        case "MM":
+        case "CM":
+        case "FT":
+        case "IN":
+          deductQuantity = Number(item.length || 0);
+          break;
+
+        case "SQFT":
+        case "SQM":
+          deductQuantity =
+            Number(item.length || 0) *
+            Number(item.width || 0);
+          break;
+
+        default:
+          console.log(`Unknown UOM: ${unit}`);
+          continue;
+      }
+
+      const stockItem = await StockItem.findOne({
+        where: {
+          stock_product_id: productId,
+        },
+      });
+
+      if (!stockItem) {
+        console.log(`Stock not found for product: ${productId}`);
+        continue;
+      }
+
+      const currentStock = Number(stockItem.current_quantity || 0);
+
+      stockItem.current_quantity =
+        currentStock - deductQuantity;
+
+      stockItem.outward_quantity =
+        Number(stockItem.outward_quantity || 0) + deductQuantity;
+
+      await stockItem.save();
+
+      console.log(
+        `Product ${productId} | ${unit} | ` +
+        `${currentStock} - ${deductQuantity} = ` +
+        `${stockItem.current_quantity}`
+      );
+    }
+
+    return quotation;
+  }
 
 
 

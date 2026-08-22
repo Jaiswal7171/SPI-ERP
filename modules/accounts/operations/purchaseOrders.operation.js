@@ -3,11 +3,11 @@
 
 const {
     sequelize,
-    Voucher,
+
     VoucherType,
     State,
     PurchaseOrder,
-    StockItem, Ledger,
+    Product, Ledger,
     PurchaseOrderItem,
     UomList,
 } = require("../../../models");
@@ -22,19 +22,13 @@ class PurchaseOrderesOperation {
 
 
 
-
-
-
     static async getPurchaseOrdersByIdForPDf(id) {
         return await PurchaseOrder.findOne({
             where: {
                 id,
             },
             include: [
-                {
-                    model: Voucher,
-                    as: "voucher",
-                },
+              
                 {
                     model: Ledger,
                     as: "partyAccount",
@@ -61,44 +55,29 @@ class PurchaseOrderesOperation {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-    static async SavePurchaseOrders(data) {
-
-
+    static async SavePurchaseOrders(purchaserOrderData) {
         const {
-            financial_year_id,
-            voucher_type_id,
+            financial_year_id = 1,
             order_date,
             narration,
             party_account_id,
-            purchase_ledger_id,
-            supplier_reference_no,
             items,
             expected_delivery_date,
             remarks,
-        } = data;
-        const COMPANY_STATE_ID = Number(process.env.COMPANY_STATE_ID);
+        } = purchaserOrderData || {};
 
+        const COMPANY_STATE_ID = Number(process.env.COMPANY_STATE_ID);
         const CGST_PERCENTAGE = Number(process.env.CGST_PERCENTAGE || 0);
         const SGST_PERCENTAGE = Number(process.env.SGST_PERCENTAGE || 0);
         const IGST_PERCENTAGE = Number(process.env.IGST_PERCENTAGE || 0);
 
-
         if (!COMPANY_STATE_ID) {
             throw new Error("COMPANY_STATE_ID is not configured.");
         }
-        if (!voucher_type_id) {
-            throw new Error("Voucher Type is required.");
+
+
+        if (!order_date) {
+            throw new Error("Order date is required.");
         }
 
         if (!Array.isArray(items) || items.length === 0) {
@@ -119,7 +98,7 @@ class PurchaseOrderesOperation {
             ...new Set(items.map((item) => Number(item.product_id))),
         ];
 
-        const products = await StockItem.findAll({
+        const products = await Product.findAll({
             where: {
                 id: productIds,
             },
@@ -127,18 +106,18 @@ class PurchaseOrderesOperation {
         });
 
         const productMap = new Map(
-            products.map((product) => [Number(product.id), product]),
+            products.map((product) => [
+                Number(product.id),
+                product,
+            ]),
         );
 
         let sub_total = 0;
         let taxable_amount = 0;
-
         let cgst = 0;
         let sgst = 0;
         let igst = 0;
-
         let gst_amount_total = 0;
-
         let total_qty = 0;
 
         const purchaseItems = [];
@@ -149,15 +128,18 @@ class PurchaseOrderesOperation {
             const uom_id = Number(item.uom_id);
             const rate = Number(item.rate);
 
-            if (!product_id) {
-                throw new Error("Product is required.");
+            if (!Number.isInteger(product_id) || product_id <= 0) {
+                throw new Error("Invalid product.");
             }
-            if (!uom_id) {
-                throw new Error("UOM is required.");
+
+            if (!Number.isInteger(uom_id) || uom_id <= 0) {
+                throw new Error("Invalid UOM.");
             }
+
             if (!Number.isFinite(quantity) || quantity <= 0) {
                 throw new Error("Invalid quantity.");
             }
+
             if (!Number.isFinite(rate) || rate < 0) {
                 throw new Error("Invalid rate.");
             }
@@ -170,54 +152,49 @@ class PurchaseOrderesOperation {
 
             const gst_rate = Number(product.gst_rate || 0);
 
-            const amount = Number((quantity * rate).toFixed(2));
+            const amount = Number(
+                (quantity * rate).toFixed(2),
+            );
 
-            const gst_amount = Number(((amount * gst_rate) / 100).toFixed(2));
+            const gst_amount = Number(
+                ((amount * gst_rate) / 100).toFixed(2),
+            );
 
             let itemCGST = 0;
             let itemSGST = 0;
             let itemIGST = 0;
 
             if (supplierStateId === COMPANY_STATE_ID) {
-                itemCGST = Number((gst_amount / 2).toFixed(2));
+                itemCGST = Number(
+                    (gst_amount / 2).toFixed(2),
+                );
 
-                itemSGST = Number((gst_amount / 2).toFixed(2));
+                itemSGST = Number(
+                    (gst_amount / 2).toFixed(2),
+                );
 
                 cgst += itemCGST;
                 sgst += itemSGST;
             } else {
                 itemIGST = gst_amount;
-
                 igst += itemIGST;
             }
 
             total_qty += quantity;
-
             taxable_amount += amount;
-
             sub_total += amount;
-
             gst_amount_total += gst_amount;
 
             purchaseItems.push({
                 product_id,
-
                 quantity,
-
                 uom_id,
-
                 rate,
-
                 amount,
-
                 gst_rate,
-
                 cgst: itemCGST,
-
                 sgst: itemSGST,
-
                 igst: itemIGST,
-
                 gst_amount,
             });
         }
@@ -229,31 +206,26 @@ class PurchaseOrderesOperation {
         sgst = Number(sgst.toFixed(2));
         igst = Number(igst.toFixed(2));
         gst_amount_total = Number(gst_amount_total.toFixed(2));
-        const grand_total = Number((sub_total + gst_amount_total).toFixed(2));
-        const round_off = Number(
-            (grand_total - (sub_total + gst_amount_total)).toFixed(2),
+
+        const total_before_rounding = Number(
+            (sub_total + gst_amount_total).toFixed(2),
         );
 
+        const grand_total = Math.round(total_before_rounding);
 
-        const voucherData = {
-            financial_year_id: financial_year_id || 1,
-            voucher_type_id,
-            voucher_date: order_date,
-            party_ledger_id: party_account_id,
-            supplier_reference_no,
-            reference_date: order_date,
-            narration: narration || null,
-            status: "active",
-        };
+        const round_off = Number(
+            (grand_total - total_before_rounding).toFixed(2),
+        );
+
         const purchaseOrderData = {
+            financial_year_id,
             party_account_id,
-            purchase_ledger_id,
             order_date,
-            supplier_reference_no,
             purchase_order_no: null,
-            status: "Pending",
+            status: "pending",
+            narration: narration || null,
             remarks: remarks || null,
-            expected_delivery_date,
+            expected_delivery_date: expected_delivery_date || null,
             taxable_amount,
             total_qty,
             sub_total,
@@ -269,20 +241,10 @@ class PurchaseOrderesOperation {
         };
 
         return await PurchaseOrderRepository.create(
-            voucherData,
             purchaseOrderData,
             purchaseItems,
         );
     }
-
-
-
-
-
-
-
-
-
 
 
 
@@ -301,13 +263,7 @@ class PurchaseOrderesOperation {
                 "created_at"
             ],
             include: [
-                {
-                    model: Voucher,
-                    as: "voucher",
-                    attributes: [
-                        "voucher_date"
-                    ]
-                },
+
                 {
                     model: Ledger,
                     as: "partyAccount",
@@ -322,22 +278,15 @@ class PurchaseOrderesOperation {
     }
 
 
+
     static async getPurchaseOrdersById(id) {
         return await PurchaseOrder.findOne({
             where: {
                 id,
             },
             include: [
-                {
-                    model: Voucher,
-                    as: "voucher",
-                    attributes: [
-                        "id",
-                        "voucher_date",
-                        "voucher_type_id",
-                        "financial_year_id",
-                    ],
-                },
+               
+
                 {
                     model: Ledger,
                     as: "partyAccount",
@@ -353,12 +302,11 @@ class PurchaseOrderesOperation {
                         {
                             model: State,
                             as: "state",
-                            attributes: [
-                                "id",
-                            ],
+                            attributes: ["id"],
                         },
                     ],
                 },
+
                 {
                     model: PurchaseOrderItem,
                     as: "items",
@@ -372,16 +320,16 @@ class PurchaseOrderesOperation {
                     ],
                     include: [
                         {
-                            model: StockItem,
+                            model: Product,
                             as: "product",
                             attributes: [
                                 "id",
-                                "item_name",
-                                "item_code",
-                                "alias",
+                                "product_stock_name",
+                                "product_item_code",
                                 "description",
                             ],
                         },
+
                         {
                             model: UomList,
                             as: "uom",

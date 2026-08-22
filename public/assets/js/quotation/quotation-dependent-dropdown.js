@@ -27,10 +27,13 @@ async function loadProductDropdowns(productId, uomSelect, thicknessSelect) {
         // UOM
         uomSelect.innerHTML = `<option value="">Select UOM</option>`;
 
-        data.uoms.forEach(({ uom }) => {
+        data.uoms.forEach(({ uom, input_type }) => {
             const option = document.createElement("option");
+
             option.value = uom.id;
             option.textContent = uom.name;
+            option.dataset.inputType = input_type;
+
             uomSelect.appendChild(option);
         });
 
@@ -53,6 +56,7 @@ async function loadProductDropdowns(productId, uomSelect, thicknessSelect) {
     }
 }
 
+
 document.addEventListener("DOMContentLoaded", () => {
 
     document.addEventListener("change", async (e) => {
@@ -69,6 +73,9 @@ document.addEventListener("DOMContentLoaded", () => {
             row.querySelector(".thickness-select")
         );
 
+        // Update RMT / Weight visibility after UOM options are loaded
+        updateQuantityFields(row);
+        calculateRow(row);
     });
 
 });

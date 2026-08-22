@@ -2,6 +2,8 @@ const DashboardService = require("./dashboard.Service");
 
 class DashboardController {
 
+
+
   static async dashboardPage(req, res, next) {
     try {
       const role = req.user.roles?.[0];
@@ -16,7 +18,9 @@ class DashboardController {
           break;
 
         case "ACCOUNTANT":
-          dashboardData = await DashboardService.accountDashboard(loginUserId);
+          dashboardData =
+            await DashboardService.accountDashboard(loginUserId);
+
           view = "dashboard/accountsDashboard";
           break;
 
@@ -49,18 +53,25 @@ class DashboardController {
   }
 
 
-  static async accountsDashboard(req, res, next) {
-    try {
-      // const dashboardPageData = await DashboardService.accountdashboardPage();
 
 
-      return res.render("dashboard/accountDashboard.ejs", {
-        ...dashboardPageData,
-      });
-    } catch (error) {
-      next(error);
-    }
-  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 

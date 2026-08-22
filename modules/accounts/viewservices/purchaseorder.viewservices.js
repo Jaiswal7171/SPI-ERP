@@ -1,6 +1,6 @@
 const {
     LedgerGroup,
-    StockItem,
+    Product,
     UomList,
     Ledger,
     State,
@@ -11,19 +11,13 @@ const VoucherNumberUtil = require("../../../utils/VoucherNumberUtil");
 
 class PurchaseOrderrService {
 
-
     static async createPurchaseOrderPage(voucherType) {
-        const nextVoucherNumber = VoucherNumberUtil.generate(voucherType);
-
         const [
             ledgerDataPurchase,
-            purchaseLedgerData,
-            ledgers,
-            stockItems,
+            productStockItems,
             uomData,
-            mycompanyStateId
+            companyConfig,
         ] = await Promise.all([
-
             Ledger.findAll({
                 include: [
                     {
@@ -41,35 +35,18 @@ class PurchaseOrderrService {
                 order: [["ledger_name", "ASC"]],
             }),
 
-            Ledger.findAll({
-                include: [
-                    {
-                        model: LedgerGroup,
-                        as: "ledgerGroup",
-                        where: {
-                            group_code: "PUR_ACC",
-                        },
-                        required: true,
-                    },
+            Product.findAll({
+                where: {
+                    status: true,
+                },
+                attributes: [
+                    "product_stock_name",
+                    "product_name",
+                    "id",
+                    "uuid",
+                    "gst_rate",
                 ],
-                where: {
-                    is_active: true,
-                },
-                order: [["ledger_name", "ASC"]],
-            }),
-
-            Ledger.findAll({
-                where: {
-                    is_active: true,
-                },
-                order: [["ledger_name", "ASC"]],
-            }),
-
-            StockItem.findAll({
-                where: {
-                    is_active: true,
-                },
-                order: [["item_name", "ASC"]],
+                order: [["product_stock_name", "ASC"]],
             }),
 
             UomList.findAll({
@@ -86,16 +63,14 @@ class PurchaseOrderrService {
             view: "accounts/purchaseOrders/purchase-order-create.ejs",
             data: {
                 voucherType,
-                nextVoucherNumber,
-                ledgers,
                 ledgerDataPurchase,
-                purchaseLedgerData,
-                stockItems,
+                productStockItems,
                 uomData,
-                mycompanyStateId: mycompanyStateId?.state_id ?? null,
+                mycompanyStateId: companyConfig?.state_id ?? null,
             },
         };
     }
+
 }
 
 module.exports = PurchaseOrderrService;

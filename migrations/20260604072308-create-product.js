@@ -24,10 +24,42 @@ module.exports = {
         allowNull: false,
       },
 
+
+
+      product_stock_name: {
+        type: Sequelize.STRING(255),
+        allowNull: true,
+      },
+
+      product_item_code: {
+        type: Sequelize.STRING(50),
+        allowNull: true,
+      },
+
+      description: {
+        type: Sequelize.TEXT,
+        allowNull: true,
+      },
+
+
+      gst_rate: {
+        type: Sequelize.DECIMAL(10, 2),
+        allowNull: false,
+        defaultValue: 0,
+      },
+
+
+
+
       hsn_sac_code: {
         type: Sequelize.STRING(20),
         allowNull: false,
         comment: "HSN or SAC code",
+      },
+
+      amount_calculation_type: {
+        type: Sequelize.STRING(250),
+        allowNull: true,
       },
 
       status: {

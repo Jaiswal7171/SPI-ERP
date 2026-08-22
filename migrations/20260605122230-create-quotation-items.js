@@ -105,7 +105,7 @@ module.exports = {
 
 
 
-      length: Sequelize.DECIMAL(10, 2),
+      length: Sequelize.DECIMAL(10, 3),
       width: Sequelize.DECIMAL(10, 2),
       weight: Sequelize.DECIMAL(10, 2),
 
@@ -114,6 +114,13 @@ module.exports = {
         allowNull: false,
         defaultValue: 1,
       },
+
+      rmt_qty: {
+        type: Sequelize.DECIMAL(10, 2),
+        allowNull: true,
+      },
+
+
 
       rate: {
         type: Sequelize.DECIMAL(12, 2),

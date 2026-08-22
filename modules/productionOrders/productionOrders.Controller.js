@@ -53,61 +53,6 @@ class ProductionOrdersController {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   static async productionOrdersPage(req, res, next) {
     try {
       const { id, uuid } = req.params;
@@ -127,8 +72,23 @@ class ProductionOrdersController {
   }
 
 
+
+
+
+
+
+
+
+
+
+
+
+
   static async productionOrdersList(req, res, next) {
     try {
+      const loggedInUserId = req.user.id;
+      const loggedInUserRole = req.user.roles?.[0];
+
       const filters = {
         start_date: req.query.start_date || "",
         end_date: req.query.end_date || "",
@@ -136,7 +96,11 @@ class ProductionOrdersController {
       };
 
       const quotations =
-        await ProductionOrdersService.productionOrdersList(filters);
+        await ProductionOrdersService.productionOrdersList(
+          loggedInUserId,
+          loggedInUserRole,
+          filters
+        );
 
       return res.render("productionOrders/productionOrder-list", {
         quotations,
@@ -144,9 +108,11 @@ class ProductionOrdersController {
         filteredRecords: quotations.length,
       });
     } catch (error) {
-      next(error);
+      return next(error);
     }
   }
+
+
 
 
 
@@ -169,6 +135,27 @@ class ProductionOrdersController {
       next(error);
     }
   }
+
+
+
+  static async deduct(req, res, next) {
+    try {
+      const { id, uuid } = req.params;
+      const { status } = req.query;
+
+    const data =   await ProductionOrdersService.deduct(
+        id,
+        uuid,
+        status
+      );
+      console.log(data)
+
+      return res.redirect(`/order-processing/view/${id}/${uuid}`);
+    } catch (error) {
+      next(error);
+    }
+  }
+
 
 
 

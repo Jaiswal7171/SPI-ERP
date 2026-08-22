@@ -14,19 +14,6 @@ const {
 
 class ConfigurationController {
 
-  static configurationPage = asyncHandler(async (req, res) => {
-    const pageData = await ConfigurationService.getConfigurationPageData();
-    return res.render("configuration/configuration-view.ejs", pageData);
-  });
-
-
-  static formulapage = asyncHandler(async (req, res) => {
-    const pageData = await ConfigurationService.getFormulaPageData();
-    return res.render("configuration/formulaPage-view.ejs", pageData);
-  });
-
-
-
   static checkUnique = asyncHandler(async (req, res) => {
     const { type, value, id } = req.body;
 
@@ -84,6 +71,23 @@ class ConfigurationController {
 
 
 
+  static configurationPage = asyncHandler(async (req, res) => {
+    const pageData = await ConfigurationService.getConfigurationPageData();
+    return res.render("configuration/configuration-view.ejs", pageData);
+  });
+
+
+
+
+  static formulapage = asyncHandler(async (req, res) => {
+    const pageData = await ConfigurationService.getFormulaPageData();
+    return res.render("configuration/formulaPage-view.ejs", pageData);
+  });
+
+
+
+
+
 
 
   // ========================================================================================== Product ==================================================================================================================
@@ -134,10 +138,11 @@ class ConfigurationController {
   static quotationheading = asyncHandler(async (req, res) => {
     console.log("Quotation Body:", req.body);
 
-    await ConfigurationService.quotationheading(req.body);
+    await ConfigurationService.saveQuotationItemHeading(req.body);
 
     return res.redirect("/configuration");
   });
+
 
   static async getQuotationHeadingById(req, res, next) {
     try {

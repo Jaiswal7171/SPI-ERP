@@ -1,9 +1,5 @@
 const math = require("mathjs");
 
-/*
-ONLY responsibility:
-- evaluate formulas safely
-*/
 
 class QuotationCalculationService {
 

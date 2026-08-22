@@ -185,6 +185,15 @@ class LeadController {
   }
 
 
+
+
+
+
+
+
+
+
+
   static async updateLead(req, res, next) {
     try {
 
@@ -223,6 +232,61 @@ class LeadController {
     } catch (error) {
       console.error(error);
       return res.redirect("/leads/followups");
+    }
+  }
+
+
+
+
+
+
+  static async leadProjects(req, res, next) {
+    try {
+      const { id, uuid } = req.params;
+
+      const leadProjects = await LeadService.leadProjectGetAll(id);
+
+      return res.render("leads/lead-projects", {
+        id,
+        uuid,
+        leadProjects,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+
+  static async saveLeadProjects(req, res, next) {
+    try {
+      const { id, uuid } = req.params;
+      const { project_id = [], project_name = [] } = req.body;
+
+      await LeadService.saveLeadProjects(
+        id,
+        project_id,
+        project_name
+      );
+
+      return res.redirect('/leads');
+    } catch (error) {
+      next(error);
+    }
+  }
+
+
+  static async deleteLeadProject(req, res, next) {
+    try {
+      const { id, projectId } = req.params;
+
+      await LeadService.deleteLeadProject(id, projectId);
+
+      return res.json({
+        success: true,
+        message: "Project deleted successfully",
+      });
+    } catch (error) {
+      next(error);
     }
   }
 

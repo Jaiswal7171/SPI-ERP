@@ -29,6 +29,18 @@ class RevenueController {
     });
   });
 
+
+  static async getProfitLoss(req, res, next) {
+    try {
+      const data = await RevenueService.getProfitLoss();
+
+      return res.render("revenue/profitLossPage", {
+        data,
+      });
+    } catch (error) {
+      return next(error);
+    }
+  }
 }
 
 module.exports = RevenueController;

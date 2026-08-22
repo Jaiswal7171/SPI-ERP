@@ -9,7 +9,14 @@ router.get(
     "/",
     authMiddleware,
     permissionMiddleware("ACCOUNTS_VIEW"),
-    accountsController.indexPage
+    accountsController.vouchersPage
+);
+
+router.get(
+    "/:id/lead-basic-details",
+    authMiddleware,
+    permissionMiddleware("LEDGER_CREATE"),
+    accountsController.getLeadBasicDetails
 );
 
 router.get(
@@ -33,12 +40,7 @@ router.get(
     accountsController.getLedgers
 );
 
-router.get(
-    "/vouchers",
-    authMiddleware,
-    permissionMiddleware("ACCOUNTS_VIEW"),
-    accountsController.vouchersPage
-);
+
 
 router.get(
     "/create-entry/:uuid",
@@ -47,127 +49,101 @@ router.get(
     accountsController.createEntryPage
 );
 
-// ---------------------------------------------------------------------- For Purchase orders  -----------------------------------------------------------------------------------------
+router.get(
+    "/ledgers/edit/:id",
+    authMiddleware,
+    permissionMiddleware("LEDGER_EDIT"),
+    accountsController.ledgerEdit
+);
 
+router.post(
+    "/ledgers/update/:id",
+    authMiddleware,
+    permissionMiddleware("LEDGER_EDIT"),
+    accountsController.ledgerUpdate
+);
+
+
+
+
+
+// ---------------------------------------------------------------------- For Purchase orders  -----------------------------------------------------------------------------------------
 
 
 router.post(
     "/save-purchase-order",
     authMiddleware,
-    permissionMiddleware("ACCOUNTS_CREATE"),
+    permissionMiddleware("PURCHASE_ORDER_CREATE"),
     accountsController.savePurchaseOrderes
 );
 
 router.get(
     "/purchase-order",
     authMiddleware,
-    permissionMiddleware("ACCOUNTS_VIEW"),
+    permissionMiddleware("PURCHASE_ORDER_VIEW"),
     accountsController.getPurchaseOrders
 );
 
 router.get(
     "/purchase-order/view/:id/:uuid",
     authMiddleware,
-    permissionMiddleware("ACCOUNTS_VIEW"),
+    permissionMiddleware("PURCHASE_ORDER_VIEW"),
     accountsController.getPurchaseOrderbyId
 );
 
-// ---------------------------------------------------------------------- Purchase Invoice -----------------------------------------------------------------------------------------
 
+
+// ---------------------------------------------------------------------- Purchase Invoice -----------------------------------------------------------------------------------------
 
 router.get(
     "/api/purchase-invoice/pending/:partyAccountId",
     authMiddleware,
-    permissionMiddleware("ACCOUNTS_VIEW"),
+    permissionMiddleware("PURCHASE_INVOICE_VIEW"),
     accountsController.getPendingPurchaseInvoices
 );
 
 router.get(
     "/purchase-invoice/create/:purchaseOrderId",
     authMiddleware,
-    permissionMiddleware("ACCOUNTS_CREATE"),
+    permissionMiddleware("PURCHASE_INVOICE_CREATE"),
     accountsController.createPurchaseInvoice
 );
-
 
 router.post(
     "/purchase-invoice-save",
     authMiddleware,
-    permissionMiddleware("ACCOUNTS_CREATE"),
+    permissionMiddleware("PURCHASE_INVOICE_CREATE"),
     accountsController.SavePurchaseInvoice
 );
 
-
 router.post(
     "/po/pdfdownload/:id",
     authMiddleware,
+    permissionMiddleware("PURCHASE_ORDER_EXPORT"),
     accountsController.PodownloadPDF
 );
 
 router.post(
     "/po/pdfdownload/:id",
     authMiddleware,
+    permissionMiddleware("PURCHASE_ORDER_EXPORT"),
     accountsController.PodownloadPDF
 );
-
 
 router.get(
     "/po-invoice-list",
     authMiddleware,
+    permissionMiddleware("PURCHASE_INVOICE_VIEW"),
     accountsController.purchaseInvoices
 );
 
-
-
-
-// ---------------------------------------------------------------------- Receipt Note -----------------------------------------------------------------------------------------
-
 router.get(
-    "/api/purchase-orders/pending/:partyAccountId",
+    "/sales-invoice-list",
     authMiddleware,
-    permissionMiddleware("ACCOUNTS_VIEW"),
-    accountsController.getPendingPurchaseOrders
+    permissionMiddleware("PURCHASE_INVOICE_VIEW"),
+    accountsController.getAllSalesInvoice
 );
 
-router.get(
-    "/receipt-note/create/:uuid",
-    authMiddleware,
-    permissionMiddleware("ACCOUNTS_CREATE"),
-    accountsController.createReceiptPage
-);
-
-router.post(
-    "/save-purchase-order-receipt",
-    authMiddleware,
-    permissionMiddleware("ACCOUNTS_CREATE"),
-    accountsController.saveReceipt
-);
-
-router.get(
-    "/receipts",
-    authMiddleware,
-    permissionMiddleware("ACCOUNTS_VIEW"),
-    accountsController.getAllReceipt
-);
-
-
-// ---------------------------------------------------------------------- Sales Order  -----------------------------------------------------------------------------------------
-
-
-
-router.post(
-    "/save-sales-order",
-    authMiddleware,
-    permissionMiddleware("ACCOUNTS_CREATE"),
-    accountsController.saveSalesOrder
-);
-
-
-router.get(
-    "/sale-orders",
-    authMiddleware,
-    accountsController.getAllSalesOrders
-);
 
 
 
@@ -176,34 +152,36 @@ router.get(
 
 // ---------------------------------------------------------------------- Bank Entries  -----------------------------------------------------------------------------------------
 
+router.get(
+    "/invoice/search",
+    authMiddleware,
+    permissionMiddleware("BANK_ENTRY_VIEW"),
+    accountsController.searchInvoices
+);
 
+router.get(
+    "/bank-entry/choose/ledgers/:groupId",
+    authMiddleware,
+    permissionMiddleware("BANK_ENTRY_CREATE"),
+    accountsController.getLedgersOnBankEntryPage
+);
 
 router.post(
     "/save-bank-entries",
     authMiddleware,
-    permissionMiddleware(""),
+    permissionMiddleware("BANK_ENTRY_CREATE"),
     accountsController.saveBankEntry
 );
-
 
 router.get(
     "/bank-entries",
     authMiddleware,
-    permissionMiddleware(""),
+    permissionMiddleware("BANK_ENTRY_VIEW"),
     accountsController.viewBankEntry
 );
 
 
 
-router.get(
-    "/settlements",
-    authMiddleware,
-    permissionMiddleware("SETTLEMENTS_VIEW"),
-    accountsController.settlementsList
-);
-
-
-
-// router.post("/receipts/view/:id/:uuid", accountsController.getReceiptById);
-
 module.exports = router;
+
+

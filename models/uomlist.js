@@ -26,11 +26,6 @@ module.exports = (sequelize) => {
         as: "invoiceItems",
       });
 
-      UomList.hasMany(models.StockItem, {
-        foreignKey: "uom_id",
-        sourceKey: "id",
-        as: "stockItems",
-      });
 
       UomList.hasMany(models.PurchaseOrderItem, {
         foreignKey: 'uom_id',
@@ -39,16 +34,9 @@ module.exports = (sequelize) => {
 
 
 
-      UomList.hasMany(models.ReceiptNoteItem, {
-        foreignKey: 'uom_id',
-        as: 'receiptNoteItems',
-      });
 
 
-      UomList.hasMany(models.SalesOrderItem, {
-        foreignKey: 'uom_id',
-        as: 'salesOrderItems',
-      });
+
 
 
 

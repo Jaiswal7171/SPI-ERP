@@ -5,10 +5,8 @@ const { Model } = require("sequelize");
 module.exports = (sequelize, DataTypes) => {
   class VoucherType extends Model {
     static associate(models) {
-      VoucherType.hasMany(models.Voucher, {
-        foreignKey: 'voucher_type_id',
-        as: 'vouchers',
-      });
+
+    
     }
   }
 

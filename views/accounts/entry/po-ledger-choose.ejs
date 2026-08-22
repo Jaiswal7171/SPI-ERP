@@ -6,9 +6,7 @@
   <title>Purchase Invoice Create | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
-  <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
-  <meta name="author" content="Coderthemes" />
+
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
   <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
@@ -85,7 +83,7 @@
 
               <div class="nested-sortable-handle">
 
-                <form id="purchaseEntryForm" action="/accounts/save-entry-orders" method="POST">
+                <form id="purchaseEntryForm" action="" method="POST">
 
                   <!-- Purchase Header -->
                   <div class="card mb-4">
@@ -147,15 +145,16 @@
 
 
 
-<div class="modal fade" id="purchaseOrderModal">
+<div class="modal fade" id="purchaseOrderModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
 
       <div class="modal-header">
-        <h5>Pending Purchase Orders</h5>
-        <button class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
+        <h5 class="modal-title">Pending Purchase Orders</h5>
 
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+        </button>
+      </div>
 
       <div class="modal-body">
 
@@ -182,6 +181,7 @@
   </div>
 </div>
 
+
 <script>
   document.addEventListener("DOMContentLoaded", () => {
 
@@ -206,149 +206,191 @@
       modalElement
     );
 
-    partySelect.addEventListener("change", async function() {
 
-      tbody.innerHTML = "";
+    // Load pending Purchase Orders when Party changes
+    partySelect.addEventListener(
+      "change",
+      async function() {
 
-      const partyAccountId = this.value;
+        tbody.innerHTML = "";
 
-      if (!partyAccountId) {
-        return;
-      }
+        const partyAccountId = this.value;
 
-      tbody.innerHTML = `
-            <tr>
-                <td colspan="6" class="text-center text-muted">
-                    Loading pending purchase orders...
-                </td>
-            </tr>
+        if (!partyAccountId) {
+          return;
+        }
+
+
+        // Loading message
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="text-center text-muted">
+              Loading pending purchase orders...
+            </td>
+          </tr>
         `;
 
-      try {
 
-        const response = await fetch(
-          `/accounts/api/purchase-invoice/pending/${encodeURIComponent(partyAccountId)}`, {
-            method: "GET",
-            headers: {
-              Accept: "application/json"
+        try {
+
+          const response = await fetch(
+            `/accounts/api/purchase-invoice/pending/${encodeURIComponent(
+              partyAccountId
+            )}`, {
+              method: "GET",
+              headers: {
+                Accept: "application/json"
+              }
             }
-          }
-        );
+          );
 
-        if (!response.ok) {
-          throw new Error(
-            `Failed to fetch pending purchase orders. HTTP ${response.status}`
+
+          if (!response.ok) {
+            throw new Error(
+              `Failed to fetch pending purchase orders. HTTP ${response.status}`
+            );
+          }
+
+
+          const result = await response.json();
+
+          console.log(
+            "Pending Purchase Orders:",
+            result
+          );
+
+
+          if (
+            !result.success ||
+            !Array.isArray(result.data)
+          ) {
+            throw new Error("Invalid response.");
+          }
+
+
+          // No pending Purchase Orders
+          if (result.data.length === 0) {
+
+            tbody.innerHTML = `
+              <tr>
+                <td colspan="5" class="text-center text-muted">
+                  No pending purchase orders found.
+                </td>
+              </tr>
+            `;
+
+          } else {
+
+            tbody.innerHTML = "";
+
+
+            // Display Purchase Orders
+            result.data.forEach(
+              (order, index) => {
+
+                tbody.insertAdjacentHTML(
+                  "beforeend",
+                  `
+                    <tr>
+
+                      <td>
+                        ${index + 1}
+                      </td>
+
+                      <td>
+                        ${order.purchase_order_no ?? "-"}
+                      </td>
+
+                      <td>
+                        ${order.order_date ?? "-"}
+                      </td>
+
+                      <td>
+                        ${order.status ?? "-"}
+                      </td>
+
+                      <td>
+                        <button
+                          type="button"
+                          class="btn btn-primary btn-sm select-po"
+                          data-id="${order.id}">
+                          Select
+                        </button>
+                      </td>
+
+                    </tr>
+                  `
+                );
+
+              }
+            );
+          }
+
+
+          purchaseOrderModal.show();
+
+
+        } catch (error) {
+
+          console.error(
+            "Pending Purchase Orders Error:",
+            error
+          );
+
+
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="5" class="text-center text-danger">
+                Unable to load pending purchase orders.
+              </td>
+            </tr>
+          `;
+
+
+          alert(
+            "Unable to load pending purchase orders."
           );
         }
 
-        const result = await response.json();
+      }
+    );
 
-        console.log("Pending Purchase Orders:", result);
 
-        if (
-          !result.success ||
-          !Array.isArray(result.data)
-        ) {
-          throw new Error("Invalid response.");
+    // Select Purchase Order
+    tbody.addEventListener(
+      "click",
+      (event) => {
+
+        const button =
+          event.target.closest(".select-po");
+
+        if (!button) {
+          return;
         }
 
-        if (result.data.length === 0) {
 
-          tbody.innerHTML = `
-                    <tr>
-                        <td colspan="6" class="text-center text-muted">
-                            No pending purchase orders found.
-                        </td>
-                    </tr>
-                `;
+        const purchaseOrderId =
+          button.dataset.id;
 
-        } else {
 
-          tbody.innerHTML = "";
-
-          result.data.forEach((order, index) => {
-
-            tbody.insertAdjacentHTML(
-              "beforeend",
-              `
-                        <tr>
-                            <td>
-                                ${index + 1}
-                            </td>
-
-                            <td>
-                                ${order.purchase_order_no ?? "-"}
-                            </td>
-
-                            <td>
-                                    ${order.order_date ?? "-"}
-                            </td>
-
-                         
-                            <td>
-                                ${order.status ?? "-"}
-                            </td>
-
-                            <td>
-                                <button
-                                    type="button"
-                                    class="btn btn-primary btn-sm select-po"
-                                    data-id="${order.id}"
-                                    data-uuid="${order.uuid ?? ""}"
-                                >
-                                    Select
-                                </button>
-                            </td>
-                        </tr>
-                        `
-            );
-
-          });
+        if (!purchaseOrderId) {
+          alert("Invalid Purchase Order.");
+          return;
         }
 
-        purchaseOrderModal.show();
 
-      } catch (error) {
+        purchaseOrderModal.hide();
 
-        console.error(
-          "Pending Purchase Orders Error:",
-          error
-        );
 
-        tbody.innerHTML = `
-                <tr>
-                    <td colspan="6" class="text-center text-danger">
-                        Unable to load pending purchase orders.
-                    </td>
-                </tr>
-            `;
+        // Open selected Purchase Order
+        window.location.href =
+          `/accounts/purchase-invoice/create/${encodeURIComponent(
+            purchaseOrderId
+          )}`;
 
-        alert(
-          "Unable to load pending purchase orders."
-        );
       }
-    });
-
-    tbody.addEventListener("click", (event) => {
-
-      const button = event.target.closest(".select-po");
-
-      if (!button) {
-        return;
-      }
-
-      const purchaseOrderId = button.dataset.id;
-
-      if (!purchaseOrderId) {
-        alert("Invalid Purchase Order.");
-        return;
-      }
-
-      purchaseOrderModal.hide();
-
-      window.location.href =
-        `/accounts/purchase-invoice/create/${encodeURIComponent(purchaseOrderId)}`;
-    });
+    );
 
   });
 </script>
+```

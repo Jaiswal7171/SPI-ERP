@@ -94,94 +94,111 @@
                       <div class="table-responsive">
 
                         <table class="table table-custom table-centered table-select table-hover w-100 mb-0">
-
-                          <thead class="bg-light align-middle bg-opacity-25 thead-sm text-nowrap">
+                          <thead class="bg-light bg-opacity-25 align-middle thead-sm text-nowrap">
                             <tr class="text-uppercase fs-xxs">
-                              <th>Sr No.</th>
-                              <th>Date</th>
-                              <th>Party</th>
-                              <th>Bank Account</th>
-                              <th>Mode</th>
-                              <th>Entry Type</th>
-                              <th>Amount</th>
-                              <th>Cheque No.</th>
-                              <th>Created</th>
-                              <th class="text-center" style="width:1%">Actions</th>
+                              <th scope="col">Sr. No.</th>
+                              <th scope="col">Create Date</th>
+                              <th scope="col">Inv NO.</th>
+                              <th scope="col">Party</th>
+                              <th scope="col">Amount</th>
+                              <th scope="col">Bank Account</th>
+                              <th scope="col">Transaction Mode</th>
+                              <th scope="col" class="text-center" style="width: 1%;">Actions</th>
                             </tr>
                           </thead>
-
                           <tbody class="text-nowrap">
-
                             <% bankEntries.forEach((entry, index) => { %>
-
                             <tr>
+                              <td><%= index + 1 %></td>
 
-                              <!-- Sr No. -->
-                              <td>
-                                <%= index + 1 %>
-                              </td>
-
-                              <!-- Date -->
                               <td>
                                 <%= formatDate(entry.transaction_date) %>
                               </td>
 
-                              <!-- Party -->
                               <td>
-                                <%= capitalize(entry.voucher?.partyLedger?.ledger_name || "-") %>
+                                <% if (entry.transaction_type === "BANK_PAYMENT") { %>
+                                <%= entry.purchaseInvoice?.purchase_invoice_no || "-" %>
+                                <% } else if (entry.transaction_type === "BANK_RECEIPT") { %>
+                                <%= entry.salesInvoice?.invoice_no || "-" %>
+                                <% } else { %>
+                                -
+                                <% } %>
                               </td>
 
-                              <!-- Bank Account -->
+                              <td>
+                                <div class="d-flex align-items-center gap-1">
+                                  <% if (entry.transaction_type === "BANK_PAYMENT") { %>
+                                  <strong class="text-danger">
+                                    <%= capitalize(entry.partyLedger?.ledger_name || "-") %>
+                                  </strong>
+                                  <i class="ti ti-arrow-up text-danger fs-lg"></i>
+                                  <% } else if (entry.transaction_type === "BANK_RECEIPT") { %>
+                                  <strong class="text-primary">
+                                    <%= capitalize(entry.partyLedger?.ledger_name || "-") %>
+                                  </strong>
+                                  <i class="ti ti-arrow-down text-primary fs-lg"></i>
+                                  <% } else { %>
+                                  <strong>
+                                    <%= capitalize(entry.partyLedger?.ledger_name || "-") %>
+                                  </strong>
+                                  <% } %>
+                                </div>
+
+                                <small class="text-muted">
+                                  <% if (entry.transaction_type === "BANK_PAYMENT") { %>
+                                  Purchase Invoice Payment
+                                  <% } else if (entry.transaction_type === "BANK_RECEIPT") { %>
+                                  Sales Invoice Receipt
+                                  <% } else { %>
+                                  <%= capitalize(entry.transaction_type || "-") %>
+                                  <% } %>
+                                </small>
+                              </td>
+
+                              <td class="">
+                                <%= Number(entry.amount || 0).toFixed(2) %>
+                              </td>
+
                               <td>
                                 <%= capitalize(entry.bankLedger?.ledger_name || "-") %>
                               </td>
 
-                              <!-- Mode -->
                               <td>
                                 <%= capitalize(entry.transaction_mode || "-") %>
                               </td>
 
-                              <!-- Entry Type -->
-                              <td>
-                                <%= capitalize(entry.entry_type || "-") %>
-                              </td>
-
-                              <!-- Amount -->
-                              <td class="text-end">
-                                <%= Number(entry.amount || 0).toFixed(2) %>
-                              </td>
-
-                              <!-- Cheque No. -->
-                              <td>
-                                <%= entry.cheque_number || "-" %>
-                              </td>
-
-                              <!-- Created -->
-                              <td>
-                                <%= formatDate(entry.created_at) %>
-                              </td>
-
-                              <!-- Actions -->
                               <td class="text-center">
                                 <div class="d-flex align-items-center justify-content-center gap-1">
+                                  <% if (entry.transaction_type === "BANK_PAYMENT") { %>
 
-                                  <a href="/accounts/vouchers/view/<%= entry.voucher?.id %>" class="btn btn-default btn-icon btn-sm rounded" title="View Voucher">
+                                  <% if (entry.purchaseInvoice?.id) { %>
+                                  <a href="javascript:void(0);" class="btn btn-default btn-icon btn-sm rounded" title="View Purchase Invoice" onclick="alert('Coming soon!');">
                                     <i class="ti ti-eye fs-lg"></i>
                                   </a>
+                                  <% } %>
 
+                                  <% } else if (entry.transaction_type === "BANK_RECEIPT") { %>
+
+
+                                  <% if (entry.salesInvoice?.id) { %>
+                                  <a href="/invoice/view/<%= entry.salesInvoice.id %>/<%= entry.salesInvoice.uuid %>" class="btn btn-default btn-icon btn-sm rounded" title="View Sales Invoice">
+                                    <i class="ti ti-eye fs-lg"></i>
+                                  </a>
+                                  <% } %>
+
+                                  <% } else { %>
+
+                                  -
+
+                                  <% } %>
                                 </div>
                               </td>
-
                             </tr>
-
                             <% }) %>
-
                           </tbody>
-
                         </table>
 
 
-                        </table>
 
 
                       </div>

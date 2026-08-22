@@ -43,7 +43,7 @@ module.exports = {
         type: Sequelize.BIGINT.UNSIGNED,
         allowNull: false,
         references: {
-          model: "stock_items",
+          model: "Products",
           key: "id",
         },
         onUpdate: "CASCADE",

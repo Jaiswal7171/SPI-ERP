@@ -23,19 +23,19 @@ module.exports = {
           model: 'purchase_orders',
           key: 'id',
         },
-        onUpdate: 'CASCADE',
-        onDelete: 'CASCADE',
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE",
       },
 
       product_id: {
         type: Sequelize.BIGINT.UNSIGNED,
         allowNull: false,
         references: {
-          model: 'stock_items',
+          model: 'Product',
           key: 'id',
         },
-        onUpdate: 'CASCADE',
-        onDelete: 'RESTRICT',
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE",
       },
 
       quantity: {
@@ -66,9 +66,6 @@ module.exports = {
         allowNull: false,
         defaultValue: 0,
       },
-
-
-
 
       gst_rate: {
         type: Sequelize.DECIMAL(10, 2),

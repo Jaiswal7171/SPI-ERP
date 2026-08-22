@@ -1,15 +1,11 @@
 <!doctype html>
 <html lang="en">
 
-<!-- Mirrored from coderthemes.com/paces/bootstrap/apps-clients.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 07 May 2026 12:33:59 GMT -->
 
 <head>
   <meta charset="utf-8" />
   <title>Our Clients | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
-  <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
-  <meta name="author" content="Coderthemes" />
 
   <!-- App favicon -->
   <link rel="shortcut icon" href="<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
@@ -22,6 +18,7 @@
 
   <!-- App css -->
   <link id="app-style" href="assets/css/app.min.css" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
 </head>
 
@@ -45,9 +42,9 @@
 
           <div class="text-end">
             <ol class="breadcrumb m-0 py-0">
-              <li class="breadcrumb-item"><a href="javascript: void(0);">Paces</a></li>
-              <li class="breadcrumb-item"><a href="javascript: void(0);">Apps</a></li>
-              <li class="breadcrumb-item active">Clients</li>
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Dashboard</a></li>
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Client Management</a></li>
+              <li class="breadcrumb-item active">Clients List</li>
             </ol>
           </div>
         </div>
@@ -63,181 +60,156 @@
                     <i class="ti ti-search app-search-icon text-muted"></i>
                   </div>
 
-                  <button data-table-delete-selected class="btn btn-danger d-none">Delete</button>
 
-                  <button type="button" class="btn btn-secondary btn-icon" data-bs-toggle="modal" data-bs-target="#addClientModal">
-                    <i class="ti ti-plus fs-lg"></i>
-                  </button>
+
+
                 </div>
 
-                <div class="d-flex align-items-center gap-2">
-                  <span class="me-2 fw-semibold">Filter By:</span>
 
-                  <!-- Country Filter -->
-                  <div class="app-search">
-                    <select data-table-filter="country" class="form-select form-control my-1 my-md-0">
-                      <option value="All">Country</option>
-                      <option value="US">USA</option>
-                      <option value="UK">UK</option>
-                      <option value="AU">Australia</option>
-                      <option value="DE">Germany</option>
-                      <option value="IN">India</option>
-                    </select>
-                    <i class="ti ti-world app-search-icon text-muted"></i>
-                  </div>
-
-                  <!-- Project Type Filter -->
-                  <div class="app-search">
-                    <select data-table-filter="type" class="form-select form-control my-1 my-md-0">
-                      <option value="All">Project Type</option>
-                      <option value="Project">Project</option>
-                      <option value="Contract">Contract</option>
-                      <option value="Retainer">Retainer</option>
-                      <option value="Dashboard">Dashboard</option>
-                    </select>
-                    <i class="ti ti-briefcase app-search-icon text-muted"></i>
-                  </div>
-
-                  <!-- Records Per Page -->
-                  <div>
-                    <select data-table-set-rows-per-page class="form-select form-control my-1 my-md-0">
-                      <option value="5">5</option>
-                      <option value="10">10</option>
-                      <option value="15">15</option>
-                      <option value="20">20</option>
-                    </select>
-                  </div>
-                </div>
               </div>
               <div class="table-responsive">
                 <table class="table table-custom table-centered table-select table-hover w-100 mb-0">
+
                   <thead class="bg-light bg-opacity-25 thead-sm">
                     <tr class="text-uppercase fs-xxs">
-                      <th scope="col" style="width: 1%">
-                        <input data-table-select-all class="form-check-input form-check-input-light fs-14 mt-0" type="checkbox" id="checkAll" value="option" />
-                      </th>
-                      <th data-table-sort="name">Invoice no</th>
-                      <th data-table-sort>delivary nate date</th>
-                      <th data-table-sort data-column="country">lead name </th>
-                      <th data-table-sort>grand total amount</th>
-                      <th data-table-sort data-column="type">gst total amount</th>
-                      <th data-table-sort>gst type </th>
 
-                      <th class="text-center">Actions</th>
+
+
+                      <!-- S.No -->
+                      <th data-table-sort>Sno</th>
+
+                      <!-- Name -->
+                      <th data-table-sort>Name</th>
+
+                      <!-- Phone -->
+                      <th>Phone</th>
+
+                      <% if (getloginuserRole === "SUPER_ADMIN") { %>
+                      <th>Added By</th>
+                      <% } %>
+
+                      <!-- Location -->
+                      <th>Location</th>
+
+                      <!-- Created -->
+                      <th data-table-sort>Created</th>
+
+                      <!-- Actions -->
+                      <th class="text-center" style="width: 1%">Actions</th>
+
                     </tr>
                   </thead>
-                  <tbody>
-                    <% if (invoices.length > 0) { %>
 
-                    <% invoices.forEach((invoice) => { %>
+                  <tbody class="text-nowrap">
+
+                    <% if (clients && clients.length > 0) { %>
+
+                    <% clients.forEach((client, index) => { %>
 
                     <tr>
 
-                      <!-- Checkbox -->
+
+
+                      <!-- S.No -->
                       <td>
-                        <input class="form-check-input form-check-input-light fs-14 mt-0" type="checkbox" value="<%= invoice.uuid %>" />
+                        <a href="#!" class="fw-semibold link-reset">
+                          <%= index + 1 %>
+                        </a>
                       </td>
 
-                      <!-- Invoice / Customer -->
+                      <!-- Name -->
                       <td>
-                        <div class="d-flex justify-content-start align-items-center gap-2">
+                        <div class="d-flex align-items-center gap-2">
 
                           <div class="avatar avatar-sm">
-                            <img src="/assets/images/users/user-7.jpg" alt="customer" class="img-fluid rounded-circle" />
+                            <img src="/assets/images/company.png" alt="Company" class="img-fluid rounded-circle">
                           </div>
 
                           <div>
-                            <h5 class="text-nowrap mb-0 lh-base fs-base">
-                              <a href="/invoices/view/<%= invoice.uuid %>" class="link-reset">
-                                <%= invoice.buyer_lead_name || invoice.lead?.lead_name || "N/A" %>
-                              </a>
-                            </h5>
+                            <!-- Lead Name -->
+                            <a href="/clients/view/<%= client.lead?.uuid %>" class="text-decoration-none text-dark fw-semibold">
+                              <%= client.lead?.lead_name || "N/A" %>
+                            </a>
 
-                            <p class="text-muted fs-xs mb-0">
-                              <%= invoice.industry_type || invoice.lead?.industry_type || "N/A" %>
-                            </p>
+                            <!-- Industry -->
+                            <div class="small text-danger fw-semibold">
+                              <%= client.lead?.industry || "N/A" %>
+                            </div>
                           </div>
 
                         </div>
                       </td>
 
-                      <!-- Invoice Date -->
+                      <!-- Phone -->
                       <td>
-                        <%= invoice.invoice_date
-                        ? new Date(invoice.invoice_date).toLocaleDateString("en-IN", {
-                            day: "2-digit",
-                            month: "short",
-                            year: "numeric"
-                        })
-                        : "N/A"
-                    %>
-                      </td>
+                        <% if (client.lead?.phone_number) { %>
 
-                      <!-- Customer -->
-                      <td>
-                        <%= invoice.buyer_lead_name || invoice.lead?.lead_name || "N/A" %>
-                      </td>
+                        <%
+      const countryCode = client.lead.country_code || "";
+      const phoneNumber = client.lead.phone_number || "";
+      const phone = `${countryCode}${phoneNumber}`;
+      const waNumber = phone.replace(/\D/g, "");
+    %>
 
-                      <!-- Total Amount -->
-                      <td>
-                        ₹ <%= Number(invoice.grand_total_amount || 0).toLocaleString("en-IN", {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2
-                    }) %>
-                      </td>
+                        <div class="d-flex align-items-center gap-2">
+                          <a href="https://wa.me/<%= waNumber %>" target="_blank" rel="noopener noreferrer">
+                            <i class="bi bi-whatsapp"></i>
+                          </a>
 
-                      <!-- GST -->
-                      <td>
-                        ₹ <%= Number(invoice.gst_total_amount || 0).toLocaleString("en-IN", {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2
-                    }) %>
-                      </td>
+                          <span>
+                            <%= phone %>
+                          </span>
 
-                      <!-- GST Mode -->
-                      <td>
-                        <% if (invoice.gst_mode === "intra") { %>
-
-                        <span class="badge bg-info-subtle text-info badge-label">
-                          CGST + SGST
-                        </span>
-
-                        <% } else if (invoice.gst_mode === "inter") { %>
-
-                        <span class="badge bg-primary-subtle text-primary badge-label">
-                          IGST
-                        </span>
+                        </div>
 
                         <% } else { %>
 
-                        <span class="badge bg-secondary-subtle text-secondary badge-label">
-                          N/A
-                        </span>
+                        <span class="text-muted">NA</span>
 
                         <% } %>
                       </td>
 
-                      <!-- Status -->
+                      <!-- Added By -->
+                      <% if (getloginuserRole === "SUPER_ADMIN") { %>
+                      <td>
+                        <div class="d-flex align-items-center">
+                          <div class="avatar-sm border rounded-circle me-2 d-flex align-items-center justify-content-center">
+                            <img src="/assets/images/users/user-1.jpg" height="20" class="rounded-circle" alt="User">
+                          </div>
 
+                          <a href="#!" class="link-reset">
+                            <%= capitalize(
+          `${client.staff?.first_name || ""} ${client.staff?.last_name || ""}`
+        ).trim() || "NA" %>
+                          </a>
+                        </div>
+                      </td>
+                      <% } %>
+
+                      <!-- Location -->
+                      <td class="table-scroll-cell">
+                        <%= client.lead?.address || "N/A" %>
+                      </td>
+
+                      <!-- Created -->
+                      <td>
+                        <%= client.lead?.created_at
+              ? formatDateTime(client.lead.created_at)
+              : "NA"
+            %>
+                      </td>
 
                       <!-- Actions -->
                       <td>
                         <div class="d-flex align-items-center justify-content-center gap-1">
 
                           <!-- View -->
-                          <a href="/invoices/view/<%= invoice.uuid %>" class="btn btn-default btn-icon btn-sm" title="View">
+                          <a href="/clients/view/<%= client.lead?.uuid %>" class="btn btn-default btn-icon btn-sm rounded" title="View">
                             <i class="ti ti-eye fs-lg"></i>
                           </a>
 
-                          <!-- Edit -->
-                          <a href="/invoices/edit/<%= invoice.uuid %>" class="btn btn-default btn-icon btn-sm" title="Edit">
-                            <i class="ti ti-edit fs-lg"></i>
-                          </a>
-
                           <!-- Delete -->
-                          <button type="button" class="btn btn-default btn-icon btn-sm" data-table-delete-row data-uuid="<%= invoice.uuid %>" title="Delete">
-                            <i class="ti ti-trash fs-lg"></i>
-                          </button>
+
 
                         </div>
                       </td>
@@ -249,18 +221,15 @@
                     <% } else { %>
 
                     <tr>
-                      <td colspan="9" class="text-center py-4 text-muted">
-                        No invoices found.
+                      <td colspan="7" class="text-center py-4 text-muted">
+                        No clients found.
                       </td>
                     </tr>
 
                     <% } %>
+
                   </tbody>
 
-
-
-
-                  <!-- end table-body -->
                 </table>
                 <!-- end table -->
               </div>

@@ -81,11 +81,45 @@ router.get(
     LeadController.getLeadById
 );
 
+
+
+
 router.post(
     "/update-lead",
     authMiddleware,
     permissionMiddleware("LEAD_EDIT"),
     LeadController.updateLead
 );
+
+
+
+
+
+
+
+router.get(
+    "/lead-projects/:id/:uuid",
+    authMiddleware,
+    permissionMiddleware("LEAD_EDIT"),
+    LeadController.leadProjects
+);
+
+router.post(
+    "/lead-projects/:id/:uuid",
+    authMiddleware,
+    permissionMiddleware("LEAD_EDIT"),
+    LeadController.saveLeadProjects
+);
+
+router.delete(
+    "/lead-projects/:id/:projectId",
+    authMiddleware,
+    permissionMiddleware("LEAD_EDIT"),
+    LeadController.deleteLeadProject
+);
+
+
+
+
 
 module.exports = router;

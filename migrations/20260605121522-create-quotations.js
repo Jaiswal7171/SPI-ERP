@@ -29,6 +29,16 @@ module.exports = {
         onUpdate: 'CASCADE',
         onDelete: 'RESTRICT'
       },
+      project_id: {
+        type: Sequelize.BIGINT.UNSIGNED,
+        allowNull: true,
+        references: {
+          model: "leads_projects",
+          key: "id",
+        },
+        onUpdate: "CASCADE",
+        onDelete: "RESTRICT",
+      },
 
 
       is_approved: {
@@ -65,7 +75,7 @@ module.exports = {
       },
 
       marketing_person: {
-        type: Sequelize.STRING(15),
+        type: Sequelize.STRING(222),
         allowNull: true,
       },
 

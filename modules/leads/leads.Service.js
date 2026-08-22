@@ -1,4 +1,17 @@
-const { sequelize, Lead, State, Staffs, LeadFollowUp, Quotation, Invoice, DeliveryChallan, Staff } = require("../../models");
+const {
+  sequelize,
+  LeadsProject,
+  Lead,
+  State,
+  Staff, // Fixed duplicate/typo (removed 'Staffs')
+  LeadFollowUp,
+  Quotation,
+  Invoice,
+  DeliveryChallan
+} = require("../../models");
+
+
+
 const ApiError = require("../../utils/ApiError");
 const HTTP_STATUS = require("../../constants/httpStatus");
 const { Op, fn, col, where } = require("sequelize");
@@ -649,6 +662,10 @@ class LeadService {
 
 
 
+
+
+
+
   static async updateLead(data) {
 
     if (!data.lead_id) {
@@ -667,6 +684,17 @@ class LeadService {
     );
 
   }
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -690,6 +718,83 @@ class LeadService {
 
     return true;
   }
+
+
+
+  static async leadProjectGetAll(leadId) {
+    return await LeadsProject.findAll({
+      where: {
+        lead_id: leadId,
+      },
+      order: [["id", "ASC"]],
+    });
+  }
+
+
+  static async saveLeadProjects(
+    leadId,
+    projectIds = [],
+    projectNames = []
+  ) {
+    if (!leadId) {
+      throw new Error("Lead ID is required");
+    }
+
+    for (let i = 0; i < projectNames.length; i++) {
+      const projectName = projectNames[i]?.trim();
+      const projectId = projectIds[i];
+
+      if (!projectName) {
+        continue;
+      }
+
+      // Update existing project
+      if (projectId) {
+        const [updated] = await LeadsProject.update(
+          {
+            project_name: projectName,
+          },
+          {
+            where: {
+              id: projectId,
+              lead_id: leadId,
+            },
+          }
+        );
+
+        if (!updated) {
+          throw new Error("Project not found");
+        }
+
+        continue;
+      }
+
+      // Create new project
+      await LeadsProject.create({
+        lead_id: leadId,
+        project_name: projectName,
+      });
+    }
+  }
+
+
+  static async deleteLeadProject(leadId, projectId) {
+    const project = await LeadsProject.findOne({
+      where: {
+        id: projectId,
+        lead_id: leadId,
+      },
+    });
+
+    if (!project) {
+      throw new Error("Project not found");
+    }
+
+    await project.destroy();
+
+    return true;
+  }
+
 
 
 

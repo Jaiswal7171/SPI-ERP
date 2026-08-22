@@ -180,6 +180,11 @@ module.exports = {
 
 
 
+      status: {
+        type: DataTypes.ENUM("UNPAID", "PARTIAL", "PAID"),
+        allowNull: false,
+        defaultValue: "UNPAID",
+      },
 
 
 

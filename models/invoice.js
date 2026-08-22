@@ -34,6 +34,12 @@ module.exports = (sequelize, DataTypes) => {
             });
 
 
+            Invoice.hasMany(models.BankTransactionDetail, {
+                foreignKey: "sales_invoice_id",
+                as: "bankTransactions",
+            });
+
+
 
         }
     }
@@ -185,17 +191,6 @@ module.exports = (sequelize, DataTypes) => {
             },
 
 
-
-
-
-
-
-
-
-
-
-
-
             applied_igst: {
                 type: DataTypes.DECIMAL(5, 2),
                 allowNull: false,
@@ -207,8 +202,6 @@ module.exports = (sequelize, DataTypes) => {
                 allowNull: false,
                 defaultValue: 0,
             },
-
-
 
             applied_sgst: {
                 type: DataTypes.DECIMAL(5, 2),
@@ -243,6 +236,12 @@ module.exports = (sequelize, DataTypes) => {
             terms_of_delivery: {
                 type: DataTypes.TEXT,
                 allowNull: true
+            },
+
+            status: {
+                type: DataTypes.ENUM("UNPAID", "PARTIAL", "PAID"),
+                allowNull: false,
+                defaultValue: "UNPAID",
             },
 
 

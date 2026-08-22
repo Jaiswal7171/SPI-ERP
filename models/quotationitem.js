@@ -9,7 +9,7 @@ module.exports = (sequelize) => {
       QuotationItem.belongsTo(models.Quotation, {
         foreignKey: "quotation_id",
         as: "quotation",
-        onDelete: "CASCADE",
+        onDelete: "RESTRICT",
         onUpdate: "CASCADE",
       });
 
@@ -118,7 +118,7 @@ module.exports = (sequelize) => {
 
 
       length: {
-        type: DataTypes.DECIMAL(10, 2),
+        type: DataTypes.DECIMAL(10, 3),
         allowNull: true,
       },
 
@@ -137,6 +137,12 @@ module.exports = (sequelize) => {
         allowNull: false,
         defaultValue: 1,
       },
+rmt_qty: {
+    type: DataTypes.DECIMAL(10, 2),
+    allowNull: true,
+    defaultValue: null,
+},
+
 
       rate: {
         type: DataTypes.DECIMAL(12, 2),

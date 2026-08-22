@@ -18,6 +18,7 @@ const productionOrders = require("../modules/productionOrders/productionOrders.r
 const configuration = require("../modules/configuration/configuration.routes");
 const accounts = require("../modules/accounts/accounts.routes");
 const Inventory = require("../modules/Inventory/Inventory.routes");
+const productRates = require("../modules/productRates/productRates.routes");
 
 
 
@@ -44,9 +45,11 @@ router.use("/expenses", expenses);
 router.use("/insights", revenue);
 router.use("/deliveryChallan", deliveryChallan);
 router.use("/configuration", configuration);
-
-
 router.use("/accounts", accounts);
 router.use("/Inventory", Inventory);
+router.use("/productRates", productRates);
+
+
+
 
 module.exports = router;

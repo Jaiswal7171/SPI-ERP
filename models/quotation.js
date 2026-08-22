@@ -15,6 +15,13 @@ module.exports = (sequelize) => {
         as: "creator",
       });
 
+
+      Quotation.belongsTo(models.LeadsProject, {
+        foreignKey: "project_id",
+        targetKey: "id",
+        as: "project",
+      });
+
       Quotation.hasMany(models.QuotationItem, {
         foreignKey: "quotation_id",
         as: "items",
@@ -60,6 +67,12 @@ module.exports = (sequelize) => {
         allowNull: true,
       },
 
+      project_id: {
+        type: DataTypes.BIGINT.UNSIGNED,
+        allowNull: true,
+      },
+
+
       quotation_no: {
         type: DataTypes.STRING(100),
         allowNull: true,
@@ -77,7 +90,7 @@ module.exports = (sequelize) => {
       },
 
       marketing_person: {
-        type: DataTypes.STRING(15),
+        type: DataTypes.STRING(222),
         allowNull: true,
       },
 

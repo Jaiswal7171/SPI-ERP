@@ -1,21 +1,16 @@
 "use strict";
 
-const { Model } = require("sequelize");
+const { Model, DataTypes } = require("sequelize");
 
-module.exports = (sequelize, DataTypes) => {
+module.exports = (sequelize) => {
   class InvoiceItem extends Model {
     static associate(models) {
-
       InvoiceItem.belongsTo(models.Invoice, {
         foreignKey: "invoice_id",
         as: "invoice",
         onDelete: "CASCADE",
         onUpdate: "CASCADE",
       });
-
-
-
-
 
       InvoiceItem.belongsTo(models.QuotationItemHeading, {
         foreignKey: "quotation_item_heading_id",
@@ -24,15 +19,12 @@ module.exports = (sequelize, DataTypes) => {
         onUpdate: "CASCADE",
       });
 
-
-
       InvoiceItem.belongsTo(models.DeliveryChallan, {
         foreignKey: "delivery_challan_id",
         as: "deliveryChallan",
         onDelete: "CASCADE",
         onUpdate: "CASCADE",
       });
-
 
       InvoiceItem.belongsTo(models.UomList, {
         foreignKey: "uom_id",
@@ -41,8 +33,12 @@ module.exports = (sequelize, DataTypes) => {
         onUpdate: "CASCADE",
       });
 
-
-
+      InvoiceItem.belongsTo(models.DeliveryChallanItem, {
+        foreignKey: "delivery_challan_item_id",
+        as: "deliveryChallanItem",
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE",
+      });
     }
   }
 
@@ -67,12 +63,10 @@ module.exports = (sequelize, DataTypes) => {
         allowNull: false,
       },
 
-
       invoice_id: {
         type: DataTypes.BIGINT.UNSIGNED,
         allowNull: false,
       },
-
 
       total_weight: {
         type: DataTypes.DECIMAL(12, 2),
@@ -85,54 +79,56 @@ module.exports = (sequelize, DataTypes) => {
         allowNull: false,
       },
 
+      delivery_challan_item_id: {
+        type: DataTypes.BIGINT.UNSIGNED,
+        allowNull: false,
+      },
+
       applied_cgst: {
         type: DataTypes.DECIMAL(5, 2),
         allowNull: false,
-        defaultValue: 0.00,
+        defaultValue: 0.0,
       },
-
 
       quotation_item_unit: {
         type: DataTypes.STRING(35),
         allowNull: false,
       },
 
-
-
       cgst_total_amount: {
         type: DataTypes.DECIMAL(15, 2),
         allowNull: false,
-        defaultValue: 0.00,
+        defaultValue: 0.0,
       },
 
       applied_sgst: {
         type: DataTypes.DECIMAL(5, 2),
         allowNull: false,
-        defaultValue: 0.00,
+        defaultValue: 0.0,
       },
 
       sgst_total_amount: {
         type: DataTypes.DECIMAL(15, 2),
         allowNull: false,
-        defaultValue: 0.00,
+        defaultValue: 0.0,
       },
 
       gst_total_amount: {
         type: DataTypes.DECIMAL(15, 2),
         allowNull: false,
-        defaultValue: 0.00,
+        defaultValue: 0.0,
       },
 
       total_amount: {
         type: DataTypes.DECIMAL(15, 2),
         allowNull: false,
-        defaultValue: 0.00,
+        defaultValue: 0.0,
       },
 
       grand_total_amount: {
         type: DataTypes.DECIMAL(15, 2),
         allowNull: false,
-        defaultValue: 0.00,
+        defaultValue: 0.0,
       },
 
       total_qty: {
@@ -141,11 +137,16 @@ module.exports = (sequelize, DataTypes) => {
         defaultValue: 0,
       },
 
+      rmt_qty: {
+        type: DataTypes.DECIMAL(10, 2),
+        allowNull: true,
+        defaultValue: null,
+      },
+
       rate: {
         type: DataTypes.DECIMAL(12, 2),
         allowNull: true,
       },
-
 
       applied_igst: {
         type: DataTypes.DECIMAL(5, 2),
@@ -154,11 +155,10 @@ module.exports = (sequelize, DataTypes) => {
       },
 
       igst_total_amount: {
-        type: DataTypes.DECIMAL(12, 2),
+        type: DataTypes.DECIMAL(15, 2),
         allowNull: false,
         defaultValue: 0,
       },
-
 
       uom_id: {
         type: DataTypes.BIGINT.UNSIGNED,
@@ -171,11 +171,10 @@ module.exports = (sequelize, DataTypes) => {
       tableName: "invoice_items",
       underscored: true,
       timestamps: true,
-
       paranoid: true,
       createdAt: "created_at",
       updatedAt: "updated_at",
-      deletedAt: 'deleted_at'
+      deletedAt: "deleted_at",
     }
   );
 

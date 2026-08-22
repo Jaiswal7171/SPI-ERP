@@ -39,13 +39,13 @@
 
 
             <%
-const statuses = ['pending', 'processing', 'completed', 'cancelled'];
+const statuses = ['pending', 'processing', 'completed'];
 
 const statusStyles = {
     pending: 'background:#fff3cd;color:#856404;',
     processing: 'background:#cfe2ff;color:#084298;',
     completed: 'background:#d1e7dd;color:#0f5132;',
-    cancelled: 'background:#f8d7da;color:#842029;'
+
 };
 %>
 
@@ -83,8 +83,7 @@ const statusStyles = {
                       <% } else if(status === 'completed'){ %>
                       <i class="fas fa-check-circle text-success me-2"></i>
 
-                      <% } else if(status === 'cancelled'){ %>
-                      <i class="fas fa-times-circle text-danger me-2"></i>
+
                       <% } %>
 
                       <%= status.charAt(0).toUpperCase() + status.slice(1) %>
@@ -121,9 +120,11 @@ const statusStyles = {
               <i class="bi bi-list me-1"></i> View All
             </a>
 
+            <% if (quotation.processing_status === "completed") { %>
             <a href="/deliveryChallan/create/<%= quotation.id %>/<%= quotation.uuid %>" class="btn btn-sm shadow-sm px-3 py-1" style="font-size:0.85rem; border-radius:6px; background:#fef3c7; color:#92400e; border:1px solid #fcd34d;">
               <i class="bi bi-truck me-1"></i> Switch to Challan
             </a>
+            <% } %>
 
 
 
@@ -370,79 +371,136 @@ Regards,
                             <th>QTY</th>
                             <th>WIDTH</th>
 
-                            <th rowspan="2" style="vertical-align:middle;">WEIGHT</th>
+                            <th rowspan="2" style="vertical-align:middle;">WEIGHT / RMT</th>
                           </tr>
                         </thead>
 
 
                         <tbody>
 
-                          <% let previousHeadingId = null; %>
+                          <% let previousSectionKey = null; %>
+
                           <% let sectionCharCode = 65; %>
 
                           <% let currentSectionWeight = 0; %>
+
                           <% let currentSectionUnit = ""; %>
+
 
                           <% if (quotation.items && quotation.items.length > 0) { %>
 
                           <% quotation.items.forEach((item, index) => { %>
 
-                          <% if (previousHeadingId !== item.quotation_item_heading_id) { %>
 
-                          <% if (previousHeadingId !== null) { %>
+                          <%
+    const currentSectionKey =
+      `${item.quotation_item_heading_id}_${item.quotation_item_unit || "NOS"}`;
+  %>
+
+
+                          <% if (previousSectionKey !== currentSectionKey) { %>
+
+
+                          <% if (previousSectionKey !== null) { %>
 
                           <!-- SUB TOTAL -->
+
                           <tr class="sub-row" style="background-color:#fffde7;font-weight:bold;">
 
                             <td colspan="8" class="text-end text-uppercase" style="font-size:11px;color:#555;">
+
                               Sub Total:
+
                             </td>
 
                             <td class="text-end">
+
                               <div class="sub-total-cell">
-                                <span><%= NumberHelper.indianNumber(currentSectionWeight) %></span><br>
-                                <small><%= currentSectionUnit %></small>
+
+                                <span>
+
+                                  <%= NumberHelper.indianNumber(currentSectionWeight) %>
+
+                                </span>
+
+                                <br>
+
+                                <small>
+                                  <%= currentSectionUnit %>
+                                </small>
+
                               </div>
+
                             </td>
 
                           </tr>
 
                           <% } %>
 
+
                           <!-- SECTION HEADER -->
+
                           <tr style="background:#f4f6f8;font-weight:600;">
 
                             <td class="sec-lbl">
+
                               <%= String.fromCharCode(sectionCharCode++) %>
+
                             </td>
 
                             <td colspan="8" class="sec-lbl">
+
                               <%= item.quotationItemHeading?.quotation_heading || "-" %>
+
                             </td>
 
                           </tr>
 
+
                           <%
-          currentSectionWeight = 0;
-          currentSectionUnit = item.quotation_item_unit || "NOS";
-          previousHeadingId = item.quotation_item_heading_id;
-        %>
+    currentSectionWeight = 0;
+
+    currentSectionUnit =
+      Number(item.rmt_qty || 0) > 0
+        ? "RMT"
+        : (item.quotation_item_unit || "NOS");
+
+    previousSectionKey = currentSectionKey;
+  %>
+
 
                           <% } %>
 
+
                           <%
-        const weight = Number(item.weight || 0);
-        currentSectionWeight += weight;
-      %>
+    const weight = Number(item.weight || 0);
+
+    const rmtQty = Number(item.rmt_qty || 0);
+
+    // RMT takes priority when available.
+    const sectionQty = rmtQty > 0 ? rmtQty : weight;
+
+    // Add RMT quantity or weight to section subtotal.
+    currentSectionWeight += sectionQty;
+  %>
+
 
                           <!-- ITEM -->
+
                           <tr>
 
-                            <td><%= index + 1 %></td>
+                            <td>
+                              <%= index + 1 %>
+                            </td>
 
                             <td class="text-start">
-                              <%= item.product?.product_name || "-" %><br>
+
+                              <%= item.product?.product_name || "-" %>
+
+                              <br>
+
                               <%= capitalize(item.quotation_item_des) || "-" %>
+
                             </td>
 
                             <td>
@@ -458,57 +516,105 @@ Regards,
                             </td>
 
                             <td class="text-end">
+
                               <%= item.length || "-" %>
+
                             </td>
 
                             <td class="text-end">
+
                               <%= item.qty || 0 %>
+
                             </td>
 
                             <td class="text-end">
+
                               <%= item.width || "-" %>
+
                             </td>
 
                             <td class="text-end">
+
+                              <% if (rmtQty > 0) { %>
+
+                              <%= NumberHelper.indianNumber(rmtQty) %> RMT
+
+                              <% } else { %>
+
                               <%= NumberHelper.indianNumber(weight) %>
+
+                              <% } %>
+
                             </td>
 
                           </tr>
+
 
                           <% }) %>
 
+
                           <!-- LAST SUB TOTAL -->
+
                           <tr class="sub-row" style="background-color:#fffde7;font-weight:bold;">
 
                             <td colspan="8" class="text-end text-uppercase" style="font-size:11px;color:#555;">
+
                               Sub Total:
+
                             </td>
 
                             <td class="text-end">
+
                               <div class="sub-total-cell">
-                                <span><%= NumberHelper.indianNumber(currentSectionWeight) %></span><br>
-                                <small><%= currentSectionUnit %></small>
+
+                                <span>
+
+                                  <%= NumberHelper.indianNumber(currentSectionWeight) %>
+
+                                </span>
+
+                                <br>
+
+                                <small>
+
+                                  <%= currentSectionUnit %>
+
+                                </small>
+
                               </div>
+
                             </td>
 
                           </tr>
 
+
                           <!-- EMPTY ROW -->
+
                           <tr style="height:25px;">
+
                             <td colspan="9"></td>
+
                           </tr>
+
 
                           <% } else { %>
 
                           <tr>
+
                             <td colspan="9" class="text-center">
+
                               No quotation items found
+
                             </td>
+
                           </tr>
 
                           <% } %>
 
                         </tbody>
+
+
+
                       </table>
 
 

@@ -70,7 +70,65 @@
         );
     }
 
+
+
+
+
+
     function calculateRow(row) {
+
+        // =========================
+        // RMT / QUANTITY LOGIC
+        // RMT QTY = LENGTH × QTY
+        // AMOUNT = RMT QTY × RATE
+        // =========================
+        if (isQuantityUom(row)) {
+
+            const length =
+                parseFloat(
+                    row.querySelector('[name="length[]"]')?.value
+                ) || 0;
+
+            const qty =
+                parseFloat(
+                    row.querySelector('[name="qty[]"]')?.value
+                ) || 0;
+
+            const rate =
+                parseFloat(
+                    row.querySelector('[name="rate[]"]')?.value
+                ) || 0;
+
+            const rmtQty = length * qty;
+            const amount = rmtQty * rate;
+
+            // RMT Qty
+            const rmtQtyInput = row.querySelector(".rmt-qty-input");
+
+            if (rmtQtyInput) {
+                rmtQtyInput.value = rmtQty.toFixed(2);
+            }
+
+            // Weight is not used for RMT
+            const weightInput = row.querySelector(".weight-input");
+
+            if (weightInput) {
+                weightInput.value = "";
+            }
+
+            // Amount
+            row.querySelector(".amount-input").value =
+                amount.toFixed(2);
+
+            updateGrandTotal();
+
+            return;
+        }
+
+
+        // =========================
+        // EXISTING WEIGHT LOGIC
+        // =========================
 
         if (!isRowReady(row)) {
             row.querySelector(".weight-input").value = "";
@@ -117,7 +175,10 @@
         if (amountFormula) {
             // DB override formula
             amount = Number(
-                evaluateFormula(amountFormula, buildVars(rule, values, weight))
+                evaluateFormula(
+                    amountFormula,
+                    buildVars(rule, values, weight)
+                )
             ) || 0;
         } else {
             // DEFAULT ERP LOGIC
@@ -128,6 +189,10 @@
 
         updateGrandTotal();
     }
+
+
+
+
 
     function updateGrandTotal() {
 
@@ -156,6 +221,7 @@
     document.addEventListener("change", (e) => {
 
         const row = e.target.closest(".dynamic-row");
+
         if (!row) return;
 
         if (
@@ -164,13 +230,94 @@
             e.target.matches('[name="thickness_id[]"]') ||
             e.target.matches('[name="color_id[]"]')
         ) {
+
+            updateQuantityFields(row);
+
             calculateRow(row);
         }
     });
-
     document.addEventListener("DOMContentLoaded", () => {
         log("Calculator Loaded");
         log("RULE_MAP SIZE:", Object.keys(window.RULE_MAP || {}).length);
+
+        // Apply RMT / Weight visibility for existing edit rows
+        document.querySelectorAll(".dynamic-row").forEach(row => {
+            updateQuantityFields(row);
+            calculateRow(row);
+        });
     });
 
 })();
+
+
+
+
+
+//for rmt 
+function isQuantityUom(row) {
+    const uomSelect = row.querySelector('[name="uom_id[]"]');
+
+    if (!uomSelect) {
+        return false;
+    }
+
+    const selectedOption = uomSelect.selectedOptions?.[0];
+
+    return selectedOption?.dataset.inputType === "QUANTITY";
+}
+
+function updateQuantityFields(row) {
+
+    const quantityMode = isQuantityUom(row);
+
+    const rmtQtyField = row.querySelector(".rmt-qty-field");
+    const weightField = row.querySelector(".weight-field");
+
+    if (quantityMode) {
+
+        // RMT
+        rmtQtyField?.style.setProperty("display", "");
+        weightField?.style.setProperty("display", "none");
+
+    } else {
+
+        // Normal
+        rmtQtyField?.style.setProperty("display", "none");
+        weightField?.style.setProperty("display", "");
+    }
+}
+
+
+function calculateRmt(row) {
+
+    if (!isQuantityUom(row)) return;
+
+    const length =
+        parseFloat(
+            row.querySelector('[name="length[]"]')?.value
+        ) || 0;
+
+    const qty =
+        parseFloat(
+            row.querySelector('[name="qty[]"]')?.value
+        ) || 0;
+
+    const rate =
+        parseFloat(
+            row.querySelector('[name="rate[]"]')?.value
+        ) || 0;
+
+    // RMT Qty = Length × Qty
+    const rmtQty = length * qty;
+
+    // Amount = RMT Qty × Rate
+    const amount = rmtQty * rate;
+
+    row.querySelector(".rmt-qty-input").value =
+        rmtQty.toFixed(2);
+
+    row.querySelector(".amount-input").value =
+        amount.toFixed(2);
+
+    updateGrandTotal();
+}

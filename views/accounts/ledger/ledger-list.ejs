@@ -6,9 +6,7 @@
   <title>Ledger Create | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
-  <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
-  <meta name="author" content="Coderthemes" />
+
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
   <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
@@ -36,18 +34,18 @@
       <div class="container-fluid">
         <div class="page-title-head d-flex align-items-center">
           <div class="flex-grow-1">
-            <h4 class="page-main-title m-0">Todo List</h4>
+            <h4 class="page-main-title m-0">Ledgers Overview</h4>
           </div>
 
           <div class="text-end">
             <ol class="breadcrumb m-0 py-0">
               <li class="breadcrumb-item">
-                <a href="javascript: void(0);">Paces</a>
+                <a href="javascript: void(0);">Accounts</a>
               </li>
               <li class="breadcrumb-item">
-                <a href="javascript: void(0);">Apps</a>
+                <a href="javascript: void(0);">Ledgers</a>
               </li>
-              <li class="breadcrumb-item active">Todo List</li>
+              <li class="breadcrumb-item active">List</li>
             </ol>
           </div>
         </div>
@@ -97,24 +95,7 @@
 
                       </div>
 
-                      <div class="d-flex align-items-center gap-2">
-                        <span class="me-2 fw-semibold">Filter By:</span>
 
-                        <!-- Status Filter -->
-                        <div class="app-search">
-                          <select data-table-filter="status" class="form-select form-control my-1 my-md-0">
-                            <option value="">Status</option>
-                            <option value="In Progress">In Progress</option>
-                            <option value="Proposal Sent">Proposal Sent</option>
-                            <option value="Follow Up">Follow Up</option>
-                            <option value="Pending">Pending</option>
-                            <option value="Negotiation">Negotiation</option>
-                            <option value="Rejected">Rejected</option>
-                          </select>
-                          <i class="ti ti-arrows-shuffle app-search-icon text-muted"></i>
-                        </div>
-
-                      </div>
                     </div>
 
                     <div class="card-body p-0">

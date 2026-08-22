@@ -16,16 +16,7 @@ module.exports = {
         unique: true,
       },
 
-      voucher_id: {
-        type: Sequelize.BIGINT.UNSIGNED,
-        allowNull: false,
-        references: {
-          model: "vouchers",
-          key: "id",
-        },
-        onUpdate: "CASCADE",
-        onDelete: "RESTRICT",
-      },
+  
 
       purchase_order_id: {
         type: Sequelize.BIGINT.UNSIGNED,
@@ -67,16 +58,7 @@ module.exports = {
         onDelete: "RESTRICT",
       },
 
-      purchase_ledger_id: {
-        type: Sequelize.BIGINT.UNSIGNED,
-        allowNull: false,
-        references: {
-          model: "ledgers",
-          key: "id",
-        },
-        onUpdate: "CASCADE",
-        onDelete: "RESTRICT",
-      },
+    
 
       invoice_date: {
         type: Sequelize.DATEONLY,
@@ -84,9 +66,9 @@ module.exports = {
       },
 
       status: {
-        type: Sequelize.ENUM("draft", "posted", "cancelled"),
+        type: DataTypes.ENUM("UNPAID", "PARTIAL", "PAID"),
         allowNull: false,
-        defaultValue: "draft",
+        defaultValue: "UNPAID",
       },
 
       total_qty: {

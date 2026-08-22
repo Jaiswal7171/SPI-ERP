@@ -10,15 +10,7 @@ module.exports = (sequelize, DataTypes) => {
         as: "staff",
       });
 
-      Department.hasMany(models.Expense, {
-        foreignKey: "department_id",
-        as: "expenses",
-      });
 
-      Department.hasMany(models.RecurringExpense, {
-        foreignKey: "department_id",
-        as: "recurring_expenses",
-      });
     }
   }
 

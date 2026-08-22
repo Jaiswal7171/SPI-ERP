@@ -15,6 +15,8 @@ module.exports = (sequelize) => {
         foreignKey: "uom_list_id",
         as: "uom",
       });
+
+
     }
   }
 
@@ -35,6 +37,7 @@ module.exports = (sequelize) => {
       },
 
 
+
       product_id: {
         type: DataTypes.BIGINT.UNSIGNED,
         allowNull: false,
@@ -43,6 +46,14 @@ module.exports = (sequelize) => {
       uom_list_id: {
         type: DataTypes.BIGINT.UNSIGNED,
         allowNull: false,
+      },
+
+
+
+      input_type: {
+        type: DataTypes.ENUM("WEIGHT", "QUANTITY"),
+        allowNull: false,
+        defaultValue: "WEIGHT",
       },
     },
     {

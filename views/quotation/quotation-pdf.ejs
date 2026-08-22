@@ -67,16 +67,17 @@
                   <td>Primary Contact</td>
                   <td>
                     <%= (quotation.lead?.country_code && quotation.lead?.phone_number)
-            ? `${quotation.lead.country_code} ${quotation.lead.phone_number}`
-            : 'NA' %>
+      ? `${quotation.lead.country_code} ${quotation.lead.phone_number.replace(new RegExp('^\\' + quotation.lead.country_code + '\\s*'), '')}`
+      : 'NA' %>
                   </td>
                 </tr>
+
                 <tr>
                   <td>Alternate Contact</td>
                   <td>
                     <%= (quotation.lead?.alternate_country_code && quotation.lead?.alternate_phone_number)
-            ? `${quotation.lead.alternate_country_code} ${quotation.lead.alternate_phone_number}`
-            : 'NA' %>
+      ? `${quotation.lead.alternate_country_code} ${quotation.lead.alternate_phone_number.replace(new RegExp('^\\' + quotation.lead.alternate_country_code + '\\s*'), '')}`
+      : 'NA' %>
                   </td>
                 </tr>
 
@@ -131,14 +132,14 @@
           <colgroup>
             <col style="width:4%">
             <col style="width:25%">
-            <col style="width:8%">
+            <col style="width:12%">
             <col style="width:5%">
             <col style="width:6%">
             <col style="width:7%">
             <col style="width:5%">
             <col style="width:7%">
-            <col style="width:12%">
-            <col style="width:8%">
+            <col style="width:10%">
+            <col style="width:7%">
             <col style="width:12%">
           </colgroup>
           <thead>
@@ -151,7 +152,7 @@
               <th>LENGTH</th>
               <th>QTY</th>
               <th>WIDTH</th>
-              <th>WEIGHT</th>
+              <th>WEIGHT / RMT</th>
               <th>RATE</th>
               <th>AMOUNT</th>
             </tr>
@@ -160,22 +161,35 @@
 
           <tbody>
 
-            <% let previousHeadingId = null; %>
+            <% let previousSectionKey = null; %>
+
             <% let sectionCharCode = 65; %>
 
             <% let currentSectionWeight = 0; %>
+
             <% let currentSectionAmount = 0; %>
+
             <% let currentSectionUnit = ""; %>
+
             <% let currentSectionRate = 0; %>
+
 
             <% if (quotation.items && quotation.items.length > 0) { %>
 
             <% quotation.items.forEach((item, index) => { %>
 
-            <% if (previousHeadingId !== item.quotation_item_heading_id) { %>
+
+            <%
+    const currentSectionKey =
+      `${item.quotation_item_heading_id}_${item.quotation_item_unit || "PCS"}`;
+  %>
+
+
+            <% if (previousSectionKey !== currentSectionKey) { %>
 
             <!-- Previous Section Subtotal -->
-            <% if (previousHeadingId !== null) { %>
+
+            <% if (previousSectionKey !== null) { %>
 
             <tr class="sub-row">
 
@@ -184,154 +198,269 @@
               </td>
 
               <td class="text-end">
+
                 <div class="sub-total-cell">
-                  <span><%= NumberHelper.quantity(currentSectionWeight, 2) %></span>
-                  <small><%= currentSectionUnit %></small>
+
+                  <span>
+                    <%= NumberHelper.quantity(currentSectionWeight, 2) %>
+                  </span>
+
+                  <small>
+                    <%= currentSectionUnit %>
+                  </small>
+
                 </div>
+
               </td>
 
               <td class="text-end">
+
                 <div class="sub-total-cell">
-                  <span><%= NumberHelper.indianCurrency(currentSectionRate) %></span>
-                  <small>Per <%= currentSectionUnit %></small>
+
+                  <span>
+                    <%= NumberHelper.indianCurrency(currentSectionRate) %>
+                  </span>
+
+                  <small>
+                    Per <%= currentSectionUnit %>
+                  </small>
+
                 </div>
+
               </td>
 
               <td class="text-end">
+
                 <div class="sub-total-cell">
-                  <span><%= NumberHelper.indianCurrency(currentSectionAmount) %></span>
+
+                  <span>
+                    <%= NumberHelper.indianCurrency(currentSectionAmount) %>
+                  </span>
+
                   <small>&nbsp;</small>
+
                 </div>
+
               </td>
-
-
-
-
 
             </tr>
 
             <% } %>
 
+
             <!-- PRODUCT HEADING -->
+
             <tr style="background:#fff6bf;font-weight:600;">
 
               <td class="sec-lbl">
+
                 <%= String.fromCharCode(sectionCharCode++) %>
+
               </td>
 
               <td colspan="9" class="sec-lbl">
+
                 <%= item.quotationItemHeading?.quotation_heading || '-' %>
+
               </td>
 
               <td></td>
 
             </tr>
 
+
             <%
-          previousHeadingId = item.quotation_item_heading_id;
-          currentSectionWeight = 0;
-          currentSectionAmount = 0;
-          currentSectionUnit = item.quotation_item_unit || "PCS";
-          currentSectionRate = Number(item.rate || 0);
-        %>
+    previousSectionKey = currentSectionKey;
+
+    currentSectionWeight = 0;
+
+    currentSectionAmount = 0;
+
+    currentSectionUnit = item.quotation_item_unit || "PCS";
+
+    currentSectionRate = Number(item.rate || 0);
+  %>
+
 
             <% } %>
 
-            <%
-        const weight = Number(item.weight || 0);
-        const rate = Number(item.rate || 0);
-        const amount = Number(item.amount || 0);
 
-        currentSectionWeight += weight;
-        currentSectionAmount += amount;
-      %>
+            <%
+    const weight = Number(item.weight || 0);
+
+    const rmtQty = Number(item.rmt_qty || 0);
+
+    const rate = Number(item.rate || 0);
+
+    const amount = Number(item.amount || 0);
+
+    const sectionQty = rmtQty > 0 ? rmtQty : weight;
+
+    currentSectionWeight += sectionQty;
+
+    currentSectionAmount += amount;
+  %>
+
 
             <!-- Item Row -->
+
             <tr>
 
-              <td><%= index + 1 %></td>
+              <td>
+                <%= index + 1 %>
+              </td>
 
               <td>
+
                 <div class="item-name">
+
                   <%= item.product?.product_name || '-' %>
+
                 </div>
 
                 <div class="item-description">
+
                   <%= capitalize(item.quotation_item_des) || '-' %>
+
                 </div>
+
               </td>
 
-              <td><%= item.color?.color_name || '-' %></td>
+              <td>
+                <%= item.color?.color_name || '-' %>
+              </td>
 
-              <td><%= item.thickness?.value || '-' %></td>
+              <td>
+                <%= item.thickness?.value || '-' %>
+              </td>
 
-              <td><%= item.uom?.code || '-' %></td>
+              <td>
+                <%= item.uom?.code || '-' %>
+              </td>
 
               <td class="text-end">
+
                 <%= item.length ?? '-' %>
+
               </td>
 
               <td class="text-end">
+
                 <%= item.qty ?? '-' %>
+
               </td>
 
               <td class="text-end">
+
                 <%= item.width ?? '-' %>
+
               </td>
 
               <td class="text-end">
+
+                <% if (
+        item.rmt_qty !== null &&
+        item.rmt_qty !== undefined &&
+        Number(item.rmt_qty) > 0
+      ) { %>
+
+                <%= NumberHelper.indianNumber(Number(item.rmt_qty)) %> RMT
+
+                <% } else { %>
+
                 <%= NumberHelper.indianNumber(weight) %>
+
+                <% } %>
+
               </td>
 
               <td class="text-end">
+
                 <%= NumberHelper.indianCurrency(rate) %>
+
               </td>
 
               <td class="text-end">
+
                 <%= NumberHelper.indianCurrency(amount) %>
+
               </td>
 
             </tr>
+
 
             <% }) %>
 
+
             <!-- Last Section Subtotal -->
+
             <tr class="sub-row">
 
               <td colspan="8" class="text-end text-uppercase">
+
                 Sub Total
+
               </td>
 
               <td class="text-end">
+
                 <div class="sub-total-cell">
-                  <span><%= NumberHelper.quantity(currentSectionWeight, 2) %></span>
-                  <small><%= currentSectionUnit %></small>
+
+                  <span>
+                    <%= NumberHelper.quantity(currentSectionWeight, 2) %>
+                  </span>
+
+                  <small>
+                    <%= currentSectionUnit %>
+                  </small>
+
                 </div>
+
               </td>
 
               <td class="text-end">
+
                 <div class="sub-total-cell">
-                  <span><%= NumberHelper.indianCurrency(currentSectionRate) %></span>
-                  <small>Per <%= currentSectionUnit %></small>
+
+                  <span>
+                    <%= NumberHelper.indianCurrency(currentSectionRate) %>
+                  </span>
+
+                  <small>
+                    Per <%= currentSectionUnit %>
+                  </small>
+
                 </div>
+
               </td>
 
-
               <td class="text-end">
+
                 <div class="sub-total-cell">
-                  <span><%= NumberHelper.indianCurrency(currentSectionAmount) %></span>
+
+                  <span>
+                    <%= NumberHelper.indianCurrency(currentSectionAmount) %>
+                  </span>
+
                   <small>&nbsp;</small>
+
                 </div>
+
               </td>
 
             </tr>
+
 
             <% } else { %>
 
             <tr>
+
               <td colspan="11" class="text-center">
+
                 No quotation items found
+
               </td>
+
             </tr>
 
             <% } %>

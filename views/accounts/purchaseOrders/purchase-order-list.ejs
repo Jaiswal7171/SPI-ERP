@@ -33,18 +33,18 @@
       <div class="container-fluid">
         <div class="page-title-head d-flex align-items-center">
           <div class="flex-grow-1">
-            <h4 class="page-main-title m-0">Todo List</h4>
+            <h4 class="page-main-title m-0">Purchase Orders Overview</h4>
           </div>
 
           <div class="text-end">
             <ol class="breadcrumb m-0 py-0">
               <li class="breadcrumb-item">
-                <a href="javascript: void(0);">Paces</a>
+                <a href="javascript: void(0);">Accounts</a>
               </li>
               <li class="breadcrumb-item">
-                <a href="javascript: void(0);">Apps</a>
+                <a href="javascript: void(0);">Purchase Orders</a>
               </li>
-              <li class="breadcrumb-item active">Todo List</li>
+              <li class="breadcrumb-item active">List</li>
             </ol>
           </div>
         </div>
@@ -141,7 +141,7 @@
 
                               <td>
                                 <a href="/accounts/purchase-orders/view/<%= order.id %>" class="fw-semibold link-reset">
-                                  <%= capitalize(order.purchase_order_no) %>
+                                  <%= order.purchase_order_no %>
                                 </a>
                               </td>
 
@@ -157,7 +157,7 @@
                                 <%= capitalize(order.partyAccount?.ledger_name || "-") %>
                               </td>
 
-                          
+
 
                               <td class="">
                                 <%= NumberHelper.indianCurrency(order.grand_total) %>

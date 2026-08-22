@@ -116,68 +116,42 @@
                     </div>
 
                     <!-- Marketing Person -->
-<div class="col-12 col-md-4">
-    <div class="d-flex align-items-center justify-content-between mb-1">
-        <label for="marketingPerson" class="form-label mb-0">
-            Marketing Person <span class="text-danger">*</span>
-        </label>
-        <small class="text-muted">Read Only</small>
-    </div>
+                    <div class="col-12 col-md-4">
+                      <div class="d-flex align-items-center justify-content-between mb-1">
+                        <label for="marketingPerson" class="form-label mb-0">
+                          Marketing Person <span class="text-danger">*</span>
+                        </label>
+                        <small class="text-muted">Read Only</small>
+                      </div>
 
-    <input
-        type="text"
-        class="form-control"
-        name="marketing_person"
-        id="marketingPerson"
-        value="<%= leadinfo?.contact_person_name || '' %>"
-        placeholder="Marketing Person"
-        readonly
-        required>
-</div>
+                      <input type="text" class="form-control" name="marketing_person" id="marketingPerson" value="<%= leadinfo?.contact_person_name || '' %>" placeholder="Marketing Person" readonly required>
+                    </div>
 
-<!-- Party / Company Name -->
-<div class="col-12 col-md-4">
-    <div class="d-flex align-items-center justify-content-between mb-1">
-        <label for="partyName" class="form-label mb-0">
-            <input type="radio" name="display_name_type" value="company" checked>
-            Party / Company Name <span class="text-danger">*</span>
-        </label>
-        <small class="text-muted">Read Only</small>
-    </div>
+                    <!-- Party / Company Name -->
+                    <div class="col-12 col-md-4">
+                      <div class="d-flex align-items-center justify-content-between mb-1">
+                        <label for="partyName" class="form-label mb-0">
+                          <input type="radio" name="display_name_type" value="company" checked>
+                          Party / Company Name <span class="text-danger">*</span>
+                        </label>
+                        <small class="text-muted">Read Only</small>
+                      </div>
 
-    <input
-        type="text"
-        class="form-control"
-        id="partyName"
-        name="lead_name"
-        value="<%= leadinfo?.lead_name || '' %>"
-        placeholder="Party / Company Name"
-        readonly>
-</div>
+                      <input type="text" class="form-control" id="partyName" name="lead_name" value="<%= leadinfo?.lead_name || '' %>" placeholder="Party / Company Name" readonly>
+                    </div>
 
-<!-- Contact Person Name -->
-<div class="col-12 col-md-4">
-    <div class="d-flex align-items-center justify-content-between mb-1">
-        <label for="contact_person_name" class="form-label mb-0">
-            <input type="radio" name="display_name_type" value="contact">
-            Contact Person Name <span class="text-danger">*</span>
-        </label>
-        <small class="text-muted">Read Only</small>
-    </div>
+                    <!-- Contact Person Name -->
+                    <div class="col-12 col-md-4">
+                      <div class="d-flex align-items-center justify-content-between mb-1">
+                        <label for="contact_person_name" class="form-label mb-0">
+                          <input type="radio" name="display_name_type" value="contact">
+                          Contact Person Name <span class="text-danger">*</span>
+                        </label>
+                        <small class="text-muted">Read Only</small>
+                      </div>
 
-    <input
-        type="text"
-        class="form-control"
-        id="contact_person_name"
-        name="contact_person_name"
-        value="<%= leadinfo?.contact_person_name || '' %>"
-        placeholder="Contact Person Name"
-        readonly>
-</div>
-
-
-
-
+                      <input type="text" class="form-control" id="contact_person_name" name="contact_person_name" value="<%= leadinfo?.contact_person_name || '' %>" placeholder="Contact Person Name" readonly>
+                    </div>
 
 
 
@@ -202,16 +176,41 @@
                     </div>
 
 
-
+                    
                     <div class="col-12 col-md-4">
                       <label class="form-label">GST No.</label>
-                      <input type="text" class="form-control" name="gst_no" id="gstNo" value="<%= leadinfo?.gst_no || '' %>" placeholder="GST Number" / >
+                      <input type="text" class="form-control" name="gst_no" id="gstNo" value="<%= leadinfo?.gst_no || '' %>" placeholder="GST Number" />
                     </div>
 
 
 
-                    <div class="card-header">
-                      <h4 class="card-title mb-0">2. Product Details</h4>
+
+                    <div class="col-12 col-md-4">
+                      <label class="form-label">
+                        Project <span class="text-danger">*</span>
+                      </label>
+
+                 <select class="form-select" name="project_id" id="leadProject">
+    <% if (getleadProject?.[0]) { %>
+        <option value="<%= getleadProject[0].id %>">
+            <%= getleadProject[0].project_name %>
+        </option>
+    <% } %>
+</select>
+                    </div>
+
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                      <h4 class="card-title mb-0">2. Quotation Details</h4>
+
+                      <small class="px-2 py-1 rounded" style="
+         background-color: #ebffc5;
+         color: #dc2626;
+         font-weight: 600;
+         max-width: 350px;
+         display: inline-block;
+       ">
+                        Note: Keep rows under 100 for a smooth experience.
+                      </small>
                     </div>
 
                     <div id="dynamic-blocks-container"></div>
@@ -260,6 +259,7 @@
 
                                 <option value="SQFT">SQFT (Square Feet)</option>
                                 <option value="SQM">SQM (Square Meter)</option>
+                                  <option value="NA">NA (Not Available)</option>
 
                               </select>
                             </div>
@@ -365,7 +365,15 @@
                             <input type="text" name="qty[]" class="form-control" required>
                           </div>
 
-                          <div class="col-md-2">
+
+                          <div class="col-md-2 rmt-qty-field" style="display: none;">
+                            <label>RMT Qty</label>
+                            <input type="text" name="rmt_qty[]" class="form-control rmt-qty-input" readonly>
+                          </div>
+
+
+
+                          <div class="col-md-2 weight-field">
                             <label>Weight</label>
                             <input type="text" name="weight[]" class="form-control weight-input" readonly>
                           </div>
@@ -452,8 +460,8 @@
 
 
 </html>
-<script>
+<!-- <script>
   window.addEventListener("pageshow", function() {
     document.getElementById("quoatationCreateForm").reset();
   });
-</script>
+</script> -->

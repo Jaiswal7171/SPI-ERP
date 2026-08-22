@@ -5,15 +5,14 @@ module.exports = {
     await queryInterface.createTable("quotation_item_headings", {
       id: {
         type: Sequelize.BIGINT.UNSIGNED,
+        allowNull: false,
         autoIncrement: true,
         primaryKey: true,
-        allowNull: false,
       },
 
       uuid: {
         type: Sequelize.UUID,
         allowNull: false,
-        unique: true,
         defaultValue: Sequelize.UUIDV4,
       },
 
@@ -24,7 +23,7 @@ module.exports = {
 
       hsn_sac_code: {
         type: Sequelize.STRING(20),
-        allowNull: false,
+        allowNull: true,
         comment: "HSN or SAC code",
       },
 
@@ -33,6 +32,14 @@ module.exports = {
         allowNull: false,
         defaultValue: true,
       },
+
+
+      show_items_in_invoice: {
+        type: Sequelize.BOOLEAN,
+        allowNull: false,
+        defaultValue: false,
+      },
+
 
       created_at: {
         type: Sequelize.DATE,
@@ -51,15 +58,36 @@ module.exports = {
       deleted_at: {
         type: Sequelize.DATE,
         allowNull: true,
+        defaultValue: null,
       },
+    });
+
+    await queryInterface.addIndex("quotation_item_headings", ["uuid"], {
+      unique: true,
+      name: "uq_quotation_item_headings_uuid",
     });
 
     await queryInterface.addIndex(
       "quotation_item_headings",
-      ["uuid"],
+      ["quotation_heading"],
       {
-        unique: true,
-        name: "uq_quotation_item_headings_uuid",
+        name: "idx_quotation_item_headings_quotation_heading",
+      }
+    );
+
+    await queryInterface.addIndex(
+      "quotation_item_headings",
+      ["status"],
+      {
+        name: "idx_quotation_item_headings_is_active",
+      }
+    );
+
+    await queryInterface.addIndex(
+      "quotation_item_headings",
+      ["deleted_at"],
+      {
+        name: "idx_quotation_item_headings_deleted_at",
       }
     );
   },

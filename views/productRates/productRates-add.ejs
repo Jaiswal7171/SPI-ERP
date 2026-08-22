@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Products Rates | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <!-- Theme Config Js -->
+  <script src="/assets/js/config.js"></script>
+  <script src="demo.js"></script>
+
+  <!-- Vendor css -->
+  <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- App css -->
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+
+
+    <%- include('../partials/header.ejs') %>
+    <%- include('../partials/navbar.ejs') %>
+
+
+
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Product Rates
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Dashboard</a></li>
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Product Rates</a></li>
+              <li class="breadcrumb-item active">View</li>
+            </ol>
+          </div>
+        </div>
+
+
+        <div class="row">
+          <div class="col-12 col-lg-10 mx-auto">
+
+            <div class="card">
+
+              <!-- Card Header -->
+              <div class="card-header card-tabs d-flex align-items-center py-2 px-3 bg-white">
+                <div class="flex-grow-1">
+                  <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="
+              background:#e8f8ee;
+              color:#198754;
+              border-left:5px solid #198754;
+              box-shadow:0 2px 8px rgba(25,135,84,.15);
+              font-size:15px;
+            ">
+                    <i class="bi bi-box-seam me-2"></i>
+                    Material Details
+                  </span>
+                </div>
+              </div>
+
+              <div class="card-body">
+
+                <form id="staffForm" action="/productRates/save-rates" method="post">
+
+                  <div class="row g-3">
+
+                    <!-- Product -->
+                    <div class="col-12 col-md-6 col-lg-3">
+                      <label class="form-label">
+                        Product <span class="text-danger">*</span>
+                      </label>
+
+                      <select name="product_id" id="product_id" class="form-select" required>
+                        <option value="">Select Product</option>
+
+                        <% if (Array.isArray(products)) { %>
+                        <% products.forEach(product => { %>
+                        <option value="<%= product.id %>">
+                          <%= product.product_name %>
+                        </option>
+                        <% }) %>
+                        <% } %>
+                      </select>
+                    </div>
+
+                    <!-- Material Name -->
+                    <div class="col-12 col-md-6 col-lg-3">
+                      <label class="form-label">
+                        Material Name <span class="text-danger">*</span>
+                      </label>
+
+                      <input type="text" name="material_name" class="form-control" maxlength="255" required>
+                    </div>
+
+                    <!-- Unit -->
+                    <div class="col-12 col-md-6 col-lg-3">
+                      <label class="form-label">
+                        Unit <span class="text-danger">*</span>
+                      </label>
+
+                      <select name="unit" id="unit" class="form-select" required>
+                        <option value="">Select Unit</option>
+
+                        <!-- Quantity -->
+                        <option value="NOS">NOS (Numbers)</option>
+                        <option value="PCS">PCS (Pieces)</option>
+
+                        <!-- Weight -->
+                        <option value="G">G (Gram)</option>
+                        <option value="KG">KG (Kilogram)</option>
+                        <option value="TON">TON (Metric Ton)</option>
+
+                        <!-- Length -->
+                        <option value="MM">MM (Millimeter)</option>
+                        <option value="CM">CM (Centimeter)</option>
+                        <option value="M">M (Meter)</option>
+                        <option value="RMT">RMT (Running Meter)</option>
+                        <option value="FT">FT (Feet)</option>
+                        <option value="IN">IN (Inch)</option>
+
+                        <!-- Area -->
+                        <option value="SQFT">SQFT (Square Feet)</option>
+                        <option value="SQM">SQM (Square Meter)</option>
+                      </select>
+                    </div>
+
+                    <!-- Rate -->
+                    <div class="col-12 col-md-6 col-lg-3">
+                      <label class="form-label">
+                        Rate <span class="text-danger">*</span>
+                      </label>
+
+                      <input type="number" name="rate" class="form-control" min="0" step="0.01" value="0.00" required>
+                    </div>
+
+                    <!-- Summary -->
+                    <div class="col-12">
+                      <label class="form-label">
+                        Summary
+                      </label>
+
+                      <textarea name="summary" class="form-control" rows="4" placeholder="Enter material summary"></textarea>
+                    </div>
+
+                  </div>
+
+                  <!-- Submit -->
+                  <div class="d-flex justify-content-end mt-4">
+                    <button type="submit" class="btn btn-primary px-4">
+                      <i class="bi bi-check-circle me-1"></i>
+                      Save Rates
+                    </button>
+                  </div>
+
+                </form>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <%- include('../partials/footer.ejs') %>
+
+
+    </div>
+  </div>
+  <script src="/assets/js/vendors.min.js"></script>
+  <script src="/assets/js/app.js"></script>
+</body>
+
+
+</html>

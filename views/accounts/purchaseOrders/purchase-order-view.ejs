@@ -216,11 +216,11 @@
                       <thead>
                         <tr>
                           <th class="text-center align-middle" style="width: 46px;">SR NO</th>
-                          <th class="text-center align-middle">Description of Goods</th>
-                          <th class="text-center align-middle">Quantity</th>
-                          <th class="text-center align-middle">Rate</th>
-                          <th class="text-center align-middle">Uom / Per</th>
-                          <th class="text-center align-middle">Amount</th>
+                          <th class="text-center align-middle" style="width: 650px;">Description of Goods</th>
+                          <th class="text-center align-middle" style="width: 90px;">Quantity</th>
+                          <th class="text-center align-middle" style="width: 100px;">Rate</th>
+                          <th class="text-center align-middle" style="width: 100px;">Uom / Per</th>
+                          <th class="text-center align-middle" style="width: 120px;">Amount</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -235,11 +235,11 @@
                           <td class="text-start">
 
                             <div>
-                              <strong><%= capitalize(item.product?.item_name || "NA") %></strong>
+                              <strong><%= capitalize(item.product?.product_stock_name || "NA") %></strong>
                             </div>
 
                             <div class="text-muted" style="font-size:11px;">
-                              <%= capitalize(item.product?.alias || "NA") %>
+                              <%= capitalize(item.product?.product_item_code || "NA") %>
                             </div>
 
                             <div class="text-muted" style="font-size:11px;">
@@ -295,7 +295,7 @@
                         <% if (Number(purchaseOrderById.cgst) > 0) { %>
                         <tr style="font-weight:500;">
                           <td colspan="5" class="text-end text-muted">
-                            CGST @ <%= purchaseOrderById.cgst_percentage %>%
+                            CGST @ 9%
                           </td>
                           <td class="text-end">
                             <%= NumberHelper.indianCurrency(purchaseOrderById.cgst) %>
@@ -306,7 +306,7 @@
                         <% if (Number(purchaseOrderById.sgst) > 0) { %>
                         <tr style="font-weight:500;">
                           <td colspan="5" class="text-end text-muted">
-                            SGST @ <%= purchaseOrderById.sgst_percentage %>%
+                            SGST @ 9%
                           </td>
                           <td class="text-end">
                             <%= NumberHelper.indianCurrency(purchaseOrderById.sgst) %>
@@ -317,7 +317,7 @@
                         <% if (Number(purchaseOrderById.igst) > 0) { %>
                         <tr style="font-weight:500;">
                           <td colspan="5" class="text-end text-muted">
-                            IGST @ <%= purchaseOrderById.igst_percentage %>%
+                            IGST @ 18%
                           </td>
                           <td class="text-end">
                             <%= NumberHelper.indianCurrency(purchaseOrderById.igst) %>

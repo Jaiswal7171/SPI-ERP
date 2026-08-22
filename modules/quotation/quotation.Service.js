@@ -1,4 +1,4 @@
-const { Product, QuotationItemHeading, Department, ProductThickness, ProductUom, UomList, Formula, ProductFormulaMapping, Uom, ProductCalculationRule, Thickness, ProductColor, Lead, QuotationItem, sequelize, Quotation, Staff } = require("../../models");
+const { Product, QuotationItemHeading, LeadsProject, Department, ProductThickness, ProductUom, UomList, Formula, ProductFormulaMapping, Uom, ProductCalculationRule, Thickness, ProductColor, Lead, QuotationItem, sequelize, Quotation, Staff } = require("../../models");
 const Money = require("../../utils/moneycalculation");
 const { Op } = require("sequelize");
 const DocumentNumberUtil = require("../../utils/document-number.util");
@@ -15,76 +15,162 @@ const QuotationEngineService = require("./quotation-engine.service");
 class QuotationService {
 
 
+  static async getQuotationForEdit({ id, uuid }) {
 
+    const quotation = await Quotation.findOne({
+      where: {
+        id,
+        uuid,
+      },
+    });
 
+    if (!quotation) {
+      return null;
+    }
 
-  static async editQuotationPage(quotationId, uuid) {
+    const leadinfo = await Lead.findOne({
+      where: {
+        id: quotation.lead_id,
+      },
+    });
 
-    const [
-      quotationItemHeading,
-      products,
-      productColors,
-      productUom,
-      thicknesses,
-      calculationRules,
-    ] = await Promise.all([
+    const getleadProject = await LeadsProject.findAll({
+      attributes: [
+        "id",
+        "project_name",
+        "uuid",
+        "lead_id",
+      ],
+      where: {
+        lead_id: quotation.lead_id,
+      },
+      order: [["project_name", "ASC"]],
+    });
 
-      QuotationItemHeading.findAll({
-        attributes: ["id", "quotation_heading"],
-        where: {
-          status: true,
-        },
-        order: [["quotation_heading", "ASC"]],
-      }),
-
-      Product.findAll({
+    const quotationItemHeading =
+      await QuotationItemHeading.findAll({
         attributes: [
           "id",
-          "product_name",
+          "quotation_heading",
         ],
         where: {
           status: true,
         },
-        order: [["product_name", "ASC"]],
-      }),
-
-      ProductColor.findAll({
-        attributes: ["id", "color_name"],
-        order: [["color_name", "ASC"]],
-      }),
-
-      ProductUom.findAll({
-        include: [
-          {
-            model: Product,
-            as: "product",
-          },
-          {
-            model: UomList,
-            as: "uom",
-          },
+        order: [
+          ["quotation_heading", "ASC"],
         ],
-      }),
+      });
 
-      ProductThickness.findAll({
-        attributes: ["product_id", "thickness_id"],
-        include: [
+    const quotationItems = await QuotationItem.findAll({
+      where: {
+        quotation_id: quotation.id,
+      },
+      include: [
+        {
+          model: QuotationItemHeading,
+          as: "quotationItemHeading",
+          attributes: [
+            "id",
+            "quotation_heading",
+          ],
+        },
+        {
+          model: Product,
+          as: "product",
+          attributes: [
+            "id",
+            "product_name",
+          ],
+        },
+        {
+          model: ProductColor,
+          as: "color",
+          attributes: [
+            "id",
+            "color_name",
+          ],
+        },
+        {
+          model: Thickness,
+          as: "thickness",
+          attributes: [
+            "id",
+            "value",
+          ],
+        },
+        {
+          model: UomList,
+          as: "uom",
+        },
+      ],
+      order: [["id", "ASC"]],
+    });
+
+    const products = await Product.findAll({
+      attributes: [
+        "id",
+        "product_name",
+      ],
+      where: {
+        status: true,
+      },
+      order: [
+        ["product_name", "ASC"],
+      ],
+    });
+
+    const productColors = await ProductColor.findAll({
+      attributes: [
+        "id",
+        "color_name",
+      ],
+      order: [
+        ["color_name", "ASC"],
+      ],
+    });
+
+    const productUom = await ProductUom.findAll({
+      include: [
+        {
+          model: Product,
+          as: "product",
+        },
+        {
+          model: UomList,
+          as: "uom",
+        },
+      ],
+    });
+
+    const thicknesses = await ProductThickness.findAll({
+      attributes: [
+        "product_id",
+        "thickness_id",
+      ],
+      include: [
+        {
+          model: Thickness,
+          as: "thickness",
+          attributes: [
+            "id",
+            "value",
+          ],
+        },
+      ],
+      order: [
+        [
           {
             model: Thickness,
             as: "thickness",
-            attributes: ["id", "value"],
           },
+          "value",
+          "ASC",
         ],
-        order: [
-          [
-            { model: Thickness, as: "thickness" },
-            "value",
-            "ASC",
-          ],
-        ],
-      }),
+      ],
+    });
 
-      ProductCalculationRule.findAll({
+    const calculationRules =
+      await ProductCalculationRule.findAll({
         attributes: [
           "id",
           "product_id",
@@ -97,7 +183,9 @@ class QuotationService {
           {
             model: ProductFormulaMapping,
             as: "formulaMappings",
-            attributes: ["formula_role"],
+            attributes: [
+              "formula_role",
+            ],
             include: [
               {
                 model: Formula,
@@ -111,13 +199,7 @@ class QuotationService {
             ],
           },
         ],
-      }),
-
-    ]);
-
-    // -----------------------------
-    // Build Rule Map
-    // -----------------------------
+      });
 
     const ruleMap = {};
 
@@ -137,173 +219,344 @@ class QuotationService {
         formulas: {},
       };
 
-      const targetRule = ruleMap[productId][uomId][thicknessId];
-
       rule.formulaMappings?.forEach((map) => {
 
-        const role = map.formula_role?.trim().toUpperCase();
-        const formulaCode = map.formula?.formula_code;
+        const role = map.formula_role
+          ?.trim()
+          .toUpperCase();
+
+        const formulaCode =
+          map.formula?.formula_code;
 
         if (role && formulaCode) {
-          targetRule.formulas[role] = formulaCode;
+          ruleMap[productId][uomId][thicknessId]
+            .formulas[role] = formulaCode;
         }
-
       });
-
     });
 
-    // -----------------------------
-    // Fetch Quotation
-    // -----------------------------
-    const quotationForEdit = await Quotation.findOne({
-      where: {
-        id: quotationId,
-        uuid,
-      },
-      include: [
-        {
-          model: Lead,
-          as: "lead",
-        },
-        {
-          model: QuotationItem,
-          as: "items",
-        },
-      ],
-      order: [
-        [{ model: QuotationItem, as: "items" }, "id", "ASC"],
-      ],
-    });
-
-    if (!quotationForEdit) {
-      throw new Error("Quotation not found.");
-    }
-
-    const quotation = quotationForEdit.get({ plain: true });
-
-    const groupedQuotationItems = {};
-
-    quotation.items.forEach(item => {
-      const headingId = item.quotation_item_heading_id;
-
-      if (!groupedQuotationItems[headingId]) {
-        groupedQuotationItems[headingId] = [];
-      }
-
-      groupedQuotationItems[headingId].push(item);
-    });
     return {
-      quotationForEdit: quotation,
-      groupedQuotationItems,
+      quotation,
+      leadinfo,
+      getleadProject,
       quotationItemHeading,
+      quotationItems,
       products,
       productColors,
       productUom,
       thicknesses,
       ruleMap,
     };
-
   }
 
 
+  
 
 
 
 
+static async updateQuotation(payload, staffId) {
+  const transaction = await sequelize.transaction();
 
-
-
-
-
-
-
-
-
-  static async getQuotationByIdPdf(quotationId, uuid) {
-
+  try {
     const quotation = await Quotation.findOne({
       where: {
-        id: quotationId,
-        uuid
+        id: payload.id,
+        uuid: payload.uuid,
       },
-
-      include: [
-        {
-          model: QuotationItem,
-          as: "items",
-          required: false,
-
-          include: [
-            {
-              model: QuotationItemHeading,
-              as: "quotationItemHeading",
-              attributes: [
-                "uuid",
-                "quotation_heading"
-              ]
-            },
-            {
-              model: Product,
-              as: "product",
-              attributes: [
-                "uuid",
-                "product_name"
-              ]
-            },
-            {
-              model: Thickness,
-              as: "thickness"
-            },
-            {
-              model: UomList,
-              as: "uom"
-            },
-            {
-              model: ProductColor,
-              as: "color",
-              attributes: [
-                "id",
-                "uuid",
-                "color_name"
-              ]
-            }
-          ]
-        },
-        {
-          model: Lead,
-          as: "lead",
-          required: false
-        }
-      ],
-
-      order: [
-        [
-          { model: QuotationItem, as: "items" },
-          "quotation_item_heading_id",
-          "ASC"
-        ],
-        [
-          { model: QuotationItem, as: "items" },
-          "product_id",
-          "ASC"
-        ],
-        [
-          { model: QuotationItem, as: "items" },
-          "id",
-          "ASC"
-        ]
-      ]
+      transaction,
+      lock: transaction.LOCK.UPDATE,
     });
 
     if (!quotation) {
-      throw new ApiError(
-        HTTP_STATUS.NOT_FOUND,
-        "Quotation not found"
+      throw new Error("Quotation not found.");
+    }
+
+    const ruleMap = await RuleService.getNestedRuleMap();
+
+    const productIds = [
+      ...new Set(
+        (payload.product_id || [])
+          .map(id => Number(id))
+          .filter(Boolean)
+      ),
+    ];
+
+    const thicknessIds = [
+      ...new Set(
+        (payload.thickness_id || [])
+          .map(id => Number(id))
+          .filter(Boolean)
+      ),
+    ];
+
+    const existingItemIds = [
+      ...new Set(
+        (payload.quotation_item_id || [])
+          .map(id => Number(id))
+          .filter(Boolean)
+      ),
+    ];
+
+    const thicknesses = thicknessIds.length
+      ? await Thickness.findAll({
+          where: {
+            id: thicknessIds,
+          },
+          transaction,
+        })
+      : [];
+
+    const thicknessMap = {};
+
+    for (const item of thicknesses) {
+      thicknessMap[item.id] = Number(item.value);
+    }
+
+    const existingItems = existingItemIds.length
+      ? await QuotationItem.findAll({
+          where: {
+            id: existingItemIds,
+            quotation_id: quotation.id,
+          },
+          transaction,
+        })
+      : [];
+
+    const existingItemMap = {};
+
+    for (const item of existingItems) {
+      existingItemMap[item.id] = item;
+    }
+
+    const deleteIds = [
+      ...new Set(
+        (payload.delete_quotation_item_id || [])
+          .map(id => Number(id))
+          .filter(Boolean)
+      ),
+    ];
+
+    if (deleteIds.length) {
+      const deleteItems = await QuotationItem.findAll({
+        where: {
+          id: deleteIds,
+          quotation_id: quotation.id,
+        },
+        transaction,
+      });
+
+      if (deleteItems.length !== deleteIds.length) {
+        throw new Error("One or more quotation items to delete were not found.");
+      }
+
+      await QuotationItem.destroy({
+        where: {
+          id: deleteIds,
+          quotation_id: quotation.id,
+        },
+        transaction,
+      });
+    }
+
+    const rows = payload.product_id?.length || 0;
+
+    for (let i = 0; i < rows; i++) {
+      const rawItemId = payload.quotation_item_id?.[i];
+      const quotationItemId = rawItemId
+        ? Number(rawItemId)
+        : null;
+
+      const productId = Number(payload.product_id?.[i]);
+      const uomId = Number(payload.uom_id?.[i]);
+      const thicknessId = Number(payload.thickness_id?.[i]);
+
+      if (!productId) {
+        throw new Error(`Product is missing for row ${i + 1}.`);
+      }
+
+      if (!uomId) {
+        throw new Error(`UOM is missing for row ${i + 1}.`);
+      }
+
+      if (!thicknessId) {
+        throw new Error(`Thickness is missing for row ${i + 1}.`);
+      }
+
+      if (quotationItemId && deleteIds.includes(quotationItemId)) {
+        throw new Error(
+          `Quotation item ${quotationItemId} is marked for deletion and cannot be updated.`
+        );
+      }
+
+      const productUom = await ProductUom.findOne({
+        where: {
+          product_id: productId,
+          uom_list_id: uomId,
+        },
+        attributes: ["input_type"],
+        transaction,
+      });
+
+      if (!productUom) {
+        throw new Error(
+          `Invalid UOM ${uomId} for product ${productId} on row ${i + 1}.`
+        );
+      }
+
+      const thicknessValue = thicknessMap[thicknessId] || 0;
+
+      const rule =
+        ruleMap?.[productId]?.[uomId]?.[thicknessId] || null;
+
+      const input = {
+        LENGTH: Number(payload.length?.[i] || 0),
+        WIDTH: Number(payload.width?.[i] || 0),
+        QTY: Number(payload.qty?.[i] || 0),
+        RATE: Number(payload.rate?.[i] || 0),
+        THICKNESS: thicknessValue,
+        QuotationItemDes:
+          payload.quotation_item_des?.[i]?.trim() || null,
+      };
+
+      let result;
+
+      if (productUom.input_type === "QUANTITY") {
+        const rmtQty =
+          input.LENGTH * input.QTY;
+
+        const amount =
+          rmtQty * input.RATE;
+
+        result = {
+          weight: null,
+          rmt_qty: rmtQty,
+          amount,
+        };
+      } else {
+        result = QuotationEngineService.calculate(
+          rule,
+          input
+        );
+      }
+
+      const quotationItemHeadingId = Number(
+        payload.quotation_item_heading_id?.[i]
+      );
+
+      const quotationItemUnit =
+        payload.quotation_item_unit?.[i] || null;
+
+      const itemData = {
+        quotation_item_heading_id:
+          quotationItemHeadingId || null,
+
+        quotation_item_unit:
+          quotationItemUnit,
+
+        product_id:
+          productId,
+
+        uom_id:
+          uomId,
+
+        thickness_id:
+          thicknessId,
+
+        color_id:
+          payload.color_id?.[i]
+            ? Number(payload.color_id[i])
+            : null,
+
+        length:
+          input.LENGTH,
+
+        width:
+          input.WIDTH,
+
+        qty:
+          input.QTY,
+
+        rate:
+          input.RATE,
+
+        quotation_item_des:
+          input.QuotationItemDes,
+
+        weight:
+          result.weight ?? null,
+
+        rmt_qty:
+          result.rmt_qty ?? null,
+
+        amount:
+          result.amount ?? null,
+
+        product_calculation_rule_id:
+          rule?.rule_id || null,
+      };
+
+      if (quotationItemId) {
+        const quotationItem =
+          existingItemMap[quotationItemId];
+
+        if (!quotationItem) {
+          throw new Error(
+            `Quotation item ${quotationItemId} does not belong to quotation ${quotation.id}.`
+          );
+        }
+
+        await quotationItem.update(
+          itemData,
+          {
+            transaction,
+          }
+        );
+      } else {
+        await QuotationItem.create(
+          {
+            quotation_id:
+              quotation.id,
+
+            ...itemData,
+          },
+          {
+            transaction,
+          }
+        );
+      }
+    }
+
+    if (staffId) {
+      await quotation.update(
+        {
+          updated_by: staffId,
+        },
+        {
+          transaction,
+        }
       );
     }
 
+    await transaction.commit();
+
     return quotation;
+  } catch (error) {
+    await transaction.rollback();
+    throw error;
   }
+}
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -391,6 +644,7 @@ class QuotationService {
 
   static async createQuotationPage(leadId, leadUuid) {
     const [
+      getleadProject,
       quotationItemHeading,
       products,
       productColors,
@@ -399,6 +653,25 @@ class QuotationService {
       leadinfo,
       calculationRules,
     ] = await Promise.all([
+
+      LeadsProject.findAll({
+        attributes: [
+          "id",
+          "project_name",
+          "uuid",
+          "lead_id",
+        ],
+        where: {
+          lead_id: leadId,
+        },
+        include: [
+          {
+            model: Lead,
+            as: "lead",
+          },
+        ],
+        order: [["project_name", "ASC"]],
+      }),
 
       QuotationItemHeading.findAll({
         attributes: ["id", "quotation_heading"],
@@ -423,7 +696,10 @@ class QuotationService {
 
       ProductColor.findAll({
         attributes: ["id", "color_name"],
-        order: [["color_name", "ASC"]],
+        order: [
+          ["id", "ASC"],
+          ["color_name", "ASC"],
+        ],
       }),
 
       ProductUom.findAll({
@@ -525,6 +801,7 @@ class QuotationService {
     });
 
     return {
+      getleadProject,
       quotationItemHeading,
       products,
       productColors,
@@ -539,37 +816,12 @@ class QuotationService {
 
 
 
-
-
   static async saveQuotation(payload, staffId) {
-
-    let displayName = "";
-
-    if (payload.display_name_type === "company") {
-      displayName = payload.lead_name?.trim();
-    } else {
-      displayName = payload.contact_person_name?.trim();
-    }
-
-    if (!displayName) {
-      throw new Error("Display name is required.");
-    }
-
-    payload.display_name = displayName;
+  
 
     const quotation =
       await QuotationRepository.createQuotation(payload, staffId);
 
-    await Lead.update(
-      {
-        gst_no: payload.gst_no,
-      },
-      {
-        where: {
-          id: payload.lead_id,
-        },
-      }
-    );
 
     const ruleMap =
       await RuleService.getNestedRuleMap();
@@ -581,13 +833,13 @@ class QuotationService {
     const thicknessIds = [
       ...new Set(
         (payload.thickness_id || []).map(id => Number(id))
-      )
+      ),
     ];
 
     const thicknesses = await Thickness.findAll({
       where: {
-        id: thicknessIds
-      }
+        id: thicknessIds,
+      },
     });
 
     const thicknessMap = {};
@@ -597,19 +849,22 @@ class QuotationService {
     }
 
     for (let i = 0; i < rows; i++) {
-
       const productId = Number(payload.product_id[i]);
       const uomId = Number(payload.uom_id[i]);
       const thicknessId = Number(payload.thickness_id[i]);
 
+      const productUom = await ProductUom.findOne({
+        where: {
+          product_id: productId,
+          uom_list_id: uomId,
+        },
+        attributes: ["input_type"],
+      });
+
       const thicknessValue = thicknessMap[thicknessId] || 0;
 
       const rule =
-        ruleMap?.[productId]?.[uomId]?.[thicknessId];
-
-      if (!rule) {
-        throw new Error(`Rule not found for row ${i + 1}`);
-      }
+        ruleMap?.[productId]?.[uomId]?.[thicknessId] || null;
 
       const input = {
         LENGTH: Number(payload.length?.[i] || 0),
@@ -617,31 +872,65 @@ class QuotationService {
         QTY: Number(payload.qty?.[i] || 0),
         RATE: Number(payload.rate?.[i] || 0),
         THICKNESS: thicknessValue,
-        QuotationItemDes: payload.quotation_item_des?.[i]?.trim() || null,
+        QuotationItemDes:
+          payload.quotation_item_des?.[i]?.trim() || null,
       };
 
-      const result =
-        QuotationEngineService.calculate(rule, input);
+      let result;
+
+      // QUANTITY UOM = RMT logic
+      // Do NOT use weight/rule calculation
+      if (productUom?.input_type === "QUANTITY") {
+        const rmtQty = input.LENGTH * input.QTY;
+        const amount = rmtQty * input.RATE;
+
+        result = {
+          weight: null,
+          rmt_qty: rmtQty,
+          amount: amount,
+        };
+      } else {
+        // WEIGHT UOM = existing rule calculation
+        result =
+          QuotationEngineService.calculate(rule, input);
+      }
 
       items.push({
         quotation_id: quotation.id,
+
         quotation_item_heading_id: Number(
           payload.quotation_item_heading_id[i]
         ),
+
         quotation_item_unit:
           payload.quotation_item_unit?.[i] || null,
+
         product_id: productId,
         uom_id: uomId,
         thickness_id: thicknessId,
-        color_id: payload.color_id?.[i] || null,
+
+        color_id:
+          payload.color_id?.[i] || null,
+
         length: input.LENGTH,
-        quotation_item_des: input.QuotationItemDes,
+
+        quotation_item_des:
+          input.QuotationItemDes,
+
         width: input.WIDTH,
+
         qty: input.QTY,
+
         rate: input.RATE,
+
         weight: result.weight,
+
+        rmt_qty: result.rmt_qty || null,
+
         amount: result.amount,
-        product_calculation_rule_id: rule.rule_id
+
+        product_calculation_rule_id:
+          rule?.rule_id || null,
       });
     }
 
@@ -659,18 +948,28 @@ class QuotationService {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
   static async getQuotationByIdAndUuid(quotationId, uuid) {
-
-
     const quotation = await Quotation.findOne({
-      where: { id: quotationId, uuid },
-
+      where: {
+        id: quotationId,
+        uuid,
+      },
       include: [
         {
           model: QuotationItem,
           as: "items",
           required: false,
-
           include: [
             {
               model: QuotationItemHeading,
@@ -679,19 +978,17 @@ class QuotationService {
                 "id",
                 "uuid",
                 "quotation_heading",
-              ]
+              ],
             },
-
             {
               model: Product,
               as: "product",
               attributes: [
                 "id",
                 "uuid",
-                "product_name"
-              ]
+                "product_name",
+              ],
             },
-
             {
               model: Thickness,
               as: "thickness",
@@ -700,44 +997,51 @@ class QuotationService {
               model: UomList,
               as: "uom",
             },
-
-
             {
               model: ProductColor,
               as: "color",
               attributes: [
                 "id",
                 "uuid",
-                "color_name"
-              ]
-            }
-          ]
+                "color_name",
+              ],
+            },
+          ],
         },
-
         {
           model: Lead,
           as: "lead",
-          required: false
-        }
+          required: false,
+        },
+        {
+          model: LeadsProject,
+          as: "project",
+          required: false,
+          attributes: [
+            "id",
+            "uuid",
+            "project_name",
+            "lead_id",
+          ],
+        },
       ],
-
       order: [
         [
           { model: QuotationItem, as: "items" },
           "quotation_item_heading_id",
-          "ASC"
+          "ASC",
         ],
         [
           { model: QuotationItem, as: "items" },
           "product_id",
-          "ASC"
+          "ASC",
         ],
         [
           { model: QuotationItem, as: "items" },
           "id",
-          "ASC"
-        ]
-      ]
+          "ASC",
+        ],
+      ],
     });
 
     if (!quotation) {
@@ -749,6 +1053,8 @@ class QuotationService {
 
     return quotation;
   }
+
+
 
 
 
@@ -783,6 +1089,114 @@ class QuotationService {
 
     return quotation;
   }
+
+
+
+
+
+
+
+
+  static async getQuotationByIdPdf(quotationId, uuid) {
+    const quotation = await Quotation.findOne({
+      where: {
+        id: quotationId,
+        uuid,
+      },
+      include: [
+        {
+          model: QuotationItem,
+          as: "items",
+          required: false,
+          include: [
+            {
+              model: QuotationItemHeading,
+              as: "quotationItemHeading",
+              attributes: [
+                "id",
+                "uuid",
+                "quotation_heading",
+              ],
+            },
+            {
+              model: Product,
+              as: "product",
+              attributes: [
+                "id",
+                "uuid",
+                "product_name",
+              ],
+            },
+            {
+              model: Thickness,
+              as: "thickness",
+            },
+            {
+              model: UomList,
+              as: "uom",
+            },
+            {
+              model: ProductColor,
+              as: "color",
+              attributes: [
+                "id",
+                "uuid",
+                "color_name",
+              ],
+            },
+          ],
+        },
+        {
+          model: Lead,
+          as: "lead",
+          required: false,
+        },
+        {
+          model: LeadsProject,
+          as: "project",
+          required: false,
+          attributes: [
+            "id",
+            "uuid",
+            "project_name",
+            "lead_id",
+          ],
+        },
+      ],
+      order: [
+        [
+          { model: QuotationItem, as: "items" },
+          "quotation_item_heading_id",
+          "ASC",
+        ],
+        [
+          { model: QuotationItem, as: "items" },
+          "product_id",
+          "ASC",
+        ],
+        [
+          { model: QuotationItem, as: "items" },
+          "id",
+          "ASC",
+        ],
+      ],
+    });
+
+    if (!quotation) {
+      throw new ApiError(
+        HTTP_STATUS.NOT_FOUND,
+        "Quotation not found"
+      );
+    }
+
+    return quotation;
+  }
+
+
+
+
+
+
 
 
 

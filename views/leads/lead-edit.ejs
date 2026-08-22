@@ -57,15 +57,18 @@
               <div class="card-header card-tabs d-flex align-items-center py-2 px-3 bg-white">
                 <div class="flex-grow-1">
                   <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="
-                  background:#e8f8ee;
-                  color:#198754;
-                  border-left:5px solid #198754;
-                  box-shadow:0 2px 8px rgba(25,135,84,.15);
-                  font-size:15px;
-              ">
+      background:#e8f8ee;
+      color:#198754;
+      border-left:5px solid #198754;
+      box-shadow:0 2px 8px rgba(25,135,84,.15);
+      font-size:15px;
+    ">
                     <i class="bi bi-person-fill me-2"></i> Edit Lead Details
                   </span>
                 </div>
+                <a href="/leads/lead-projects/<%= lead.id %>/<%= lead.uuid %>" class="btn btn-secondary btn-sm px-3 py-1">
+                  <i class="bi bi-building me-1"></i> Projects
+                </a>
               </div>
               <div class="card-body">
                 <form id="leadForm" action="/leads/update-lead" method="POST">
@@ -76,22 +79,16 @@
                     <div class="card-body">
 
                       <div class="row g-3">
-<!-- Lead Name -->
-<div class="col-md-4">
-  <label class="form-label">
-    Company / Lead Name <span class="text-danger">*</span>
-  </label>
+                        <!-- Lead Name -->
+                        <div class="col-md-4">
+                          <label class="form-label">
+                            Company / Lead Name <span class="text-danger">*</span>
+                          </label>
 
-  <input 
-    type="text" 
-    id="lead_name"
-    name="lead_name" 
-    class="form-control" 
-    value="<%= lead.lead_name || '' %>" 
-    required>
+                          <input type="text" id="lead_name" name="lead_name" class="form-control" value="<%= lead.lead_name || '' %>" required>
 
-  <div id="lead-name-error" class="invalid-feedback d-block"></div>
-</div>
+                          <div id="lead-name-error" class="invalid-feedback d-block"></div>
+                        </div>
 
                         <!-- Contact Person -->
                         <div class="col-md-4">
@@ -113,14 +110,14 @@
 
 
 
-                    <!-- Phone -->
-<div class="col-md-6">
-  <label class="form-label">
-    Phone Number <span class="text-danger">*</span>
-  </label>
+                        <!-- Phone -->
+                        <div class="col-md-6">
+                          <label class="form-label">
+                            Phone Number <span class="text-danger">*</span>
+                          </label>
 
-  <div class="input-group">
-     <select class="form-select" name="country_code" style="max-width:140px;" required>
+                          <div class="input-group">
+                            <select class="form-select" name="country_code" style="max-width:140px;" required>
                               <option value="+91" <%= lead.country_code === '+91' ? 'selected' : '' %>>+91 (IN - India)</option>
                               <option value="+1" <%= lead.country_code === '+1' ? 'selected' : '' %>>+1 (US - USA/Canada)</option>
                               <option value="+44" <%= lead.country_code === '+44' ? 'selected' : '' %>>+44 (UK - United Kingdom)</option>
@@ -136,30 +133,21 @@
                             </select>
 
 
-    <input 
-      type="tel"
-      id="phone_number"
-      name="phone_number"
-      class="form-control"
-      value="<%= lead.phone_number || '' %>"
-      required
-      maxlength="10"
-      pattern="^[6-9][0-9]{9}$"
-      inputmode="numeric">
+                            <input type="tel" id="phone_number" name="phone_number" class="form-control" value="<%= lead.phone_number || '' %>" required maxlength="10" pattern="^[6-9][0-9]{9}$" inputmode="numeric">
 
-  </div>
+                          </div>
 
-  <div id="phone-error" class="invalid-feedback d-block"></div>
-</div>
-                    <!-- Alternate Phone -->
-<div class="col-md-6">
-  <label class="form-label">
-    Alternate Phone
-  </label>
+                          <div id="phone-error" class="invalid-feedback d-block"></div>
+                        </div>
+                        <!-- Alternate Phone -->
+                        <div class="col-md-6">
+                          <label class="form-label">
+                            Alternate Phone
+                          </label>
 
-  <div class="input-group">
+                          <div class="input-group">
 
-   <select class="form-select" name="alternate_country_code" style="max-width:140px;">
+                            <select class="form-select" name="alternate_country_code" style="max-width:140px;">
                               <option value="+91" <%= lead.alternate_country_code === '+91' ? 'selected' : '' %>>+91 (IN - India)</option>
                               <option value="+1" <%= lead.alternate_country_code === '+1' ? 'selected' : '' %>>+1 (US - USA/Canada)</option>
                               <option value="+44" <%= lead.alternate_country_code === '+44' ? 'selected' : '' %>>+44 (UK - United Kingdom)</option>
@@ -175,20 +163,12 @@
                             </select>
 
 
-    <input 
-      type="tel"
-      id="alternate_phone_number"
-      name="alternate_phone_number"
-      class="form-control"
-      value="<%= lead.alternate_phone_number || '' %>"
-      maxlength="10"
-      pattern="^[6-9][0-9]{9}$"
-      inputmode="numeric">
+                            <input type="tel" id="alternate_phone_number" name="alternate_phone_number" class="form-control" value="<%= lead.alternate_phone_number || '' %>" maxlength="10" pattern="^[6-9][0-9]{9}$" inputmode="numeric">
 
-  </div>
+                          </div>
 
-  <div id="alternate-phone-error" class="invalid-feedback d-block"></div>
-</div>
+                          <div id="alternate-phone-error" class="invalid-feedback d-block"></div>
+                        </div>
 
 
 
@@ -358,10 +338,10 @@
                             Requirement
                           </label>
 
-                          <textarea name="requirement" class="form-control" rows="3" ><%= lead.requirement || '' %></textarea>
+                          <textarea name="requirement" class="form-control" rows="3"><%= lead.requirement || '' %></textarea>
                         </div>
 
-                        <!-- Notes -->
+
                         <div class="col-md-12">
                           <label class="form-label">
                             Notes
@@ -369,6 +349,10 @@
 
                           <textarea name="notes" class="form-control" rows="3"><%= lead.notes || '' %></textarea>
                         </div>
+
+
+
+
 
                       </div>
                     </div>
@@ -409,8 +393,7 @@
 
     const leadId = "<%= lead.id %>";
 
-    const fields = [
-      {
+    const fields = [{
         input: "lead_name",
         error: "lead-name-error"
       },

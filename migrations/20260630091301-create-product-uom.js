@@ -40,6 +40,16 @@ module.exports = {
         onDelete: "RESTRICT",
       },
 
+
+
+      input_type: {
+        type: Sequelize.ENUM("WEIGHT", "QUANTITY"),
+        allowNull: false,
+        defaultValue: "WEIGHT",
+      },
+
+
+
       created_at: {
         type: Sequelize.DATE,
         allowNull: false,

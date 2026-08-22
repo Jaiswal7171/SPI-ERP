@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Bank Entry | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/accounts/createEntry.js"></script>
+  <script src="/assets/js/accounts/gstcalculation.js"></script>
+  <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+    <%- include('../../partials/header.ejs') %> <%-
+      include('../../partials/navbar.ejs') %>
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Bank Entries </h4>
+          </div>
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item">
+                <a href="javascript: void(0);">Acocunts</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a href="javascript: void(0);">Bank Entries</a>
+              </li>
+              <li class="breadcrumb-item active">Create</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="outlook-box gap-1">
+          <%- include('../accounts-commom.ejs') %>
+          <div data-table data-table-rows-per-page="15" class="card h-100 mb-0 rounded-start-0 flex-grow-1 border-start-0">
+            <div class="card-header card-bg d-flex justify-content-between align-items-center">
+
+              <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="
+            background: #e8f8ee;
+            color: #198754;
+            border-left: 5px solid #198754;
+            box-shadow: 0 2px 8px rgba(25, 135, 84, 0.15);
+            font-size: 15px;
+        ">
+                <i class="bi bi-receipt me-2"></i>
+                <%= voucherType.voucher_type_name %> Create
+              </span>
+
+              <a href="/accounts/bank-entries" class="btn sidebar-menu fw-semibold shadow-sm" style="
+             background: #e0e7ff;
+                      color: #4338ca;
+                      border: 1px solid #c7d2fe;
+        ">
+                <i class="ti ti-file-text me-2"></i>
+                Bank Entries
+              </a>
+
+            </div>
+
+
+
+
+
+            <div class="card-body p-0" style="height: calc(100% - 100px)" data-simplebar data-simplebar-md>
+
+              <div class="nested-sortable-handle">
+
+                <form id="bankEntry" action="/accounts/save-bank-entries" method="POST">
+
+                  <div class="card mb-4">
+                    <div class="card-body">
+
+                      <div class="row g-3">
+
+                        <div class="col-md-3">
+                          <label class="form-label">Entry No *</label>
+                          <input type="text" name="voucher_number" value="<%= nextVoucherNumber %>" class="form-control" readonly required>
+                        </div>
+
+                        <input type="hidden" name="voucher_type_id" value="<%= voucherType.id %>">
+
+                        <div class="col-md-3">
+                          <label class="form-label">Transaction Date *</label>
+                          <input type="date" class="form-control" name="transaction_date" data-provider="flatpickr" />
+                        </div>
+
+
+                        <div class="col-md-3">
+                          <label class="form-label">Transaction Type *</label>
+
+                          <select name="transaction_type" id="transactionType" class="form-select" required>
+                            <option value="">Select Type</option>
+
+                            <option value="BANK_RECEIPT" data-group-id="5">
+                              Bank Receipt
+                            </option>
+
+                            <option value="BANK_PAYMENT" data-group-id="3">
+                              Bank Payment (Money Goes)
+                            </option>
+                          </select>
+                        </div>
+
+
+
+                        <div class="col-md-3">
+                          <label class="form-label">Ledger Account *</label>
+                          <select name="party_account_id" id="party_account_id" class="form-select" required>
+                            <option value="">Select Ledger</option>
+                            <option value="" disabled>
+                              Select Transaction Type First
+                            </option>
+
+                          </select>
+                        </div>
+
+                        <div class="col-md-3">
+                          <label class="form-label">Settlement Type *</label>
+                          <select name="settlement_type" id="settlementType" class="form-select" required>
+                            <option value="">Select Settlement Type</option>
+                            <option value="AGAINST_INVOICE">Against Invoice</option>
+                          </select>
+                        </div>
+
+
+                        <div class="col-md-3 d-none" id="invoiceWrapper">
+                          <label class="form-label" id="invoiceLabel">
+                            Invoice Number *
+                          </label>
+
+                          <input type="text" name="invoice_no" id="invoiceNumber" class="form-control" placeholder="Enter invoice number" autocomplete="off">
+                          <input type="hidden" name="purchase_invoice_id" id="purchaseInvoiceId">
+                          <input type="hidden" name="sales_invoice_id" id="salesInvoiceId">
+                          <div id="invoiceSuggestions" class="list-group position-absolute" style="z-index:1050; width:280px;"></div>
+                        </div>
+
+                        <div class="col-md-3">
+                          <label class="form-label">Amount *</label>
+
+                          <input type="number" name="amount" id="invoiceAmount" class="form-control" min="0.01" step="0.01" required>
+                        </div>
+
+
+                        <div class="col-md-3">
+                          <label class="form-label">Payment Mode *</label>
+
+                          <select name="payment_mode" class="form-select" required>
+                            <option value="CHEQUE" selected>Cheque</option>
+                            <option value="CASH">Cash</option>
+                            <option value="UPI">UPI</option>
+                            <option value="NEFT">NEFT</option>
+                            <option value="NET_BANKING">Net Banking</option>
+                          </select>
+                        </div>
+
+
+
+
+
+                        <div class="col-md-3">
+                          <label class="form-label">Bank Account *</label>
+
+                          <select name="bank_account_id" id="bank_account_id" class="form-select" required>
+                            <option value="">Select Bank Account</option>
+                            <% if (bankLedgers && bankLedgers.length > 0) { %>
+                            <% bankLedgers.forEach((ledger) => { %>
+                            <option value="<%= ledger.id %>" data-state-id="<%= ledger.state_id || '' %>" data-state="<%= ledger.state?.name || '' %>" data-city="<%= ledger.city || '' %>" data-address="<%= ledger.address || '' %>">
+                              <%= ledger.ledger_name %>
+                            </option>
+                            <% }); %>
+                            <% } else { %>
+                            <option value="" disabled>
+                              No bank accounts available
+                            </option>
+
+                            <% } %>
+                          </select>
+                        </div>
+                        <div class="col-md-12">
+                          <label class="form-label">
+                            Narration
+                          </label>
+                          <textarea name="remarks" rows="3" class="form-control" maxlength="3000"></textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-end mt-4">
+                          <button type="submit" class="btn btn-success px-5">
+                            <i class="bi bi-check-circle me-2"></i>
+                            Save
+                          </button>
+                        </div>
+
+                      </div>
+
+                    </div>
+                  </div>
+
+                </form>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <%- include('../../partials/footer.ejs') %>
+    </div>
+  </div>
+  <script src="/assets/js/vendors.min.js"></script>
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/plugins/sortablejs/Sortable.min.js"></script>
+  <script src="/assets/js/pages/apps-todo.js"></script>
+</body>
+
+</html>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+
+    const partySelect = document.getElementById("party_account_id");
+    const addressField = document.getElementById("delivery_address");
+    const cityField = document.getElementById("city");
+    const stateField = document.getElementById("state");
+
+    if (!partySelect || !addressField || !cityField || !stateField) {
+      return;
+    }
+
+    partySelect.addEventListener("change", function() {
+
+      const selectedOption = this.options[this.selectedIndex];
+
+      addressField.value = selectedOption.dataset.address || "";
+      cityField.value = selectedOption.dataset.city || "";
+      stateField.value = selectedOption.dataset.state || "";
+
+    });
+
+  });
+</script>
+<script>
+  document.getElementById("settlementType").addEventListener("change", function() {
+    document.getElementById("invoiceWrapper").classList.toggle(
+      "d-none",
+      this.value !== "AGAINST_INVOICE"
+    );
+  });
+</script>
+
+<script>
+  "use strict";
+
+  const transactionType = document.getElementById("transactionType");
+  const input = document.getElementById("invoiceNumber");
+  const suggestions = document.getElementById("invoiceSuggestions");
+  const purchaseInvoiceId = document.getElementById("purchaseInvoiceId");
+  const salesInvoiceId = document.getElementById("salesInvoiceId");
+  const invoiceAmount = document.getElementById("invoiceAmount");
+
+  if (transactionType && input && suggestions) {
+    let timeout;
+    let controller;
+
+    input.addEventListener("input", function() {
+      const search = this.value.trim();
+      const type = transactionType.value;
+
+      clearTimeout(timeout);
+      controller?.abort();
+
+      suggestions.innerHTML = "";
+      purchaseInvoiceId.value = "";
+      salesInvoiceId.value = "";
+      invoiceAmount.value = "";
+
+      if (search.length < 2 || !type) return;
+
+      const invoiceType =
+        type === "BANK_PAYMENT" ? "purchase" : "sales";
+
+      timeout = setTimeout(async () => {
+        controller = new AbortController();
+
+        try {
+          const response = await fetch(
+            `/accounts/invoice/search?type=${invoiceType}&search=${encodeURIComponent(search)}`, {
+              signal: controller.signal,
+            }
+          );
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const {
+            data = []
+          } = await response.json();
+
+          if (!data.length) {
+            suggestions.innerHTML = `
+              <div class="list-group-item text-muted">
+                No invoice found
+              </div>
+            `;
+            return;
+          }
+
+          data.forEach((invoice) => {
+            const item = document.createElement("button");
+
+            item.type = "button";
+            item.className =
+              "list-group-item list-group-item-action";
+
+            const pendingAmount = Number(
+              invoice.pending_amount || 0
+            );
+
+            item.innerHTML = `
+              <span class="fw-semibold">
+                ${invoice.invoice_no}
+              </span>
+
+              <span
+                class="fw-semibold ms-3 px-2 py-1 rounded"
+                style="background:#dcfce7;color:#16a34a;"
+              >
+                ₹${pendingAmount.toLocaleString("en-IN")}
+              </span>
+            `;
+
+            item.addEventListener("click", () => {
+              input.value = invoice.invoice_no;
+
+              invoiceAmount.value =
+                pendingAmount.toFixed(2);
+
+              if (invoiceType === "purchase") {
+                purchaseInvoiceId.value = invoice.id;
+              } else {
+                salesInvoiceId.value = invoice.id;
+              }
+
+              suggestions.innerHTML = "";
+            });
+
+            suggestions.appendChild(item);
+          });
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            console.error("Invoice search failed:", error);
+          }
+        }
+      }, 300);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (
+        !input.contains(event.target) &&
+        !suggestions.contains(event.target)
+      ) {
+        suggestions.innerHTML = "";
+      }
+    });
+  }
+</script>
+
+
+
+<!-- //new -->
+
+<script>
+  document.getElementById("transactionType").addEventListener("change", async function() {
+    const groupId = this.options[this.selectedIndex].dataset.groupId;
+    const ledgerSelect = document.getElementById("party_account_id");
+
+    ledgerSelect.innerHTML = '<option value="">Loading...</option>';
+
+    if (!groupId) {
+      ledgerSelect.innerHTML = '<option value="">Select Ledger</option>';
+      return;
+    }
+
+    try {
+      const response = await fetch(`/accounts/bank-entry/choose/ledgers/${groupId}`);
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch ledgers");
+      }
+
+      const result = await response.json();
+
+      ledgerSelect.innerHTML = '<option value="">Select Ledger</option>';
+
+      if (result.success && result.data?.length) {
+        result.data.forEach(ledger => {
+          ledgerSelect.add(new Option(
+            ledger.ledger_name,
+            ledger.id
+          ));
+        });
+      } else {
+        ledgerSelect.innerHTML =
+          '<option value="">No ledger accounts available</option>';
+      }
+    } catch (error) {
+      console.error(error);
+      ledgerSelect.innerHTML =
+        '<option value="">Unable to load ledgers</option>';
+    }
+  });
+</script>

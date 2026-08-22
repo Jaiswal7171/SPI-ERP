@@ -39,6 +39,19 @@ module.exports = {
         onDelete: 'RESTRICT',
       },
 
+
+
+      lead_id: {
+        type: Sequelize.BIGINT.UNSIGNED,
+        allowNull: true,
+        references: {
+          model: 'leads',
+          key: 'id',
+        },
+        onUpdate: 'CASCADE',
+        onDelete: 'RESTRICT',
+      },
+
       opening_balance: {
         type: Sequelize.DECIMAL(18, 2),
         allowNull: false,
@@ -167,6 +180,7 @@ module.exports = {
     await queryInterface.addIndex('ledgers', ['ledger_group_id']);
     await queryInterface.addIndex('ledgers', ['ledger_name']);
     await queryInterface.addIndex('ledgers', ['state_id']);
+    await queryInterface.addIndex('ledgers', ['lead_id']);
   },
 
 

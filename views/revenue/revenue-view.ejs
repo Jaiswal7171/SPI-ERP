@@ -5,11 +5,10 @@
 
 <head>
   <meta charset="utf-8" />
-  <title>Mixed Widgets | Paces - Multipurpose Tailwind CSS & Bootstrap Admin Dashboard Template</title>
+  <title> Business Overview <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
-  <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
-  <meta name="author" content="Coderthemes" />
+
   <link rel="shortcut icon" href="/assets/images/favicon.ico" />
   <script src="/assets/js/config.js"></script>
   <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
@@ -35,13 +34,14 @@
 
         <div class="page-title-head d-flex align-items-center gap-3">
           <div class="flex-grow-1 d-flex align-items-center gap-2">
-            <h4 class="page-main-title m-0">Mixed</h4>
+            <h4 class="page-main-title m-0"> Business Overview </h4>
 
             <!-- Sleek Separator -->
-            <div style="width: 1px; height: 18px; background: #dee2e6; margin: 0 4px;"></div>
+            <div style="width: 1px; height: 18px; background: #dee2e6; margin: 0 4px;"> </div>
 
             <!-- Year Dropdown -->
             <div class="dropdown">
+
 
               <button class="btn btn-sm dropdown-toggle border-0 shadow-sm px-2.5 py-1" type="button" data-bs-toggle="dropdown" style="background:#f8f9fa;font-weight:500;font-size:.85rem;border-radius:6px;">
 
@@ -563,6 +563,9 @@
             <div class="card card-h-100">
               <div class="card-header justify-content-between">
                 <h4 class="card-title">Recent Activity</h4>
+                <a href="/insights/profitLoss" class="btn btn-secondary btn-sm">
+                  Profit & Loss
+                </a>
                 <div class="dropdown ms-auto">
                   <a href="#" class="btn btn-sm btn-default btn-icon" data-bs-toggle="dropdown">
                     <i class="ti ti-dots-vertical fs-lg"></i>

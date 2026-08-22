@@ -20,57 +20,32 @@ module.exports = (sequelize, DataTypes) => {
       });
 
 
+      Ledger.belongsTo(models.Lead, {
+        foreignKey: 'lead_id',
+        as: 'lead',
+      });
+
       Ledger.hasMany(models.PurchaseOrder, {
         foreignKey: 'party_account_id',
         as: 'partyPurchaseOrders',
       });
 
 
-      Ledger.hasMany(models.PurchaseOrder, {
-        foreignKey: 'purchase_ledger_id',
-        as: 'purchaseLedgerOrders',
-      });
 
 
-      Ledger.hasMany(models.ReceiptNote, {
-        foreignKey: 'purchase_ledger_id',
-        as: 'purchaseLedgerReceiptNotes',
-      });
 
 
-      Ledger.hasMany(models.Voucher, {
-        foreignKey: 'party_ledger_id',
-        as: 'vouchers',
-      });
-
-
-      Ledger.hasMany(models.GRN, {
-        foreignKey: 'ledger_id',
-        as: 'grns',
-      });
-
-
-      Ledger.hasMany(models.ReceiptNote, {
-        foreignKey: 'party_account_id',
-        as: 'receiptNotes',
-      });
-
-      // Customer Orders
-      Ledger.hasMany(models.SalesOrder, {
-        foreignKey: 'party_account_id',
-        as: 'salesOrders',
-      });
-
-      // Sales Ledger Entries
-      Ledger.hasMany(models.SalesOrder, {
-        foreignKey: 'sales_ledger_id',
-        as: 'salesLedgerOrders',
+      Ledger.hasMany(models.BankTransactionDetail, {
+        foreignKey: "party_ledger_id",
+        as: "partyBankTransactions",
       });
 
       Ledger.hasMany(models.BankTransactionDetail, {
         foreignKey: "bank_ledger_id",
-        as: "bankTransactionDetails",
+        as: "bankTransactions",
       });
+
+
 
 
 
@@ -81,10 +56,6 @@ module.exports = (sequelize, DataTypes) => {
       });
 
 
-      Ledger.hasMany(models.PurchaseInvoice, {
-        foreignKey: 'purchase_ledger_id',
-        as: 'purchaseInvoicesAsPurchaseLedger',
-      });
 
 
     }
@@ -195,6 +166,11 @@ module.exports = (sequelize, DataTypes) => {
     },
 
 
+
+    lead_id: {
+      type: DataTypes.BIGINT.UNSIGNED,
+      allowNull: true,
+    },
     country: {
       type: DataTypes.STRING(100),
       allowNull: true,

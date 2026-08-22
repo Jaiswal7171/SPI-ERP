@@ -154,12 +154,12 @@
               <th>LENGTH</th>
               <th>QTY</th>
               <th>WIDTH</th>
-              <th>WEIGHT</th>
+              <th>WEIGHT / RMT</th>
             </tr>
           </thead>
           <tbody>
 
-            <% let previousHeadingId = null; %>
+            <% let previousSectionKey = null; %>
             <% let sectionCharCode = 65; %>
             <% let currentSectionWeight = 0; %>
             <% let currentSectionUnit = ""; %>
@@ -168,11 +168,17 @@
 
             <% quotation.items.forEach((item, index) => { %>
 
-            <% if (previousHeadingId !== item.quotation_item_heading_id) { %>
+            <%
+    const currentSectionKey =
+      `${item.quotation_item_heading_id}_${item.quotation_item_unit || "NOS"}`;
+  %>
 
-            <% if (previousHeadingId !== null) { %>
+            <% if (previousSectionKey !== currentSectionKey) { %>
+
+            <% if (previousSectionKey !== null) { %>
 
             <!-- Previous Section Subtotal -->
+
             <tr class="sub-row">
 
               <td></td>
@@ -189,17 +195,28 @@
               <td></td>
 
               <td class="text-end">
+
                 <div class="sub-total-cell">
-                  <span><%= NumberHelper.quantity(currentSectionWeight) %></span>
-                  <small><%= currentSectionUnit %></small>
+
+                  <span>
+                    <%= NumberHelper.quantity(currentSectionWeight) %>
+                  </span>
+
+                  <small>
+                    <%= currentSectionUnit %>
+                  </small>
+
                 </div>
+
               </td>
 
             </tr>
 
             <% } %>
 
+
             <!-- Category Heading -->
+
             <tr class="category-row">
 
               <td class="category-index">
@@ -212,25 +229,43 @@
 
             </tr>
 
+
             <%
-          currentSectionWeight = 0;
-          currentSectionUnit = item.quotation_item_unit || "NOS";
-          previousHeadingId = item.quotation_item_heading_id;
-        %>
+    currentSectionWeight = 0;
+
+    currentSectionUnit =
+      Number(item.rmt_qty || 0) > 0
+        ? "RMT"
+        : (item.quotation_item_unit || "NOS");
+
+    previousSectionKey = currentSectionKey;
+  %>
+
 
             <% } %>
 
+
             <%
-        const weight = Number(item.weight || 0);
-        currentSectionWeight += weight;
-      %>
+    const weight = Number(item.weight || 0);
+    const rmtQty = Number(item.rmt_qty || 0);
+
+    // RMT takes priority when available.
+    const sectionQty = rmtQty > 0 ? rmtQty : weight;
+
+    currentSectionWeight += sectionQty;
+  %>
+
 
             <!-- Item -->
+
             <tr>
 
-              <td><%= index + 1 %></td>
+              <td>
+                <%= index + 1 %>
+              </td>
 
               <td>
+
                 <div class="item-name">
                   <%= item.product?.product_name || "-" %>
                 </div>
@@ -238,13 +273,20 @@
                 <div class="item-description">
                   <%= capitalize(item.quotation_item_des) || "-" %>
                 </div>
+
               </td>
 
-              <td><%= item.color?.color_name || "-" %></td>
+              <td>
+                <%= item.color?.color_name || "-" %>
+              </td>
 
-              <td><%= item.thickness?.value || "-" %></td>
+              <td>
+                <%= item.thickness?.value || "-" %>
+              </td>
 
-              <td><%= item.uom?.code || "-" %></td>
+              <td>
+                <%= item.uom?.code || "-" %>
+              </td>
 
               <td class="text-end">
                 <%= item.length || "-" %>
@@ -259,14 +301,26 @@
               </td>
 
               <td class="text-end">
+
+                <% if (rmtQty > 0) { %>
+
+                <%= NumberHelper.quantity(rmtQty) %> RMT
+
+                <% } else { %>
+
                 <%= NumberHelper.quantity(weight) %>
+
+                <% } %>
+
               </td>
 
             </tr>
 
             <% }) %>
 
+
             <!-- Last Section Subtotal -->
+
             <tr class="sub-row">
 
               <td></td>
@@ -283,25 +337,39 @@
               <td></td>
 
               <td class="text-end">
+
                 <div class="sub-total-cell">
-                  <span><%= NumberHelper.quantity(currentSectionWeight) %></span>
-                  <small><%= currentSectionUnit %></small>
+
+                  <span>
+                    <%= NumberHelper.quantity(currentSectionWeight) %>
+                  </span>
+
+                  <small>
+                    <%= currentSectionUnit %>
+                  </small>
+
                 </div>
+
               </td>
 
             </tr>
 
+
             <% } else { %>
 
             <tr>
+
               <td colspan="9" class="text-center">
                 No quotation items found
               </td>
+
             </tr>
 
             <% } %>
 
           </tbody>
+
+
         </table>
 
       </section>

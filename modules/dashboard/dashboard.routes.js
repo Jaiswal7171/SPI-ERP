@@ -12,8 +12,12 @@ router.get(
     "DASHBOARD_SUPER_ADMIN_VIEW",
     "DASHBOARD_SALES_ADMIN_VIEW",
     "DASHBOARD_PRODUCTION_ADMIN_VIEW",
+    "DASHBOARD_ACCOUNTS_VIEW",
   ),
   DashboardController.dashboardPage
 );
+
+
+
 
 module.exports = router;

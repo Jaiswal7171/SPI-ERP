@@ -109,6 +109,12 @@ module.exports = {
         defaultValue: 1,
       },
 
+      rmt_qty: {
+        type: Sequelize.DECIMAL(10, 2),
+        allowNull: true,
+      },
+
+
       rate: {
         type: Sequelize.DECIMAL(12, 2),
         allowNull: false,

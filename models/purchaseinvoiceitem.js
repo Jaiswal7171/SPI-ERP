@@ -6,29 +6,39 @@ const { Model } = require("sequelize");
 module.exports = (sequelize, DataTypes) => {
   class PurchaseInvoiceItem extends Model {
     static associate(models) {
-      // Purchase Invoice
+
       PurchaseInvoiceItem.belongsTo(models.PurchaseInvoice, {
         foreignKey: "purchase_invoice_id",
         as: "purchaseInvoice",
+        onDelete: "CASCADE",
+        onUpdate: "CASCADE",
       });
 
-      // Original Purchase Order Item
+
       PurchaseInvoiceItem.belongsTo(models.PurchaseOrderItem, {
         foreignKey: "purchase_order_item_id",
         as: "purchaseOrderItem",
+        onDelete: "CASCADE",
+        onUpdate: "CASCADE",
       });
 
-      // Stock Item
-      PurchaseInvoiceItem.belongsTo(models.StockItem, {
+
+      PurchaseInvoiceItem.belongsTo(models.Product, {
         foreignKey: "stock_item_id",
         as: "stockItem",
+        onDelete: "CASCADE",
+        onUpdate: "CASCADE",
       });
 
-      // UOM
+
       PurchaseInvoiceItem.belongsTo(models.UomList, {
         foreignKey: "uom_id",
         as: "uom",
+        onDelete: "CASCADE",
+        onUpdate: "CASCADE",
       });
+
+
     }
   }
 

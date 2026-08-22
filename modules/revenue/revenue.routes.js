@@ -12,6 +12,15 @@ router.get(
 );
 
 router.get(
+    "/profitLoss",
+    authMiddleware,
+    permissionMiddleware("REVENUE_VIEW"),
+    RevenueController.getProfitLoss
+);
+
+
+
+router.get(
     "/:year",
     authMiddleware,
     permissionMiddleware("REVENUE_VIEW"),

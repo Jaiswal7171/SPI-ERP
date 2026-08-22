@@ -33,11 +33,39 @@
            <button class="topnav-toggle-button px-2" data-bs-toggle="collapse" data-bs-target="#topnav-menu">
              <i class="ti ti-menu-4"></i>
            </button>
-           <!-- 
-           <div id="search-box-rounded" class="app-search d-none d-xl-flex">
+
+           <!-- <div id="search-box-rounded" class="app-search d-none d-xl-flex">
              <input type="search" class="form-control rounded-pill topbar-search" name="search" placeholder="Quick Search..." />
              <i class="ti ti-search app-search-icon text-muted"></i>
            </div> -->
+
+
+           <% if (hasPermission('DASHBOARD_SUPER_ADMIN_VIEW')) { %>
+
+           <div class="app-search d-none d-xl-flex gap-2">
+
+             <!-- 1. Warm Amber / Gold -->
+             <a href="/accounts/po-invoice-list" class="btn btn-sm shadow-sm px-3 py-2" style="background:#fffbeb; color:#b45309; border:1px solid #fde68a; border-radius:6px; font-weight:600;">
+               <i class="bi bi-clock-history me-1"></i>
+               Purchase Entries
+             </a>
+
+             <!-- 2. Slate / Slate Blue -->
+             <a href="/accounts/sales-invoice-list" class="btn btn-sm shadow-sm px-3 py-2" style="background:#f1f5f9; color:#475569; border:1px solid #cbd5e1; border-radius:6px; font-weight:600;">
+               <i class="bi bi-journal-text me-1"></i>
+               Sales Entries
+             </a>
+
+             <!-- 3. Crisp Crimson / Rose -->
+             <a href="/accounts/bank-entries" class="btn btn-sm shadow-sm px-3 py-2" style="background:#fff1f2; color:#be123c; border:1px solid #fecdd3; border-radius:6px; font-weight:600;">
+               <i class="bi bi-shield-exclamation me-1"></i>
+               Bank Transcations
+             </a>
+
+           </div>
+
+           <% } %>
+
 
 
          </div>

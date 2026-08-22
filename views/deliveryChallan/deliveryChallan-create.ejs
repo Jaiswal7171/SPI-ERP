@@ -8,9 +8,6 @@
     DeliveryChallan Create | <%= locals.clientConfig?.favicon_title || "ERP" %>
   </title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
-  <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
-  <meta name="author" content="Coderthemes" />
 
   <!-- App favicon -->
 
@@ -181,223 +178,319 @@
                             <th rowspan="2" class="text-end" style="vertical-align:middle;">#</th>
                           </tr>
                         </thead>
+<tbody>
 
+  <%
+    let previousSectionKey = null;
 
+    let sectionCharCode = 65;
 
-                        <tbody>
+    let currentSectionWeight = 0;
 
-                          <%
-let previousHeadingId = null;
-let sectionCharCode = 65;
+    let currentSectionUnit = "";
 
-let currentSectionWeight = 0;
-let currentSectionUnit = "";
+    const grandTotalWeight = quotation.items?.reduce((sum, item) => {
 
-const grandTotalWeight = quotation.items?.reduce((sum, item) => {
-    return sum + Number(item.weight || 0);
-}, 0) || 0;
-%>
+      const rmtQty = Number(item.rmt_qty || 0);
 
-                          <% if (quotation.items && quotation.items.length > 0) { %>
+      const weight = Number(item.weight || 0);
 
-                          <% quotation.items.forEach((item, index) => { %>
+      return sum + (rmtQty > 0 ? rmtQty : weight);
 
-                          <%
-if (previousHeadingId !== item.quotation_item_heading_id) {
+    }, 0) || 0;
 
-    if (previousHeadingId !== null) {
-%>
+  %>
 
-                          <tr class="sub-row" data-heading-id="<%= previousHeadingId %>" style="background:#fffde7;font-weight:bold;">
+  <% if (quotation.items && quotation.items.length > 0) { %>
 
-                            <td colspan="8" class="text-end text-uppercase" style="font-size:11px;color:#555;">
-                              Total Weight
-                            </td>
+  <% quotation.items.forEach((item, index) => { %>
 
-                            <td class="text-end">
+  <%
+    const currentSectionKey =
+      `${item.quotation_item_heading_id}_${item.quotation_item_unit || ""}`;
 
-                              <div class="sub-total-cell">
+    if (previousSectionKey !== currentSectionKey) {
 
-                                <span class="section-weight">
-                                  <%= NumberHelper.indianNumber(currentSectionWeight) %>
-                                </span>
+      if (previousSectionKey !== null) {
 
-                                <br>
+  %>
 
-                                <small><%= capitalize(currentSectionUnit) %></small>
+  <!-- Previous Section Subtotal -->
 
-                              </div>
+  <tr class="sub-row" data-heading-id="<%= previousSectionKey %>" style="background:#fffde7;font-weight:bold;">
 
-                            </td>
+    <td colspan="8" class="text-end text-uppercase" style="font-size:11px;color:#555;">
 
-                            <td></td>
+      Total Weight / RMT
 
-                          </tr>
+    </td>
 
-                          <%
+    <td class="text-end">
+
+      <div class="sub-total-cell">
+
+        <span class="section-weight">
+
+          <%= NumberHelper.indianNumber(currentSectionWeight) %>
+
+        </span>
+
+        <br>
+
+        <small>
+
+          <%= capitalize(currentSectionUnit) %>
+
+        </small>
+
+      </div>
+
+    </td>
+
+    <td></td>
+
+  </tr>
+
+  <%
+      }
+
+  %>
+
+  <tr class="section-row" data-heading-id="<%= item.quotation_item_heading_id %>" style="background:#fff6bf;font-weight:600;">
+
+    <td class="sec-letter">
+
+      <%= String.fromCharCode(sectionCharCode++) %>
+
+    </td>
+
+    <td colspan="9">
+
+      <%= capitalize(item.quotationItemHeading?.quotation_heading || '-') %>
+
+    </td>
+
+  </tr>
+
+  <%
+      currentSectionWeight = 0;
+
+      currentSectionUnit = item.quotation_item_unit || "";
+
+      previousSectionKey = currentSectionKey;
+
     }
-%>
 
-                          <tr class="section-row" data-heading-id="<%= item.quotation_item_heading_id %>" style="background:#fff6bf;font-weight:600;">
-                            <td class="sec-letter">
-                              <%= String.fromCharCode(sectionCharCode++) %>
-                            </td>
+    const weight = Number(item.weight || 0);
 
-                            <td colspan="9">
-                              <%= capitalize(item.quotationItemHeading?.quotation_heading || '-') %>
-                            </td>
+    const rmtQty = Number(item.rmt_qty || 0);
 
-                          </tr>
+    /* RMT if available, otherwise weight */
 
-                          <%
-    currentSectionWeight = 0;
-    currentSectionUnit = item.quotation_item_unit || "";
-    previousHeadingId = item.quotation_item_heading_id;
-}
+    const sectionQty = rmtQty > 0 ? rmtQty : weight;
 
-const weight = Number(item.weight || 0);
+    currentSectionWeight += sectionQty;
 
-currentSectionWeight += weight;
-%>
+  %>
 
-                          <tr class="quotation-item-row" data-heading-id="<%= item.quotation_item_heading_id %>" data-weight="<%= weight %>">
+  <!-- Item -->
 
-                            <td class="sr-no">
-                              <%= index + 1 %>
-                            </td>
+  <tr class="quotation-item-row" data-heading-id="<%= item.quotation_item_heading_id %>" data-weight="<%= weight %>" data-rmt-qty="<%= rmtQty %>">
 
-                            <td class="text-start">
+    <td class="sr-no">
 
-                              <%= capitalize(item.product?.product_name || '-') %><br>
+      <%= index + 1 %>
 
-                              <%= capitalize(item.quotation_item_des || '-') %>
+    </td>
 
-                              <input type="hidden" name="items[<%= index %>][quotation_item_id]" value="<%= item.id %>">
-                              <input type="hidden" name="items[<%= index %>][quotation_item_heading_id]" value="<%= item.quotation_item_heading_id %>">
-                              <input type="hidden" name="items[<%= index %>][product_id]" value="<%= item.product_id %>">
-                              <input type="hidden" name="items[<%= index %>][color_id]" value="<%= item.color_id %>">
-                              <input type="hidden" name="items[<%= index %>][thickness_id]" value="<%= item.thickness_id %>">
-                              <input type="hidden" name="items[<%= index %>][uom_id]" value="<%= item.uom_id %>">
-                              <input type="hidden" name="items[<%= index %>][quotation_item_des]" value="<%= item.quotation_item_des || '' %>">
-                              <input type="hidden" name="items[<%= index %>][length]" value="<%= item.length || '' %>">
-                              <input type="hidden" name="items[<%= index %>][width]" value="<%= item.width || '' %>">
-                              <input type="hidden" name="items[<%= index %>][qty]" value="<%= item.qty || 0 %>">
-                              <input type="hidden" name="items[<%= index %>][weight]" value="<%= weight %>">
-                              <input type="hidden" name="items[<%= index %>][rate]" value="<%= item.rate || 0 %>">
-                              <input type="hidden" name="items[<%= index %>][quotation_item_unit]" value="<%= item.quotation_item_unit || '' %>">
-                            </td>
+    <td class="text-start">
 
-                            <td>
-                              <%= capitalize(item.color?.color_name || '-') %>
-                            </td>
+      <%= capitalize(item.product?.product_name || '-') %><br>
 
-                            <td>
-                              <%= item.thickness?.value || '-' %>
-                            </td>
+      <%= capitalize(item.quotation_item_des || '-') %>
 
-                            <td>
-                              <%= capitalize(item.uom?.name || '-') %>
-                            </td>
+      <input type="hidden" name="items[<%= index %>][quotation_item_id]" value="<%= item.id %>">
 
-                            <td class="text-end">
-                              <%= NumberHelper.indianNumber(item.length || 0, 3) %>
-                            </td>
+      <input type="hidden" name="items[<%= index %>][quotation_item_heading_id]" value="<%= item.quotation_item_heading_id %>">
 
-                            <td class="text-end">
-                              <%= NumberHelper.quantity(item.qty || 0) %>
-                            </td>
+      <input type="hidden" name="items[<%= index %>][product_id]" value="<%= item.product_id %>">
 
-                            <td class="text-end">
-                              <%= NumberHelper.indianNumber(item.width || 0, 3) %>
-                            </td>
+      <input type="hidden" name="items[<%= index %>][color_id]" value="<%= item.color_id %>">
 
-                            <td class="text-end">
+      <input type="hidden" name="items[<%= index %>][thickness_id]" value="<%= item.thickness_id %>">
 
-                              <div class="sub-total-cell">
+      <input type="hidden" name="items[<%= index %>][uom_id]" value="<%= item.uom_id %>">
 
-                                <span><%= NumberHelper.indianNumber(weight) %></span>
+      <input type="hidden" name="items[<%= index %>][quotation_item_des]" value="<%= item.quotation_item_des || '' %>">
 
-                              </div>
+      <input type="hidden" name="items[<%= index %>][length]" value="<%= item.length || '' %>">
 
-                            </td>
+      <input type="hidden" name="items[<%= index %>][width]" value="<%= item.width || '' %>">
 
-                            <td class="text-center">
+      <input type="hidden" name="items[<%= index %>][qty]" value="<%= item.qty || 0 %>">
 
-                              <button type="button" class="btn btn-link text-danger p-0 remove-item">
+      <input type="hidden" name="items[<%= index %>][weight]" value="<%= weight %>">
 
-                                <i class="bi bi-x-circle-fill fs-4"></i>
+      <input type="hidden" name="items[<%= index %>][rmt_qty]" value="<%= item.rmt_qty %>">
 
-                              </button>
+      <input type="hidden" name="items[<%= index %>][rate]" value="<%= item.rate || 0 %>">
 
-                            </td>
+      <input type="hidden" name="items[<%= index %>][quotation_item_unit]" value="<%= item.quotation_item_unit || '' %>">
 
-                          </tr>
+    </td>
 
-                          <% }) %>
-                          <tr class="sub-row" data-heading-id="<%= previousHeadingId %>" style="background:#fffde7;font-weight:bold;">
+    <td>
+      <%= capitalize(item.color?.color_name || '-') %>
+    </td>
 
-                            <td colspan="8" class="text-end text-uppercase" style="font-size:11px;color:#555;">
-                              Total Weight
-                            </td>
+    <td>
+      <%= item.thickness?.value || '-' %>
+    </td>
 
-                            <td class="text-end">
+    <td>
+      <%= capitalize(item.uom?.name || '-') %>
+    </td>
 
-                              <div class="sub-total-cell">
+    <td class="text-end">
 
-                                <span class="section-weight">
-                                  <%= NumberHelper.indianNumber(currentSectionWeight) %>
-                                </span>
+      <%= NumberHelper.indianNumber(item.length || 0, 3) %>
 
-                                <br>
+    </td>
 
-                                <small><%= capitalize(currentSectionUnit) %></small>
+    <td class="text-end">
 
-                              </div>
+      <%= NumberHelper.quantity(item.qty || 0) %>
 
-                            </td>
+    </td>
 
-                            <td></td>
+    <td class="text-end">
 
-                          </tr>
+      <%= NumberHelper.indianNumber(item.width || 0, 3) %>
 
-                          <tr style="font-weight:bold;background:#f8f9fa;">
+    </td>
 
-                            <td colspan="8" class="text-end text-uppercase">
-                              Grand Total Weight
-                            </td>
+    <td class="text-end">
 
-                            <td class="text-end text-success">
+      <div class="sub-total-cell">
 
-                              <div class="sub-total-cell">
+        <% if (rmtQty > 0) { %>
 
-                                <span id="grandTotalWeight">
-                                  <%= NumberHelper.indianNumber(grandTotalWeight) %>
-                                </span>
+        <span>
 
-                              </div>
+          <%= NumberHelper.indianNumber(rmtQty) %> RMT
 
-                            </td>
+        </span>
 
-                            <td></td>
+        <% } else { %>
 
-                          </tr>
+        <span>
 
-                          <% } else { %>
+          <%= NumberHelper.indianNumber(weight) %>
 
-                          <tr>
+        </span>
 
-                            <td colspan="10" class="text-center">
-                              No quotation items found
-                            </td>
+        <% } %>
 
-                          </tr>
+      </div>
 
-                          <% } %>
+    </td>
 
-                        </tbody>
+    <td class="text-center">
+
+      <button type="button" class="btn btn-link text-danger p-0 remove-item">
+
+        <i class="bi bi-x-circle-fill fs-4"></i>
+
+      </button>
+
+    </td>
+
+  </tr>
+
+  <% }) %>
 
 
+  <!-- LAST SECTION TOTAL -->
 
+  <tr class="sub-row" data-heading-id="<%= previousSectionKey %>" style="background:#fffde7;font-weight:bold;">
+
+    <td colspan="8" class="text-end text-uppercase" style="font-size:11px;color:#555;">
+
+      Total Weight / RMT
+
+    </td>
+
+    <td class="text-end">
+
+      <div class="sub-total-cell">
+
+        <span class="section-weight">
+
+          <%= NumberHelper.indianNumber(currentSectionWeight) %>
+
+        </span>
+
+        <br>
+
+        <small>
+
+          <%= capitalize(currentSectionUnit) %>
+
+        </small>
+
+      </div>
+
+    </td>
+
+    <td></td>
+
+  </tr>
+
+
+  <!-- GRAND TOTAL -->
+
+<tr style="font-weight:bold;background:#f8f9fa;">
+
+    <td colspan="8" class="text-end text-uppercase">
+
+      Grand Total Weight
+
+    </td>
+
+    <td class="text-end text-success">
+
+      <div class="sub-total-cell">
+
+        <span id="grandTotalWeight">
+
+          <%= NumberHelper.indianNumber(grandTotalWeight) %>
+
+        </span>
+
+      </div>
+
+    </td>
+
+    <td></td>
+
+  </tr> 
+
+
+  <% } else { %>
+
+  <tr>
+
+    <td colspan="10" class="text-center">
+
+      No quotation items found
+
+    </td>
+
+  </tr>
+
+  <% } %>
+
+</tbody>
                       </table>
                     </div>
                   </div>
@@ -425,69 +518,51 @@ currentSectionWeight += weight;
 
 </html>
 
-
 <script>
   document.addEventListener("DOMContentLoaded", function() {
 
 
     function renumberRows() {
 
-
       document.querySelectorAll(".quotation-item-row")
         .forEach((row, index) => {
 
-
           let srCell = row.querySelector(".sr-no");
 
-
           if (srCell) {
-
             srCell.textContent = index + 1;
-
           }
-
 
 
           row.querySelectorAll("input[name]")
             .forEach(input => {
-
 
               input.name = input.name.replace(
                 /\[\d+\]/,
                 `[${index}]`
               );
 
-
             });
 
-
         });
-
 
     }
 
 
-
-
     function relabelSections() {
-
 
       let charCode = 65;
 
-
       document.querySelectorAll(".section-row")
         .forEach(sectionRow => {
-
 
           if (sectionRow.style.display === "none") {
             return;
           }
 
 
-
           let letterCell =
             sectionRow.querySelector(".sec-letter");
-
 
 
           if (letterCell) {
@@ -497,121 +572,107 @@ currentSectionWeight += weight;
 
           }
 
-
-
         });
-
 
     }
 
 
-
-
     function calculateTotals() {
 
-
       let grandTotalWeight = 0;
-
 
 
       let sectionData = {};
 
 
-
       document.querySelectorAll(".quotation-item-row")
         .forEach(row => {
-
 
           let headingId = row.dataset.headingId;
 
           let weight = Number(row.dataset.weight || 0);
 
+          let rmtQty = Number(row.dataset.rmtQty || 0);
 
 
-          grandTotalWeight += weight;
+          /*
+           * RMT available -> use RMT
+           * RMT not available -> use weight
+           */
+          let sectionQty =
+            rmtQty > 0 ? rmtQty : weight;
 
+
+          grandTotalWeight += sectionQty;
 
 
           if (!sectionData[headingId]) {
 
             sectionData[headingId] = {
+
               weight: 0,
+
               count: 0
+
             };
 
           }
 
 
-
-          sectionData[headingId].weight += weight;
+          sectionData[headingId].weight += sectionQty;
 
           sectionData[headingId].count++;
 
 
-
         });
-
-
 
 
       document.querySelectorAll(".section-row")
         .forEach(sectionRow => {
 
+          let headingId =
+            sectionRow.dataset.headingId;
 
-          let headingId = sectionRow.dataset.headingId;
 
-
-          let exists = sectionData[headingId];
-
+          let exists =
+            sectionData[headingId];
 
 
           if (!exists || exists.count === 0) {
 
-
             sectionRow.style.display = "none";
-
 
           } else {
 
-
             sectionRow.style.display = "";
-
 
           }
 
-
         });
-
-
 
 
       document.querySelectorAll(".sub-row")
         .forEach(subRow => {
 
-
-          let headingId = subRow.dataset.headingId;
+          let headingId =
+            subRow.dataset.headingId;
 
 
           let weightCell =
             subRow.querySelector(".section-weight");
 
 
-
-          let exists = sectionData[headingId];
-
+          let exists =
+            sectionData[headingId];
 
 
           if (!exists || exists.count === 0) {
 
-
             subRow.style.display = "none";
-
 
           } else {
 
-
             subRow.style.display = "";
-
 
 
             if (weightCell) {
@@ -621,23 +682,16 @@ currentSectionWeight += weight;
 
             }
 
-
           }
 
-
         });
-
-
 
 
       relabelSections();
 
 
-
-
       let totalElement =
         document.querySelector("#grandTotalWeight");
-
 
 
       if (totalElement) {
@@ -648,19 +702,14 @@ currentSectionWeight += weight;
       }
 
 
-
     }
-
-
 
 
     document.addEventListener("click", function(e) {
 
 
-
       let button =
         e.target.closest(".remove-item");
-
 
 
       if (!button) {
@@ -668,25 +717,18 @@ currentSectionWeight += weight;
       }
 
 
-
-
       if (!confirm("Remove this item?")) {
         return;
       }
-
-
 
 
       let row =
         button.closest(".quotation-item-row");
 
 
-
       if (row) {
 
-
         row.remove();
-
 
 
         renumberRows();
@@ -694,19 +736,15 @@ currentSectionWeight += weight;
 
         calculateTotals();
 
-
       }
-
 
 
     });
 
 
-
     renumberRows();
 
     calculateTotals();
-
 
 
   });

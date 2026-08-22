@@ -2,11 +2,13 @@ const {
     LedgerGroup,
     Ledger,
     PurchaseOrder,
+    Sequelize,
 } = require("../../../models");
 
 const VoucherNumberUtil = require("../../../utils/VoucherNumberUtil");
 
 class PurchaseInvoiceService {
+
     static async PurchaseInvoice(voucherType) {
         const nextVoucherNumber =
             VoucherNumberUtil.generate(voucherType);

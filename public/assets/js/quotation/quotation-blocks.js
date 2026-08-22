@@ -134,36 +134,54 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!blockEl) return;
 
 
-
         // Add row
         if (e.target.matches(".add-row-btn")) {
-
 
             const rowsContainer =
                 blockEl.querySelector(".rows-container");
 
-
-            const previousRow =
-                rowsContainer.lastElementChild;
-
-
-            const newRow =
-                createRow(blockEl);
-
-
-            rowsContainer.appendChild(newRow);
-
-
-            await copyPreviousRow(
-                previousRow,
-                newRow
+            let rowCount = prompt(
+                "How many rows do you want to add?"
             );
 
+            // User clicked Cancel
+            if (rowCount === null) {
+                return;
+            }
 
+            rowCount = Number(rowCount);
+
+            // Validate input
+            if (
+                !Number.isInteger(rowCount) ||
+                rowCount < 1 ||
+                rowCount > 50
+            ) {
+                alert("Please enter a valid number between 1 and 50.");
+                return;
+            }
+
+            // Add requested number of rows
+            for (let i = 0; i < rowCount; i++) {
+
+                const previousRow =
+                    rowsContainer.lastElementChild;
+
+                const newRow =
+                    createRow(blockEl);
+
+                rowsContainer.appendChild(newRow);
+
+                await copyPreviousRow(
+                    previousRow,
+                    newRow
+                );
+                updateQuantityFields(newRow);
+            }
+
+            // Sync heading and unit
             syncBlockData(blockEl);
-
         }
-
 
 
         // Remove row
@@ -230,9 +248,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-    // Initial block
-    container.appendChild(
-        createBlock()
-    );
+    if (document.getElementById("quoatationCreateForm")) {
+        container.appendChild(
+            createBlock()
+        );
+    }
 
 });

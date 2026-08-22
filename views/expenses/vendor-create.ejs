@@ -4,8 +4,10 @@
 
 <head>
   <meta charset="utf-8" />
-      <title><%= locals.clientConfig?.favicon_title || "ERP" %></title>
-<link rel="shortcut icon" href="<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <title>
+    <%= locals.clientConfig?.favicon_title || "ERP" %>
+  </title>
+  <link rel="shortcut icon" href="<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
   <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
@@ -45,6 +47,7 @@
 
           <div class="text-end">
             <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="/expenses">Dashboard</a></li>
               <li class="breadcrumb-item"><a href="/expenses">Expenses</a></li>
               <li class="breadcrumb-item active">Vendors</li>
             </ol>
@@ -59,51 +62,19 @@
               <div class="card-header border-light justify-content-between">
                 <div class="d-flex gap-2">
                   <div class="app-search">
-                    <input data-table-search type="search" class="form-control" placeholder="Search gift card..." />
+                    <input data-table-search type="search" class="form-control" placeholder="Search vendors..." />
                     <i class="ti ti-search app-search-icon text-muted"></i>
                   </div>
                   <button data-table-delete-selected class="btn btn-danger d-none">Delete</button>
                 </div>
 
                 <div class="d-flex align-items-center gap-2 flex-wrap">
-                  <span class="me-2 fw-semibold">Filter By:</span>
 
-                  <!-- Status Filter -->
-                  <div class="app-search">
-                    <select data-table-filter="gift-status" class="form-select form-control my-1 my-md-0">
-                      <option value="All">Status</option>
-                      <option value="Active">Active</option>
-                      <option value="Redeemed">Redeemed</option>
-                      <option value="Expired">Expired</option>
-                      <option value="Pending">Pending</option>
-                    </select>
-                    <i class="ti ti-activity app-search-icon text-muted"></i>
-                  </div>
-
-                  <!-- Type Filter -->
-                  <div class="app-search">
-                    <select data-table-filter="gift-type" class="form-select form-control my-1 my-md-0">
-                      <option value="All">Type</option>
-                      <option value="Digital">Digital</option>
-                      <option value="Physical">Physical</option>
-                    </select>
-                    <i class="ti ti-gift app-search-icon text-muted"></i>
-                  </div>
-
-                  <!-- Records Per Page -->
-                  <div>
-                    <select data-table-set-rows-per-page class="form-select form-control my-1 my-md-0">
-                      <option value="5">5</option>
-                      <option value="10" selected>10</option>
-                      <option value="15">15</option>
-                      <option value="20">20</option>
-                    </select>
-                  </div>
                 </div>
 
-                <div class="d-flex gap-1">
-                  <a href="#" class="btn btn-primary ms-1" data-bs-toggle="modal" data-bs-target="#addGiftCardModal"> <i class="ti ti-plus fs-sm me-2"></i> Add</a>
-                </div>
+                <button type="button" class="btn btn-primary ms-1" data-bs-toggle="modal" data-bs-target="#addvendors">
+                  <i class="ti ti-plus fs-sm me-2"></i> Add
+                </button>
               </div>
 
               <!-- Table -->
@@ -114,9 +85,9 @@
                   <thead class="bg-light align-middle bg-opacity-25 thead-sm">
                     <tr class="text-uppercase fs-xxs">
                       <th class="ps-3" style="width: 1%">
-                        <input data-table-select-all class="form-check-input form-check-input-light fs-14 mt-0" type="checkbox" />
+                        <!-- <input data-table-select-all class="form-check-input form-check-input-light fs-14 mt-0" type="checkbox" /> -->
                       </th>
-
+                      <th data-table-sort>Sr.No</th>
                       <th data-table-sort>Vendor Name</th>
                       <th data-table-sort>Email</th>
                       <th data-table-sort>Phone</th>
@@ -128,51 +99,65 @@
                     </tr>
                   </thead>
 
-                  <tbody>
-                    <!-- Row 1 -->
+                  <tbody id="vendorTableBody">
+
+                    <% vendors.forEach((vendor, index)=> { %>
                     <tr>
-                      <td class="ps-3">
-                        <input class="form-check-input form-check-input-light fs-14 mt-0" type="checkbox" />
+                      <td class="ps-3"></td>
+
+                      <td>
+                        <%= index + 1 %>
                       </td>
 
                       <td>
-                        <h5 class="fs-sm mb-0">
-                          <a href="#" class="link-reset">Sigma Technologies</a>
-                        </h5>
+                        <%= vendor.vendor_name %>
                       </td>
 
                       <td>
-                        contact@sigmatech.com
+                        <%= vendor.email || "-" %>
                       </td>
 
-                      <td>+91 9876543210</td>
-
-                      <td>27AAECS1234F1ZV</td>
+                      <td>
+                        <%= vendor.phone || "-" %>
+                      </td>
 
                       <td>
-                        <span class="badge badge-label fs-xs badge-soft-primary">Software</span>
+                        <%= vendor.gst_number || "-" %>
+                      </td>
+
+                      <td>
+                        <span class="badge badge-label fs-xs badge-soft-primary">
+                          <%= vendor.vendor_type || "-" %>
+                        </span>
                       </td>
 
                       <td class="text-success fw-semibold">
-                        <i class="ti ti-circle-filled fs-sm"></i> Active
+                        <i class="ti ti-circle-filled fs-sm"></i>
+                        <%= vendor.status==="active" ? "Active" : "Inactive" %>
                       </td>
 
-                      <td>12 Apr 2025</td>
+                      <td>
+                        <%= new Date(vendor.created_at).toLocaleDateString("en-GB") %>
+                      </td>
 
                       <td>
                         <div class="d-flex justify-content-center gap-1">
                           <a href="#" class="btn btn-default btn-icon btn-sm">
                             <i class="ti ti-eye fs-lg"></i>
                           </a>
+
                           <a href="#" class="btn btn-default btn-icon btn-sm">
                             <i class="ti ti-edit fs-lg"></i>
                           </a>
-                          <a href="#" data-table-delete-row class="btn btn-default btn-icon btn-sm">
+
+                          <a href="#" class="btn btn-default btn-icon btn-sm">
                             <i class="ti ti-trash fs-lg"></i>
                           </a>
                         </div>
                       </td>
                     </tr>
+                    <% }) %>
+
                   </tbody>
                 </table>
 
@@ -182,7 +167,7 @@
               <!-- Footer -->
               <div class="card-footer border-0">
                 <div class="d-flex justify-content-between align-items-center">
-                  <div data-table-pagination-info="giftcards"></div>
+                  <div data-table-pagination-info="vendors"></div>
                   <div data-table-pagination></div>
                 </div>
               </div>
@@ -192,12 +177,13 @@
           <!-- /.col -->
         </div>
 
-        <div class="modal fade" id="addGiftCardModal" tabindex="-1" aria-labelledby="addGiftCardModalLabel" aria-hidden="true">
+        <div class="modal fade" id="addvendors" tabindex="-1" aria-labelledby="addvendors" aria-hidden="true">
           <div class="modal-dialog modal-lg modal-dialog-centered">
             <div class="modal-content border-0 shadow">
               <!-- Modal Header -->
               <div class="modal-header bg-light">
-                <h5 class="modal-title fw-semibold" id="addGiftCardModalLabel"><i class="ti ti-gift me-2 text-primary"></i> Add New Gift Card</h5>
+                <h5 class="modal-title fw-semibold" id="addvendors"><i class="ti ti-vendor me-2 text-primary"></i>
+                  Add New vendor</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
               </div>
 

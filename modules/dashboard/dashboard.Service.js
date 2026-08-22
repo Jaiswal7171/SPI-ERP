@@ -15,13 +15,437 @@ const {
   processingCount,
   completedCount,
   cancelledCount,
-  latestProductions
+  latestProductions,
+  ProductRate,
+  Product,
+  PurchaseInvoice,
+  Ledger,
+  PurchaseOrder,
+  BankTransactionDetail,
+  Sequelize
 
 
 } = require("../../models");
 
 
 class DashboardService {
+
+
+
+
+
+  static async accountDashboard() {
+    const invoices = await Invoice.findAll({
+      include: [
+        {
+          model: Lead,
+          as: "lead",
+          required: false,
+          attributes: [
+            "id",
+            "lead_name",
+            "contact_person_name",
+          ],
+        },
+      ],
+      order: [["created_at", "DESC"]],
+    });
+
+    const invoiceIds = invoices.map((invoice) => invoice.id);
+
+    const payments = invoiceIds.length
+      ? await BankTransactionDetail.findAll({
+        attributes: [
+          "sales_invoice_id",
+          [
+            Sequelize.fn("SUM", Sequelize.col("amount")),
+            "paid_amount",
+          ],
+        ],
+        where: {
+          sales_invoice_id: {
+            [Op.in]: invoiceIds,
+          },
+          transaction_type: "BANK_RECEIPT",
+          reconciliation_status: {
+            [Op.ne]: "CANCELLED",
+          },
+        },
+        group: ["sales_invoice_id"],
+        raw: true,
+      })
+      : [];
+
+    const paidMap = new Map(
+      payments.map((payment) => [
+        String(payment.sales_invoice_id),
+        Number(payment.paid_amount || 0),
+      ])
+    );
+
+    const invoiceData = invoices.map((invoice) => {
+      const invoiceAmount = Number(
+        invoice.grand_total_amount || 0
+      );
+
+      const paidAmount =
+        paidMap.get(String(invoice.id)) || 0;
+
+      const outstandingAmount = Math.max(
+        invoiceAmount - paidAmount,
+        0
+      );
+
+      return {
+        ...invoice.toJSON(),
+
+        invoiceAmount,
+        paidAmount,
+        outstandingAmount,
+      };
+    });
+
+    return {
+      invoices: invoiceData,
+    };
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  static async salesDashboard(loginUserId) {
+    const currentYear = new Date().getFullYear();
+    const startOfYear = new Date(currentYear, 0, 1);
+    const endOfYear = new Date(currentYear, 11, 31, 23, 59, 59, 999);
+
+    const leadFilter = {
+      added_by: loginUserId,
+    };
+
+    const dateFilter = {
+      created_at: {
+        [Op.between]: [startOfYear, endOfYear],
+      },
+    };
+
+    const followUpInclude = [
+      {
+        model: Lead,
+        as: "lead",
+        required: true,
+        where: leadFilter,
+        attributes: [],
+      },
+    ];
+
+    const [
+      latestLeads,
+      latestFollowUps,
+      leadCount,
+      followUpCount,
+      completedFollowups,
+      canceledFollowups,
+      convertedLead,
+      // For rate 
+      getProducts,
+    ] = await Promise.all([
+
+      Lead.findAll({
+        where: {
+          ...leadFilter,
+          ...dateFilter,
+        },
+        attributes: [
+          "id",
+          "uuid",
+          "lead_name",
+          "contact_person_name",
+          "lead_status",
+          "industry",
+          "created_at",
+        ],
+        order: [["created_at", "DESC"]],
+        limit: 15,
+      }),
+
+      LeadFollowUp.findAll({
+        where: dateFilter,
+        include: [
+          {
+            model: Lead,
+            as: "lead",
+            required: true,
+            where: leadFilter,
+            attributes: [
+              "id",
+              "uuid",
+              "lead_name",
+              "contact_person_name",
+              "lead_status",
+            ],
+          },
+        ],
+        attributes: [
+          "id",
+          "uuid",
+          "status",
+          "followup_date",
+          "remarks",
+          "created_at",
+        ],
+        order: [["created_at", "DESC"]],
+        limit: 15,
+      }),
+
+      // Total Leads
+      Lead.count({
+        where: {
+          ...leadFilter,
+          ...dateFilter,
+        },
+      }),
+
+      // Total Follow-ups
+      LeadFollowUp.count({
+        include: followUpInclude,
+        where: dateFilter,
+      }),
+
+      // Completed Follow-ups
+      LeadFollowUp.count({
+        include: followUpInclude,
+        where: {
+          ...dateFilter,
+          status: "completed",
+        },
+      }),
+
+      // Canceled Follow-ups
+      LeadFollowUp.count({
+        include: followUpInclude,
+        where: {
+          ...dateFilter,
+          status: "canceled",
+        },
+      }),
+
+      // Converted Leads
+      LeadFollowUp.count({
+        include: followUpInclude,
+        where: {
+          ...dateFilter,
+          status: "converted_to_client",
+        },
+      }),
+
+
+
+      ProductRate.findAll({
+        attributes: ["product_id"],
+
+        include: [
+          {
+            model: Product,
+            as: "product",
+
+            attributes: [
+              "id",
+              "product_name",
+            ],
+
+            required: true,
+          },
+        ],
+
+        order: [["product_id", "ASC"]],
+        group: [
+          "ProductRate.product_id",
+          "product.id",
+          "product.product_name",
+        ],
+      }),
+    ]);
+
+
+    return {
+      latestLeads,
+      latestFollowUps,
+      leadCount,
+      followUpCount,
+      completedFollowups,
+      canceledFollowups,
+      convertedLead,
+
+      // for rates
+      getProducts
+    };
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+  static async getProductRates(req, res) {
+    try {
+      const { productId } = req.params;
+
+
+      if (!productId || !/^\d+$/.test(productId)) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid product ID.",
+        });
+      }
+
+      const productRates = await ProductRate.findAll({
+        where: {
+          product_id: productId,
+        },
+
+        attributes: [
+          "id",
+          "uuid",
+          "product_id",
+          "material_name",
+          "unit",
+          "rate",
+          "summary",
+        ],
+
+        include: [
+          {
+            model: Product,
+            as: "product",
+
+            attributes: [
+              "id",
+              "product_name",
+            ],
+
+            required: true,
+          },
+        ],
+
+        order: [
+          ["id", "ASC"],
+        ],
+      });
+
+      return res.status(200).json({
+        success: true,
+        data: productRates,
+      });
+
+    } catch (error) {
+      console.error(
+        "getProductRates error:",
+        error
+      );
+
+      return res.status(500).json({
+        success: false,
+        message: "Unable to fetch product rates.",
+      });
+    }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -124,184 +548,6 @@ class DashboardService {
       throw error;
     }
   }
-
-
-
-
-
-
-
-
-  static async salesDashboard(loginUserId) {
-    const currentYear = new Date().getFullYear();
-
-    const startOfYear = new Date(currentYear, 0, 1);
-    const endOfYear = new Date(currentYear, 11, 31, 23, 59, 59, 999);
-
-    const leadFilter = {
-      added_by: loginUserId,
-    };
-
-    const dateFilter = {
-      created_at: {
-        [Op.between]: [startOfYear, endOfYear],
-      },
-    };
-
-    const followUpInclude = [
-      {
-        model: Lead,
-        as: "lead",
-        required: true,
-        where: leadFilter,
-        attributes: [],
-      },
-    ];
-
-    const [
-      latestLeads,
-      latestFollowUps,
-      leadCount,
-      followUpCount,
-      completedFollowups,
-      canceledFollowups,
-      convertedLead,
-    ] = await Promise.all([
-
-      // Recent Leads
-      Lead.findAll({
-        where: {
-          ...leadFilter,
-          ...dateFilter,
-        },
-        attributes: [
-          "id",
-          "uuid",
-          "lead_name",
-          "contact_person_name",
-          "lead_status",
-          "industry",
-          "created_at",
-        ],
-        order: [["created_at", "DESC"]],
-        limit: 15,
-      }),
-
-      // Recent Follow-ups
-      LeadFollowUp.findAll({
-        where: dateFilter,
-        include: [
-          {
-            model: Lead,
-            as: "lead",
-            required: true,
-            where: leadFilter,
-            attributes: [
-              "id",
-              "uuid",
-              "lead_name",
-              "contact_person_name",
-              "lead_status",
-            ],
-          },
-        ],
-        attributes: [
-          "id",
-          "uuid",
-          "status",
-          "followup_date",
-
-          "remarks",
-          "created_at",
-        ],
-        order: [["created_at", "DESC"]],
-        limit: 15,
-      }),
-
-      // Total Leads
-      Lead.count({
-        where: {
-          ...leadFilter,
-          ...dateFilter,
-        },
-      }),
-
-      // Total Follow-ups
-      LeadFollowUp.count({
-        include: followUpInclude,
-        where: dateFilter,
-      }),
-
-      // Completed Follow-ups
-      LeadFollowUp.count({
-        include: followUpInclude,
-        where: {
-          ...dateFilter,
-          status: "completed",
-        },
-      }),
-
-      // Cancelled Follow-ups
-      LeadFollowUp.count({
-        include: followUpInclude,
-        where: {
-          ...dateFilter,
-          status: "canceled",
-        },
-      }),
-
-      // Converted Leads
-      LeadFollowUp.count({
-        include: followUpInclude,
-        where: {
-          ...dateFilter,
-          status: "converted_to_client",
-        },
-      }),
-    ]);
-
-    return {
-      latestLeads,
-      latestFollowUps,
-      leadCount,
-      followUpCount,
-      completedFollowups,
-      canceledFollowups,
-      convertedLead,
-    };
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

@@ -54,6 +54,7 @@ class DeliveryChallanController {
     try {
 
       const staffId = req.user.id;
+      console.log(req.body)
 
 
 

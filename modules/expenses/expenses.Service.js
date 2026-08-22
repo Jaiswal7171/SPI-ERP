@@ -1,25 +1,38 @@
-const { sequelize, Expense, Vendor, ExpenseCategory ,Department } = require("../../models");
+const { sequelize, Expense, ExpenseCategory, Department } = require("../../models");
 const ApiError = require("../../utils/ApiError");
 const HTTP_STATUS = require("../../constants/httpStatus");
 
 class ExpenseService {
+
   static async getExpensesPage() {
-    const [departments, categories, vendors] = await Promise.all([
-      Department.findAll({ raw: true }),
-      ExpenseCategory.findAll({ raw: true }),
-      Vendor.findAll({ raw: true }),
+    const [expenses, categories] = await Promise.all([
+      Expense.findAll({
+        include: [
+         
+          {
+            model: ExpenseCategory,
+            as: "category",
+            attributes: ["id", "category_name"],
+          },
+        ],
+        order: [["created_at", "DESC"]],
+      }),
+
+
+
+      ExpenseCategory.findAll({
+        attributes: ["id", "category_name"],
+        raw: true,
+      }),
     ]);
 
     return {
       title: "Expenses",
-      departments,
+      expenses,
       categories,
-      vendors,
     };
   }
 
-
-  
   static async createExpenseCategory(payload) {
     const transaction = await sequelize.transaction();
 
@@ -56,81 +69,8 @@ class ExpenseService {
     }
   }
 
-  // =========================
-  // VENDOR
-  // =========================
-
-  static async addVendorPage() {
-    return {
-      title: "VendorPage",
-    };
-  }
 
 
-static async createVendor(payload) {
-  const transaction = await sequelize.transaction();
-
-  try {
-    const { 
-      vendor_name, 
-      vendor_type, 
-      email, 
-      phone, 
-      gst_number, 
-      address, 
-      status 
-    } = payload;
-
-    // 1. Check if vendor name already exists
-    const nameExists = await Vendor.findOne({
-      where: { vendor_name },
-      transaction,
-    });
-
-    if (nameExists) {
-      throw new ApiError(HTTP_STATUS.BAD_REQUEST, "A vendor with this name already exists");
-    }
-
-    // 2. Check if GST number already exists (only if provided)
-    if (gst_number) {
-      const gstExists = await Vendor.findOne({
-        where: { gst_number },
-        transaction,
-      });
-
-      if (gstExists) {
-        throw new ApiError(HTTP_STATUS.BAD_REQUEST, "A vendor with this GST number already exists");
-      }
-    }
-
-    // 3. Create the vendor records (Sequelize setters automatically handle trimming/normalization)
-    const vendor = await Vendor.create(
-      {
-        vendor_name,
-        vendor_type,
-        email,
-        phone,
-        gst_number,
-        address,
-        status,
-      },
-      { transaction },
-    );
-
-    await transaction.commit();
-    return vendor;
-  } catch (error) {
-    await transaction.rollback();
-    throw error;
-  }
-}
-
-
-
-
-  // =========================
-  // EXPENSE
-  // =========================
   static async createExpense(payload) {
     const transaction = await sequelize.transaction();
 
@@ -140,9 +80,8 @@ static async createVendor(payload) {
         amount,
         expense_date,
         description,
-        department_id,
         expense_category_id,
-        vendor_id,
+
       } = payload;
 
       if (!title || !amount || !expense_date) {
@@ -155,9 +94,8 @@ static async createVendor(payload) {
           amount,
           expense_date,
           description: description || null,
-          department_id: department_id || null,
           expense_category_id: expense_category_id || null,
-          vendor_id: vendor_id || null,
+
         },
         { transaction },
       );
@@ -191,7 +129,7 @@ static async createVendor(payload) {
         next_run_date: payload.start_date,
         department_id: payload.department_id || null,
         expense_category_id: payload.expense_category_id || null,
-        vendor_id: payload.vendor_id || null,
+
         auto_create: true,
         status: "active",
       },

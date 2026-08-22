@@ -64,7 +64,7 @@ module.exports = (sequelize) => {
 
       thickness_id: {
         type: DataTypes.BIGINT.UNSIGNED,
-        allowNull: false,
+        allowNull: true,
       },
       constant_value: {
         type: DataTypes.DECIMAL(18, 6),

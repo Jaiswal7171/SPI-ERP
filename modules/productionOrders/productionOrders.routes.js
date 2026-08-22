@@ -44,4 +44,13 @@ router.get(
 );
 
 
+router.get(
+    "/deduct/:id/:uuid",
+    authMiddleware,
+    permissionMiddleware("PRODUCTIONORDER_SWITCH"),
+    ProductionOrdersController.deduct
+);
+
+
+
 module.exports = router;

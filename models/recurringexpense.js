@@ -15,11 +15,6 @@ module.exports = (sequelize, DataTypes) => {
         as: "category",
       });
 
-      RecurringExpense.belongsTo(models.Vendor, {
-        foreignKey: "vendor_id",
-        as: "vendor",
-      });
-
       RecurringExpense.hasMany(models.Expense, {
         foreignKey: "recurring_expense_id",
         as: "expenses",
@@ -133,10 +128,7 @@ module.exports = (sequelize, DataTypes) => {
         allowNull: true,
       },
 
-      vendor_id: {
-        type: DataTypes.BIGINT.UNSIGNED,
-        allowNull: true,
-      },
+
     },
     {
       sequelize,
@@ -179,10 +171,7 @@ module.exports = (sequelize, DataTypes) => {
           name: "idx_recurring_expenses_expense_category_id",
           fields: ["expense_category_id"],
         },
-        {
-          name: "idx_recurring_expenses_vendor_id",
-          fields: ["vendor_id"],
-        },
+
       ],
     },
   );

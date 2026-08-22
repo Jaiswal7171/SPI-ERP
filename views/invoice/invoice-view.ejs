@@ -285,7 +285,6 @@
                     </div>
 
 
-
                     <div class="tbl-wrap table-responsive mb-3">
                       <table class="table table-bordered inv-table">
                         <thead>
@@ -301,82 +300,122 @@
                         </thead>
 
                         <tbody>
-
-                          <% invoice.items.forEach((item, index) => { %>
+                          <% invoice.categorySummary.forEach((category, categoryIndex) => { %>
 
                           <tr>
                             <td class="text-center">
-                              <%= index + 1 %>
+                              <%= categoryIndex + 1 %>
                             </td>
 
                             <td class="text-start">
-                              <%= item?.quotationItemHeading?.quotation_heading
-                        ? capitalize(String(item.quotationItemHeading.quotation_heading))
-                        : "-" %>
+                              <%= category.name ? capitalize(category.name) : "-" %>
                             </td>
 
                             <td class="text-center">
-                              <%= item.quotationItemHeading?.hsn_sac_code || "-" %>
+                              <%= category.hsn_sac_code || "-" %>
                             </td>
 
                             <td class="text-end">
-                              <%= NumberHelper.quantity(item.total_qty || 0) %>
-                              <b><%= item.quotation_item_unit || "-" %></b>
+                              <% if (Number(category.rmt_qty || 0) > 0) { %>
+                              <%= NumberHelper.quantity(category.rmt_qty) %> RMT
+                              <% } else { %>
+                              <%= NumberHelper.quantity(category.totalQty ?? 0) %>
+                              <% } %>
                             </td>
 
                             <td class="text-end">
-                              <%= NumberHelper.indianNumber(item.rate || 0) %>
+                              <%= NumberHelper.indianNumber(category.rate ?? 0) %>
                             </td>
 
                             <td class="text-center">
-                              <%= item.quotation_item_unit || "-" %>
+                              <%= category.quotation_item_unit || "-" %>
                             </td>
 
                             <td class="text-end">
-                              <%= NumberHelper.indianNumber(item.total_amount || 0) %>
+                              <%= NumberHelper.indianNumber(category.totalAmount ?? 0) %>
+                            </td>
+                          </tr>
+
+                          <% if (category.show_items_in_invoice) { %>
+
+                          <% category.items.forEach((actualItem, itemIndex) => { %>
+
+                          <tr>
+                            <td class="text-center">
+                              <%= categoryIndex + 1 %>.<%= itemIndex + 1 %>
+                            </td>
+
+                            <td class="text-start ps-4">
+                              <%= actualItem.product_name || "-" %>
+
+                              <% if (actualItem.color_name) { %>
+                              <small class="text-muted d-block">
+                                <%= actualItem.color_name %>
+                              </small>
+                              <% } %>
+                            </td>
+
+                            <td class="text-center">
+                              <%= category.hsn_sac_code || "-" %>
+                            </td>
+
+                            <td class="text-end">
+                              <% if (Number(actualItem.rmt_qty || 0) > 0) { %>
+                              <%= NumberHelper.quantity(actualItem.rmt_qty) %> RMT
+                              <% } else { %>
+                              <%= NumberHelper.quantity(actualItem.qty ?? 0) %>
+                              <% } %>
+                            </td>
+
+                            <td class="text-end">
+                              <%= NumberHelper.indianNumber(actualItem.rate ?? 0) %>
+                            </td>
+
+                            <td class="text-center">
+                              <%= actualItem.quotation_item_unit || "-" %>
+                            </td>
+
+                            <td class="text-end">
+                              <%= NumberHelper.indianNumber(actualItem.amount ?? 0) %>
                             </td>
                           </tr>
 
                           <% }) %>
 
-                          <!-- Goods Total -->
+                          <% } %>
+
+                          <% }) %>
+
                           <tr class="fw-bold" style="background:#f5f5f5;">
                             <td colspan="6" class="text-end">
                               Total
                             </td>
                             <td class="text-end">
-                              <%= NumberHelper.indianNumber(invoice.total_amount || 0) %>
+                              <%= NumberHelper.indianNumber(invoice.total_amount ?? 0) %>
                             </td>
                           </tr>
 
-                          <!-- Transportation -->
                           <tr>
                             <td colspan="5" class="text-end">
                               Transportation Charges
                             </td>
-
                             <td class="text-center">
                               996511
                             </td>
-
                             <td class="text-end">
-                              <%= NumberHelper.indianNumber(invoice.transport_charges || 0) %>
+                              <%= NumberHelper.indianNumber(invoice.transport_charges ?? 0) %>
                             </td>
                           </tr>
 
-                          <% if(invoice.gst_mode === "intra"){ %>
+                          <% if (invoice.gst_mode === "intra") { %>
 
                           <tr>
                             <td colspan="5" class="text-end">
                               Output CGST @ 9%
                             </td>
-
-                            <td class="text-center">
-                              9%
-                            </td>
-
+                            <td class="text-center">9%</td>
                             <td class="text-end">
-                              <%= NumberHelper.indianNumber(invoice.items[0]?.cgst_total_amount || 0) %>
+                              <%= invoice.cgst_total_amount %>
                             </td>
                           </tr>
 
@@ -384,40 +423,30 @@
                             <td colspan="5" class="text-end">
                               Output SGST @ 9%
                             </td>
-
-                            <td class="text-center">
-                              9%
-                            </td>
-
+                            <td class="text-center">9%</td>
                             <td class="text-end">
-                              <%= NumberHelper.indianNumber(invoice.items[0]?.sgst_total_amount || 0) %>
+                              <%= invoice.sgst_total_amount %>
                             </td>
                           </tr>
 
-                          <% } else if(invoice.gst_mode === "inter"){ %>
+                          <% } else if (invoice.gst_mode === "inter") { %>
 
                           <tr>
                             <td colspan="5" class="text-end">
                               Output IGST @ 18%
                             </td>
-
-                            <td class="text-center">
-                              18%
-                            </td>
-
+                            <td class="text-center">18%</td>
                             <td class="text-end">
-                              <%= NumberHelper.indianNumber(invoice.items[0]?.igst_total_amount || 0) %>
+                              <%= invoice.igst_total_amount %>
                             </td>
                           </tr>
 
                           <% } %>
 
-                          <!-- Grand Total -->
                           <tr class="fw-bold" style="background:#e9ecef;">
                             <td colspan="6" class="text-end">
                               Grand Total
                             </td>
-
                             <td class="text-end">
                               <%= NumberHelper.indianCurrency(invoice.grand_total_amount) %>
                             </td>

@@ -46,6 +46,17 @@ module.exports = (sequelize) => {
                 onDelete: "CASCADE",
                 onUpdate: "CASCADE",
             });
+
+
+            DeliveryChallanItem.hasMany(models.InvoiceItem, {
+                foreignKey: "delivery_challan_item_id",
+                as: "invoiceItems",
+                onDelete: "RESTRICT",
+                onUpdate: "CASCADE",
+            });
+
+
+
         }
     }
 
@@ -161,6 +172,12 @@ module.exports = (sequelize) => {
                 allowNull: false,
                 defaultValue: 1,
             },
+            rmt_qty: {
+                type: DataTypes.DECIMAL(10, 2),
+                allowNull: true,
+                defaultValue: null,
+            },
+
 
             rate: {
                 type: DataTypes.DECIMAL(12, 2),

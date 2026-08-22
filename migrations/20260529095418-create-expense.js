@@ -10,7 +10,6 @@ module.exports = {
         allowNull: false,
       },
 
-      // CHANGE: Added UUID
       uuid: {
         type: Sequelize.UUID,
         defaultValue: Sequelize.UUIDV4,
@@ -38,16 +37,6 @@ module.exports = {
         allowNull: true,
       },
 
-      department_id: {
-        type: Sequelize.BIGINT.UNSIGNED,
-        allowNull: true,
-        references: {
-          model: "departments",
-          key: "id",
-        },
-        onUpdate: "CASCADE",
-        onDelete: "SET NULL",
-      },
 
       expense_category_id: {
         type: Sequelize.BIGINT.UNSIGNED,
@@ -60,27 +49,6 @@ module.exports = {
         onDelete: "SET NULL",
       },
 
-      vendor_id: {
-        type: Sequelize.BIGINT.UNSIGNED,
-        allowNull: true,
-        references: {
-          model: "vendors",
-          key: "id",
-        },
-        onUpdate: "CASCADE",
-        onDelete: "SET NULL",
-      },
-
-      recurring_expense_id: {
-        type: Sequelize.BIGINT.UNSIGNED,
-        allowNull: true,
-        references: {
-          model: "recurring_expenses",
-          key: "id",
-        },
-        onUpdate: "CASCADE",
-        onDelete: "SET NULL",
-      },
 
       created_at: {
         type: Sequelize.DATE,
@@ -91,9 +59,9 @@ module.exports = {
       updated_at: {
         type: Sequelize.DATE,
         allowNull: false,
-
-        // CHANGE: Removed MySQL-specific ON UPDATE syntax
-        defaultValue: Sequelize.literal("CURRENT_TIMESTAMP"),
+        defaultValue: Sequelize.literal(
+          "CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP"
+        ),
       },
 
       deleted_at: {
@@ -102,60 +70,16 @@ module.exports = {
       },
     });
 
-    await queryInterface.addIndex(
-      "expenses",
-      ["uuid"],
-      {
-        // CHANGE: explicit index name
-        name: "idx_expenses_uuid",
-        unique: true,
-      },
-    );
 
-    await queryInterface.addIndex(
-      "expenses",
-      ["department_id"],
-      {
-        // CHANGE: explicit index name
-        name: "idx_expenses_department_id",
-      },
-    );
+    await queryInterface.addIndex("expenses", ["expense_category_id"], {
+      name: "idx_expenses_expense_category_id",
+    });
 
-    await queryInterface.addIndex(
-      "expenses",
-      ["expense_category_id"],
-      {
-        // CHANGE: explicit index name
-        name: "idx_expenses_expense_category_id",
-      },
-    );
 
-    await queryInterface.addIndex(
-      "expenses",
-      ["vendor_id"],
-      {
-        // CHANGE: explicit index name
-        name: "idx_expenses_vendor_id",
-      },
-    );
 
-    await queryInterface.addIndex(
-      "expenses",
-      ["recurring_expense_id"],
-      {
-        // CHANGE: explicit index name
-        name: "idx_expenses_recurring_expense_id",
-      },
-    );
-
-    await queryInterface.addIndex(
-      "expenses",
-      ["expense_date"],
-      {
-        // CHANGE: explicit index name
-        name: "idx_expenses_expense_date",
-      },
-    );
+    await queryInterface.addIndex("expenses", ["expense_date"], {
+      name: "idx_expenses_expense_date",
+    });
   },
 
   async down(queryInterface) {

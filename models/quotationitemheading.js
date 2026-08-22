@@ -8,15 +8,11 @@ module.exports = (sequelize) => {
       QuotationItemHeading.hasMany(models.QuotationItem, {
         foreignKey: "quotation_item_heading_id",
         as: "quotationItems",
-        onDelete: "CASCADE",
-        onUpdate: "CASCADE",
       });
 
       QuotationItemHeading.hasMany(models.InvoiceItem, {
         foreignKey: "quotation_item_heading_id",
         as: "invoiceItems",
-        onDelete: "CASCADE",
-        onUpdate: "CASCADE",
       });
     }
   }
@@ -33,7 +29,6 @@ module.exports = (sequelize) => {
       uuid: {
         type: DataTypes.UUID,
         allowNull: false,
-        unique: true,
         defaultValue: DataTypes.UUIDV4,
       },
 
@@ -44,20 +39,32 @@ module.exports = (sequelize) => {
 
       hsn_sac_code: {
         type: DataTypes.STRING(20),
-        allowNull: false,
+        allowNull: true,
         comment: "HSN or SAC code",
       },
+
+
+      show_items_in_invoice: {
+        type: DataTypes.BOOLEAN,
+        allowNull: false,
+        defaultValue: false,
+      },
+
 
       status: {
         type: DataTypes.BOOLEAN,
         allowNull: false,
         defaultValue: true,
       },
+
+
+      
     },
     {
       sequelize,
       modelName: "QuotationItemHeading",
       tableName: "quotation_item_headings",
+
       timestamps: true,
       paranoid: true,
       underscored: true,

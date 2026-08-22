@@ -18,22 +18,16 @@ module.exports = (sequelize, DataTypes) => {
         as: "partyAccount",
       });
 
-      // Purchase Ledger
-      PurchaseInvoice.belongsTo(models.Ledger, {
-        foreignKey: "purchase_ledger_id",
-        as: "purchaseLedger",
-      });
-
-      // Voucher
-      PurchaseInvoice.belongsTo(models.Voucher, {
-        foreignKey: "voucher_id",
-        as: "voucher",
-      });
 
       // Invoice Items
       PurchaseInvoice.hasMany(models.PurchaseInvoiceItem, {
         foreignKey: "purchase_invoice_id",
         as: "items",
+      });
+
+      PurchaseInvoice.hasMany(models.BankTransactionDetail, {
+        foreignKey: "purchase_invoice_id",
+        as: "bankTransactions",
       });
     }
   }
@@ -53,11 +47,7 @@ module.exports = (sequelize, DataTypes) => {
         unique: true,
       },
 
-      voucher_id: {
-        type: DataTypes.BIGINT.UNSIGNED,
-        allowNull: false,
-      },
-
+ 
       purchase_order_id: {
         type: DataTypes.BIGINT.UNSIGNED,
         allowNull: false,
@@ -84,10 +74,7 @@ module.exports = (sequelize, DataTypes) => {
         allowNull: false,
       },
 
-      purchase_ledger_id: {
-        type: DataTypes.BIGINT.UNSIGNED,
-        allowNull: false,
-      },
+
 
       invoice_date: {
         type: DataTypes.DATEONLY,
@@ -95,9 +82,9 @@ module.exports = (sequelize, DataTypes) => {
       },
 
       status: {
-        type: DataTypes.ENUM("draft", "posted", "cancelled"),
+        type: DataTypes.ENUM("UNPAID", "PARTIAL", "PAID"),
         allowNull: false,
-        defaultValue: "draft",
+        defaultValue: "UNPAID",
       },
 
       total_qty: {

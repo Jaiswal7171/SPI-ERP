@@ -16,16 +16,7 @@ module.exports = {
         unique: true,
       },
 
-      voucher_id: {
-        type: Sequelize.BIGINT.UNSIGNED,
-        allowNull: false,
-        references: {
-          model: 'vouchers',
-          key: 'id',
-        },
-        onUpdate: 'CASCADE',
-        onDelete: 'RESTRICT',
-      },
+
 
       purchase_order_no: {
         type: Sequelize.STRING,
@@ -43,16 +34,7 @@ module.exports = {
         onDelete: 'RESTRICT',
       },
 
-      purchase_ledger_id: {
-        type: Sequelize.BIGINT.UNSIGNED,
-        allowNull: false,
-        references: {
-          model: 'ledgers',
-          key: 'id',
-        },
-        onUpdate: 'CASCADE',
-        onDelete: 'RESTRICT',
-      },
+
 
       order_date: {
         type: Sequelize.DATEONLY,
@@ -170,13 +152,11 @@ module.exports = {
       },
     });
 
-    // Indexes
-    await queryInterface.addIndex('purchase_orders', ['voucher_id']);
     await queryInterface.addIndex('purchase_orders', ['purchase_order_no'], {
       unique: true,
     });
     await queryInterface.addIndex('purchase_orders', ['party_account_id']);
-    await queryInterface.addIndex('purchase_orders', ['purchase_ledger_id']);
+
     await queryInterface.addIndex('purchase_orders', ['order_date']);
     await queryInterface.addIndex('purchase_orders', ['status']);
   },

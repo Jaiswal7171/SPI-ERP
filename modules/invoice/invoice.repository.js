@@ -2,6 +2,7 @@ const DocumentNumberUtil = require("../../utils/document-number.util");
 const {
     Invoice,
     InvoiceItem,
+    DeliveryChallanItem
 } = require("../../models");
 
 class InvoiceRepository {
@@ -19,16 +20,19 @@ class InvoiceRepository {
         staffId,
         transaction
     ) {
-
+        const invoiceNo =
+            await DocumentNumberUtil.yearMonthNumberGenerate({
+                model: Invoice,
+                fieldName: "invoice_no",
+                prefix: "INV",
+            });
 
         return await Invoice.create(
             {
                 lead_id: deliveryChallan.lead_id,
                 staff_id: staffId,
                 delivery_challan_id: deliveryChallan.id,
-
-                invoice_no: payload.invoice_no,
-
+                invoice_no: invoiceNo,
                 invoice_date: payload.invoice_date || new Date(),
 
                 eway_bill_no: payload.eway_bill_no ?? null,
@@ -60,212 +64,293 @@ class InvoiceRepository {
 
 
 
-
-
-
-
-
-
-
-
-
-
     static async finalizeInvoice(
         invoice,
         payload,
         deliveryChallan,
-        deliveryChallanItems,
         transaction
     ) {
-        const payloadItems = {};
+        const categories = payload.items || [];
 
-        for (const item of (payload.items || [])) {
-            payloadItems[Number(item.quotation_item_heading_id)] = item;
+        if (!invoice) {
+            throw new ApiError(
+                HTTP_STATUS.BAD_REQUEST,
+                "Invoice not found"
+            );
         }
 
-        const summaryMap = {};
+        if (!deliveryChallan) {
+            throw new ApiError(
+                HTTP_STATUS.BAD_REQUEST,
+                "Delivery Challan not found"
+            );
+        }
 
-        for (const item of deliveryChallanItems) {
+        if (!categories.length) {
+            throw new ApiError(
+                HTTP_STATUS.BAD_REQUEST,
+                "Invoice items are required"
+            );
+        }
 
-            const finalItem =
-                payloadItems[Number(item.quotation_item_heading_id)] || {};
+        const payloadItems = [];
 
-            const finalRate = Number(finalItem.rate ?? item.rate ?? 0);
-            const finalWeight = Number(finalItem.weight ?? item.weight ?? 0);
-            const finalQty = Number(finalItem.qty ?? item.qty ?? 0);
+        for (const category of categories) {
+            const products = category.products || [];
 
-            // Amount = Weight × Rate
-            const finalAmount = +(finalWeight * finalRate).toFixed(2);
-
-            const headingId = Number(item.quotation_item_heading_id);
-
-            if (!summaryMap[headingId]) {
-
-                summaryMap[headingId] = {
-
-                    invoice_id: invoice.id,
-                    delivery_challan_id: deliveryChallan.id,
-
-                    quotation_item_heading_id: headingId,
-                    quotation_item_unit: item.quotation_item_unit,
-
-                    total_weight: 0,
-                    total_qty: 0,
-                    total_amount: 0,
-
-                    rate: finalRate,
-
-                    applied_cgst: 0,
-                    cgst_total_amount: 0,
-
-                    applied_sgst: 0,
-                    sgst_total_amount: 0,
-
-                    applied_igst: 0,
-                    igst_total_amount: 0,
-
-                    gst_total_amount: 0,
-                    grand_total_amount: 0,
-
-                    uom_id: item.uom_id,
-                };
+            for (const product of products) {
+                payloadItems.push({
+                    ...product,
+                    quotation_item_heading_id:
+                        Number(category.quotation_item_heading_id),
+                    quotation_item_unit:
+                        category.quotation_item_unit ||
+                        product.quotation_item_unit ||
+                        null,
+                });
             }
-
-            summaryMap[headingId].total_weight += finalWeight;
-            summaryMap[headingId].total_qty += finalQty;
-            summaryMap[headingId].total_amount += finalAmount;
-
-            summaryMap[headingId].rate = finalRate;
         }
 
-        const invoiceItems = Object.values(summaryMap);
+        if (!payloadItems.length) {
+            throw new ApiError(
+                HTTP_STATUS.BAD_REQUEST,
+                "Invoice products are required"
+            );
+        }
 
-        const CGST = Number(process.env.CGST_PERCENTAGE || 9);
-        const SGST = Number(process.env.SGST_PERCENTAGE || 9);
-        const IGST = Number(process.env.APPLIED_GST || 18);
+        const deliveryChallanItems =
+            await DeliveryChallanItem.findAll({
+                where: {
+                    delivery_challan_id: deliveryChallan.id,
+                },
+                transaction,
+            });
 
-        const isInterState = invoice.gst_mode === "inter";
+        if (!deliveryChallanItems.length) {
+            throw new ApiError(
+                HTTP_STATUS.BAD_REQUEST,
+                "Delivery Challan items not found"
+            );
+        }
 
+        const dcItemMap = new Map();
+
+        for (const dcItem of deliveryChallanItems) {
+            dcItemMap.set(Number(dcItem.id), dcItem);
+        }
+
+        const CGST = Number(
+            process.env.CGST_PERCENTAGE || 9
+        );
+
+        const SGST = Number(
+            process.env.SGST_PERCENTAGE || 9
+        );
+
+        const IGST = Number(
+            process.env.APPLIED_GST || 18
+        );
+
+        const isInterState =
+            invoice.gst_mode === "inter";
+
+        const invoiceItems = [];
         let totalAmount = 0;
 
-        // -------------------------------------------------------
-        // Item Level GST (Transport not included here)
-        // -------------------------------------------------------
+        for (const item of payloadItems) {
+            const dcItemId = Number(
+                item.delivery_challan_item_id
+            );
 
-        for (const item of invoiceItems) {
-
-            item.total_amount = +item.total_amount.toFixed(2);
-
-            if (isInterState) {
-
-                item.applied_cgst = 0;
-                item.cgst_total_amount = 0;
-
-                item.applied_sgst = 0;
-                item.sgst_total_amount = 0;
-
-                item.applied_igst = IGST;
-                item.igst_total_amount = +(
-                    item.total_amount * IGST / 100
-                ).toFixed(2);
-
-                item.gst_total_amount = item.igst_total_amount;
-
-            } else {
-
-                item.applied_cgst = CGST;
-                item.cgst_total_amount = +(
-                    item.total_amount * CGST / 100
-                ).toFixed(2);
-
-                item.applied_sgst = SGST;
-                item.sgst_total_amount = +(
-                    item.total_amount * SGST / 100
-                ).toFixed(2);
-
-                item.applied_igst = 0;
-                item.igst_total_amount = 0;
-
-                item.gst_total_amount = +(
-                    item.cgst_total_amount +
-                    item.sgst_total_amount
-                ).toFixed(2);
+            if (!Number.isInteger(dcItemId) || dcItemId <= 0) {
+                throw new ApiError(
+                    HTTP_STATUS.BAD_REQUEST,
+                    "Invalid Delivery Challan item ID"
+                );
             }
 
-            item.grand_total_amount = +(
-                item.total_amount +
-                item.gst_total_amount
-            ).toFixed(2);
+            const dcItem = dcItemMap.get(dcItemId);
 
-            totalAmount += item.total_amount;
+            if (!dcItem) {
+                throw new ApiError(
+                    HTTP_STATUS.BAD_REQUEST,
+                    `Invalid Delivery Challan item: ${dcItemId}`
+                );
+            }
+
+            const weight = Number(item.weight || 0);
+
+            const rmtQty =
+                item.rmt_qty !== null &&
+                    item.rmt_qty !== undefined &&
+                    item.rmt_qty !== ""
+                    ? Number(item.rmt_qty)
+                    : null;
+
+            const qty = Number(item.qty || 0);
+            const rate = Number(item.rate || 0);
+
+            let billableQty = 0;
+
+            if (rmtQty !== null && rmtQty > 0) {
+                billableQty = rmtQty;
+            } else if (weight > 0) {
+                billableQty = weight;
+            } else {
+                billableQty = qty;
+            }
+
+            const amount = Number(
+                (billableQty * rate).toFixed(2)
+            );
+
+            const invoiceItem = {
+                invoice_id: invoice.id,
+                delivery_challan_id: deliveryChallan.id,
+                delivery_challan_item_id: dcItem.id,
+                quotation_item_heading_id:
+                    Number(item.quotation_item_heading_id),
+                quotation_item_unit:
+                    item.quotation_item_unit ||
+                    dcItem.quotation_item_unit ||
+                    "PCS",
+                total_weight: weight,
+                rmt_qty: rmtQty,
+                total_qty: qty,
+                rate: rate,
+                total_amount: amount,
+                applied_cgst: 0,
+                cgst_total_amount: 0,
+                applied_sgst: 0,
+                sgst_total_amount: 0,
+                applied_igst: 0,
+                igst_total_amount: 0,
+                gst_total_amount: 0,
+                grand_total_amount: 0,
+                uom_id: dcItem.uom_id,
+            };
+
+            if (isInterState) {
+                invoiceItem.applied_igst = IGST;
+
+                invoiceItem.igst_total_amount = Number(
+                    (amount * IGST / 100).toFixed(2)
+                );
+
+                invoiceItem.gst_total_amount =
+                    invoiceItem.igst_total_amount;
+            } else {
+                invoiceItem.applied_cgst = CGST;
+                invoiceItem.applied_sgst = SGST;
+
+                invoiceItem.cgst_total_amount = Number(
+                    (amount * CGST / 100).toFixed(2)
+                );
+
+                invoiceItem.sgst_total_amount = Number(
+                    (amount * SGST / 100).toFixed(2)
+                );
+
+                invoiceItem.gst_total_amount = Number(
+                    (
+                        invoiceItem.cgst_total_amount +
+                        invoiceItem.sgst_total_amount
+                    ).toFixed(2)
+                );
+            }
+
+            invoiceItem.grand_total_amount = Number(
+                (
+                    amount +
+                    invoiceItem.gst_total_amount
+                ).toFixed(2)
+            );
+
+            invoiceItems.push(invoiceItem);
+            totalAmount += amount;
         }
 
-        totalAmount = +totalAmount.toFixed(2);
+        totalAmount = Number(
+            totalAmount.toFixed(2)
+        );
 
-        await InvoiceItem.bulkCreate(invoiceItems, {
-            transaction,
-        });
+        await InvoiceItem.bulkCreate(
+            invoiceItems,
+            {
+                transaction,
+            }
+        );
 
-        // -------------------------------------------------------
-        // Invoice Level GST (INCLUDING TRANSPORT CHARGES)
-        // -------------------------------------------------------
+        const transportCharges = Number(
+            invoice.transport_charges || 0
+        );
 
-        const transportCharges = Number(invoice.transport_charges || 0);
-
-        const taxableAmount = +(
-            totalAmount +
-            transportCharges
-        ).toFixed(2);
+        const taxableAmount = Number(
+            (
+                totalAmount +
+                transportCharges
+            ).toFixed(2)
+        );
 
         let cgst = 0;
         let sgst = 0;
         let igst = 0;
 
         if (isInterState) {
-
-            igst = +(
-                taxableAmount * IGST / 100
-            ).toFixed(2);
-
+            igst = Number(
+                (
+                    taxableAmount * IGST / 100
+                ).toFixed(2)
+            );
         } else {
+            cgst = Number(
+                (
+                    taxableAmount * CGST / 100
+                ).toFixed(2)
+            );
 
-            cgst = +(
-                taxableAmount * CGST / 100
-            ).toFixed(2);
-
-            sgst = +(
-                taxableAmount * SGST / 100
-            ).toFixed(2);
+            sgst = Number(
+                (
+                    taxableAmount * SGST / 100
+                ).toFixed(2)
+            );
         }
 
-        const gst = +(
-            cgst +
-            sgst +
-            igst
-        ).toFixed(2);
+        const gst = Number(
+            (
+                cgst +
+                sgst +
+                igst
+            ).toFixed(2)
+        );
 
-        const grand = +(
-            taxableAmount +
-            gst
-        ).toFixed(2);
+        const grand = Number(
+            (
+                taxableAmount +
+                gst
+            ).toFixed(2)
+        );
 
         await invoice.update(
             {
-                applied_cgst: isInterState ? 0 : CGST,
-                cgst_total_amount: cgst,
-
-                applied_sgst: isInterState ? 0 : SGST,
-                sgst_total_amount: sgst,
-
-                applied_igst: isInterState ? IGST : 0,
-                igst_total_amount: igst,
-
-                gst_total_amount: gst,
-
-                // Product total only
-                total_amount: totalAmount,
-
-                grand_total_amount: grand,
+                applied_cgst:
+                    isInterState ? 0 : CGST,
+                cgst_total_amount:
+                    cgst,
+                applied_sgst:
+                    isInterState ? 0 : SGST,
+                sgst_total_amount:
+                    sgst,
+                applied_igst:
+                    isInterState ? IGST : 0,
+                igst_total_amount:
+                    igst,
+                gst_total_amount:
+                    gst,
+                total_amount:
+                    totalAmount,
+                grand_total_amount:
+                    grand,
             },
             {
                 transaction,
@@ -276,23 +361,17 @@ class InvoiceRepository {
             invoice_id: invoice.id,
             invoice_uuid: invoice.uuid,
             invoice_no: invoice.invoice_no,
-
             total_amount: totalAmount,
             transport_charges: transportCharges,
             taxable_amount: taxableAmount,
-
             cgst,
             sgst,
             igst,
             gst,
-
             grand_total: grand,
-
             item_count: invoiceItems.length,
         };
     }
-
-
 }
 
 module.exports = InvoiceRepository;

@@ -79,6 +79,8 @@ class ConfigurationService {
 
 
   static async getFormulaPageData() {
+
+
     const [productThickness, productUom] = await Promise.all([
       ProductThickness.findAll({
         attributes: [
@@ -128,7 +130,6 @@ class ConfigurationService {
 
     const productMap = new Map();
 
-    // Group Thicknesses
     for (const item of productThickness) {
       const productId = item.product_id;
 
@@ -145,7 +146,6 @@ class ConfigurationService {
       productMap.get(productId).thicknesses.push(item.thickness.value);
     }
 
-    // Group UOMs
     for (const item of productUom) {
       const product = productMap.get(item.product_id);
 
@@ -161,8 +161,6 @@ class ConfigurationService {
       products: [...productMap.values()],
     };
   }
-
-
 
 
 
@@ -193,11 +191,23 @@ class ConfigurationService {
 
 
 
-  static async quotationheading(data) {
+  // ========================================================================================== quotationheading ==================================================================================================================
+
+
+  static async saveQuotationItemHeading(data) {
     return await QuotationItemHeading.create({
-      quotation_heading: data.quotation_heading,
+      quotation_heading: data.quotation_heading
+        ? data.quotation_heading.trim().toUpperCase()
+        : null,
+
+      hsn_sac_code: data.hsn_sac_code
+        ? data.hsn_sac_code.trim().toUpperCase()
+        : null,
     });
   }
+
+
+
 
 
   static async getQuotationHeadingById(id) {
@@ -211,9 +221,7 @@ class ConfigurationService {
     return heading;
   }
 
-
   static async updateQuotationHeading(id, payload) {
-
     const heading = await QuotationItemHeading.findByPk(id);
 
     if (!heading) {
@@ -221,12 +229,20 @@ class ConfigurationService {
     }
 
     await heading.update({
-      quotation_heading: payload.quotation_heading.trim(),
+      quotation_heading: payload.quotation_heading
+        ? payload.quotation_heading.trim().toUpperCase()
+        : null,
+
+      hsn_sac_code: payload.hsn_sac_code
+        ? payload.hsn_sac_code.trim().toUpperCase()
+        : null,
     });
 
     return heading;
-
   }
+
+
+  // ========================================================================================== Save Product ==================================================================================================================
 
 
   static async saveProduct(data) {
@@ -256,11 +272,20 @@ class ConfigurationService {
 
     await product.update({
       product_name: payload.product_name?.toUpperCase(),
-      hsn_sac_code: payload.hsn_sac_code?.toUpperCase(),
+      product_name: payload.product_name?.toUpperCase(),
+      product_stock_name: payload.product_stock_name?.toUpperCase(),
     });
 
     return product;
   }
+
+
+
+
+  // ========================================================================================== Save Uom ==================================================================================================================
+
+
+
 
   static async saveUom(data) {
     const name = data.name.trim();
@@ -286,6 +311,9 @@ class ConfigurationService {
   }
 
 
+  // ========================================================================================== Save Thickenss ==================================================================================================================
+
+
 
   static async saveThickness(data) {
     return await Thickness.create({
@@ -293,28 +321,19 @@ class ConfigurationService {
     });
   }
 
+
+  // ========================================================================================== Save Product colour  ==================================================================================================================
+
+
   static async saveProductColor(data) {
     return await ProductColor.create({
-      color_name: data.color_name.trim(),
-    });
-  }
-
-  static async saveQuotationItemHeading(data) {
-    return await QuotationItemHeading.create({
-      ...data,
-      heading: data.heading?.trim(),
+      color_name: data.color_name
+        ? data.color_name.trim().toUpperCase()
+        : null,
     });
   }
 
 
-
-  static async saveFormula(data) {
-    return await Formula.create(data);
-  }
-
-  static async saveProductCalculationRule(data) {
-    return await ProductCalculationRule.create(data);
-  }
 
 
 

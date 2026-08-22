@@ -286,26 +286,26 @@
 
 
 
-        <% if (hasPermission(
-    "EXPENSE_VIEW",
-    "BUSINESS_INSIGHTS_VIEW"
-)) { %>
+        <% if (hasPermission("ACCOUNTS_VIEW")) { %>
 
         <li class="side-nav-item">
           <a data-bs-toggle="collapse" href="#invoice" aria-expanded="false" aria-controls="invoice" class="side-nav-link">
+
             <span class="menu-icon">
               <i class="ti ti-invoice"></i>
             </span>
+
             <span class="menu-text" data-lang="invoice">
               Accounts
             </span>
+
             <span class="menu-arrow"></span>
           </a>
 
           <div class="collapse" id="invoice">
             <ul class="sub-menu">
 
-              <% if (hasPermission("EXPENSE_VIEW")) { %>
+
               <li class="side-nav-item">
                 <a href="/expenses" class="side-nav-link">
                   <span class="menu-text" data-lang="apps-invoice-list">
@@ -313,9 +313,9 @@
                   </span>
                 </a>
               </li>
-              <% } %>
 
-              <% if (hasPermission("BUSINESS_INSIGHTS_VIEW")) { %>
+
+
               <li class="side-nav-item">
                 <a href="/insights" class="side-nav-link">
                   <span class="menu-text" data-lang="apps-invoice-details">
@@ -323,9 +323,8 @@
                   </span>
                 </a>
               </li>
-              <% } %>
 
-              <% if (hasPermission("ACCOUNTS_VIEW")) { %>
+
               <li class="side-nav-item">
                 <a href="/accounts" class="side-nav-link">
                   <span class="menu-text" data-lang="apps-invoice-details">
@@ -333,7 +332,6 @@
                   </span>
                 </a>
               </li>
-              <% } %>
 
 
             </ul>
@@ -341,6 +339,8 @@
         </li>
 
         <% } %>
+
+
 
 
 
@@ -380,73 +380,37 @@
 
 
 
-        <% if (hasPermission(
-    "STOCK_GROUP_VIEW",
-    "UOM_VIEW",
-    "STOCK_ITEM_VIEW"
-)) { %>
+        <% if (hasPermission('DASHBOARD_INVENTORY_VIEW')) { %>
 
         <li class="side-nav-item">
-          <a data-bs-toggle="collapse" href="#widgets" aria-expanded="false" aria-controls="widgets" class="side-nav-link">
+          <a data-bs-toggle="collapse" href="#inventoryMenu" aria-expanded="false" aria-controls="inventoryMenu" class="side-nav-link">
             <span class="menu-icon">
               <i class="ti ti-category"></i>
             </span>
-            <span class="menu-text" data-lang="widgets">
+
+            <span class="menu-text">
               Inventory
             </span>
+
             <span class="menu-arrow"></span>
           </a>
 
-          <div class="collapse" id="widgets">
+          <div class="collapse" id="inventoryMenu">
             <ul class="sub-menu">
 
-
-
               <li class="side-nav-item">
-                <a href="/Inventory/stock-item-list" class="side-nav-link">
-                  <span class="menu-text" data-lang="widgets-social">
-                    Stock Items
+                <a href="/inventory/dashboard" class="side-nav-link">
+                  <span class="menu-text">
+                    Inventory Dashboard
                   </span>
                 </a>
               </li>
-
-
-              <!-- <% if (hasPermission("STOCK_GROUP_VIEW")) { %>
-              <li class="side-nav-item">
-                <a href="/Inventory/groups" class="side-nav-link">
-                  <span class="menu-text" data-lang="widgets-charts">
-                    Stock Group
-                  </span>
-                </a>
-              </li>
-              <% } %> -->
-
-              <% if (hasPermission("UOM_VIEW")) { %>
-              <li class="side-nav-item">
-                <a href="/configuration#uomlist" class="side-nav-link">
-                  <span class="menu-text" data-lang="widgets-mixed">
-                    Uoms List
-                  </span>
-                </a>
-              </li>
-              <% } %>
-
-              <% if (hasPermission("STOCK_ITEM_VIEW")) { %>
-              <li class="side-nav-item">
-                <a href="/Inventory/stock-items" class="side-nav-link">
-                  <span class="menu-text" data-lang="widgets-social">
-                    Stock Items Create
-                  </span>
-                </a>
-              </li>
-              <% } %>
 
             </ul>
           </div>
         </li>
 
         <% } %>
-
 
 
 
@@ -478,10 +442,60 @@
                 </a>
               </li>
 
+
+              
+
+
+
             </ul>
           </div>
         </li>
 
+
+
+
+        <% } %>
+
+
+
+
+        <% if (hasPermission("CONFIGURATION_VIEW")) { %>
+
+        <li class="side-nav-item">
+          <a data-bs-toggle="collapse" href="#error-pages" aria-expanded="false" aria-controls="error-pages" class="side-nav-link">
+            <span class="menu-icon">
+              <i class="ti ti-currency-rupee"></i>
+            </span>
+
+            <span class="menu-text" data-lang="error-pages">
+              Rates
+            </span>
+
+            <span class="menu-arrow"></span>
+          </a>
+
+          <div class="collapse" id="error-pages">
+            <ul class="sub-menu">
+
+              <li class="side-nav-item">
+                <a href="/productRates/view" class="side-nav-link">
+                  <span class="menu-text">
+                    Rate Strctures
+                  </span>
+                </a>
+
+                <a href="/productRates" class="side-nav-link">
+                  <span class="menu-text">
+                    Create
+                  </span>
+                </a>
+              </li>
+
+
+
+            </ul>
+          </div>
+        </li>
 
 
 

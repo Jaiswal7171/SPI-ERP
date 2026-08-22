@@ -20,6 +20,8 @@ class InvoiceController {
   });
 
 
+
+
   static invoiceCreatePage = asyncHandler(async (req, res) => {
     const { id, uuid } = req.params;
 
@@ -32,6 +34,11 @@ class InvoiceController {
 
 
   static saveInvoice = asyncHandler(async (req, res) => {
+    console.dir(req.body, {
+      depth: null,
+      colors: true
+    });
+
     const staffId = req.user?.id || 1;
 
 
@@ -49,11 +56,59 @@ class InvoiceController {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   static createPage = asyncHandler(async (req, res) => {
     const { uuid } = req.params;
 
-    const data = await InvoiceService.getCreatePage(uuid);
 
+    const data = await InvoiceService.getCreatePage(uuid);
+    console.log(req.body)
     return res.render("invoice/invoice-create", data);
   });
 
@@ -61,6 +116,7 @@ class InvoiceController {
 
   static getInvoiceView = asyncHandler(async (req, res) => {
     const { uuid, id } = req.params;
+
 
     const invoice = await InvoiceService.getInvoicebyId(uuid, id);
 

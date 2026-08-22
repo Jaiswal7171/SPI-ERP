@@ -275,6 +275,10 @@ class DeliveryChallanService {
 
 
 
+
+
+
+
   static async saveChallandata(data, staffId) {
     const transaction = await DeliveryChallan.sequelize.transaction();
 
@@ -297,43 +301,138 @@ class DeliveryChallanService {
 
       const deliveryChallan = await DeliveryChallan.create(
         {
-          lead_id: data.lead_id || null,
+          lead_id: data.lead_id ? Number(data.lead_id) : null,
           quotation_id: Number(data.quotation_id),
-          staff_id: staffId,
+          staff_id: Number(staffId),
           challan_no: challanNo,
           po_no: data.po_no?.trim() || null,
           vehicle_no: data.vehicle_no?.trim() || null,
           challan_date: data.challan_date || new Date(),
           destination_through: data.destination_through?.trim() || null,
           destination_to: data.destination_to?.trim() || null,
+          total_amount: 0,
+          gst_total_amount: 0,
+          grand_total_amount: 0,
         },
         { transaction }
       );
 
-      const challanItems = items.map((item) => ({
-        delivery_challan_id: deliveryChallan.id,
+      /*
+       * IMPORTANT:
+       * Get the calculation already saved in quotation_item.
+       */
+      const quotationItemIds = items.map((item) =>
+        Number(item.quotation_item_id)
+      );
 
-        quotation_item_id: Number(item.quotation_item_id),
-        quotation_item_heading_id: Number(item.quotation_item_heading_id),
-
-        quotation_item_des: item.quotation_item_des?.trim() || null,
-        quotation_item_unit: item.quotation_item_unit?.trim() || null,
-
-        product_id: Number(item.product_id),
-        color_id: item.color_id || null,
-        thickness_id: item.thickness_id || null,
-        uom_id: Number(item.uom_id),
-
-        length: Number(item.length || 0),
-        width: Number(item.width || 0),
-        qty: Number(item.qty || 0),
-        weight: Number(item.weight || 0),
-        rate: Number(item.rate || 0),
-      }));
-
-      await DeliveryChallanItem.bulkCreate(challanItems, {
+      const quotationItems = await QuotationItem.findAll({
+        where: {
+          id: quotationItemIds,
+        },
         transaction,
       });
+
+      const quotationItemMap = {};
+
+      for (const quotationItem of quotationItems) {
+        quotationItemMap[quotationItem.id] = quotationItem;
+      }
+
+      const challanItems = items.map((item) => {
+        const quotationItemId = Number(item.quotation_item_id);
+
+        const quotationItem = quotationItemMap[quotationItemId];
+
+        if (!quotationItem) {
+          throw new Error(
+            `Quotation item ${quotationItemId} not found.`
+          );
+        }
+
+        /*
+         * Use the calculation already saved in quotation.
+         */
+        const qty = Number(item.qty || 0);
+        const rate = Number(quotationItem.rate || item.rate || 0);
+
+        const weight =
+          quotationItem.weight !== null &&
+            quotationItem.weight !== undefined
+            ? Number(quotationItem.weight)
+            : null;
+
+        const rmtQty =
+          quotationItem.rmt_qty !== null &&
+            quotationItem.rmt_qty !== undefined
+            ? Number(quotationItem.rmt_qty)
+            : null;
+
+        /*
+         * DO NOT calculate:
+         *
+         * qty * rate
+         *
+         * because quotation calculation may be:
+         * - RMT
+         * - weight based
+         * - rule based
+         * - other calculation formula
+         *
+         * The quotation already contains the final calculated amount.
+         */
+        const amount = Number(quotationItem.amount || 0);
+
+        return {
+          delivery_challan_id: deliveryChallan.id,
+
+          quotation_item_id: quotationItemId,
+
+          quotation_item_heading_id: Number(
+            quotationItem.quotation_item_heading_id
+          ),
+
+          quotation_item_des:
+            quotationItem.quotation_item_des?.trim() || null,
+
+          quotation_item_unit:
+            quotationItem.quotation_item_unit?.trim() || null,
+
+          product_id: Number(quotationItem.product_id),
+
+          color_id:
+            quotationItem.color_id
+              ? Number(quotationItem.color_id)
+              : null,
+
+          thickness_id:
+            quotationItem.thickness_id
+              ? Number(quotationItem.thickness_id)
+              : null,
+
+          uom_id: Number(quotationItem.uom_id),
+
+          length: Number(quotationItem.length || 0),
+
+          width: Number(quotationItem.width || 0),
+
+          qty,
+
+          weight,
+
+          rmt_qty: rmtQty,
+
+          rate,
+
+          amount,
+        };
+      });
+
+      const calculation =
+        await DeliveryChallanCalculationService.finalizeDeliveryChallan(
+          deliveryChallan,
+          challanItems,
+          transaction
+        );
 
       await transaction.commit();
 
@@ -341,15 +440,7 @@ class DeliveryChallanService {
         id: deliveryChallan.id,
         uuid: deliveryChallan.uuid,
         challan_no: deliveryChallan.challan_no,
-
-        summary: {
-          total_items: challanItems.length,
-          total_qty: challanItems.reduce((sum, item) => sum + item.qty, 0),
-          total_weight: challanItems.reduce(
-            (sum, item) => sum + item.weight,
-            0
-          ),
-        },
+        summary: calculation,
       };
     } catch (error) {
       await transaction.rollback();
@@ -360,14 +451,13 @@ class DeliveryChallanService {
 
 
 
-  static async viewDeliveryChallan({ id, uuid }) {
 
+  static async viewDeliveryChallan({ id, uuid }) {
     const deliveryChallan = await DeliveryChallan.findOne({
       where: {
         id,
         uuid,
       },
-
       include: [
         {
           model: DeliveryChallanItem,
@@ -417,7 +507,6 @@ class DeliveryChallanService {
           required: false,
         },
       ],
-
       order: [
         [
           { model: DeliveryChallanItem, as: "items" },
@@ -448,9 +537,6 @@ class DeliveryChallanService {
       deliveryChallan,
     };
   }
-
-
-
 
 
 

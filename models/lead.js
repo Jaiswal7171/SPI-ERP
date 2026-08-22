@@ -31,7 +31,16 @@ module.exports = (sequelize, DataTypes) => {
         as: "followUps",
       });
 
+      Lead.hasOne(models.Ledger, {
+        foreignKey: 'lead_id',
+        as: 'ledger',
+      });
 
+      Lead.hasMany(models.LeadsProject, {
+        foreignKey: "lead_id",
+        sourceKey: "id",
+        as: "projects",
+      });
     }
   }
 

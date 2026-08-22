@@ -10,7 +10,6 @@ module.exports = {
         allowNull: false,
       },
 
-      // CHANGE: Added UUID
       uuid: {
         type: Sequelize.UUID,
         defaultValue: Sequelize.UUIDV4,
@@ -102,16 +101,7 @@ module.exports = {
         onDelete: "SET NULL",
       },
 
-      vendor_id: {
-        type: Sequelize.BIGINT.UNSIGNED,
-        allowNull: true,
-        references: {
-          model: "vendors",
-          key: "id",
-        },
-        onUpdate: "CASCADE",
-        onDelete: "SET NULL",
-      },
+
 
       created_at: {
         type: Sequelize.DATE,
@@ -122,9 +112,9 @@ module.exports = {
       updated_at: {
         type: Sequelize.DATE,
         allowNull: false,
-
-        // CHANGE: removed MySQL specific syntax
-        defaultValue: Sequelize.literal("CURRENT_TIMESTAMP"),
+        defaultValue: Sequelize.literal(
+          "CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP"
+        ),
       },
 
       deleted_at: {
@@ -135,19 +125,10 @@ module.exports = {
 
     await queryInterface.addIndex(
       "recurring_expenses",
-      ["uuid"],
-      {
-        name: "idx_recurring_expenses_uuid",
-        unique: true,
-      },
-    );
-
-    await queryInterface.addIndex(
-      "recurring_expenses",
       ["status"],
       {
         name: "idx_recurring_expenses_status",
-      },
+      }
     );
 
     await queryInterface.addIndex(
@@ -155,7 +136,7 @@ module.exports = {
       ["next_run_date"],
       {
         name: "idx_recurring_expenses_next_run_date",
-      },
+      }
     );
 
     await queryInterface.addIndex(
@@ -163,7 +144,7 @@ module.exports = {
       ["department_id"],
       {
         name: "idx_recurring_expenses_department_id",
-      },
+      }
     );
 
     await queryInterface.addIndex(
@@ -171,16 +152,9 @@ module.exports = {
       ["expense_category_id"],
       {
         name: "idx_recurring_expenses_expense_category_id",
-      },
+      }
     );
 
-    await queryInterface.addIndex(
-      "recurring_expenses",
-      ["vendor_id"],
-      {
-        name: "idx_recurring_expenses_vendor_id",
-      },
-    );
   },
 
   async down(queryInterface) {

@@ -91,7 +91,6 @@
               </div>
               <div class="nested-sortable-handle">
 
-
                 <form id="purchaseInvoiceform" action="/accounts/purchase-invoice-save" method="POST">
 
                   <!-- Purchase Header -->
@@ -99,15 +98,9 @@
                     <div class="card-body">
                       <div class="row g-3">
 
-                        <!-- Purchase Invoice No -->
-                        <div class="col-md-3">
-                          <label class="form-label">Purchase Invoice No *</label>
 
-                          <input type="text" name="voucher_number" value="<%= nextVoucherNumber %>" class="form-control" readonly required>
-                          <input type="hidden" name="voucher_type_id" value="<%= voucherType.id %>">
-                        </div>
 
-                        <!-- Purchase Order ID -->
+                        <input type="hidden" name="voucher_type_id" value="<%= voucherType.id %>">
                         <input type="hidden" name="purchase_order_id" value="<%= purchaseOrderId %>">
 
 
@@ -134,18 +127,7 @@
                           <input type="hidden" id="mycompanyStateId" name="mycompanyStateId" value="<%= mycompanyStateId %>">
                         </div>
 
-                        <!-- Purchase Ledger -->
-                        <div class="col-md-3">
-                          <label class="form-label">Purchase Ledger *</label>
 
-                          <input type="text" class="form-control" value="<%= purchaseLedgerData.ledger_name %>" readonly>
-
-                          <input type="hidden" name="purchase_ledger_id" value="<%= purchaseLedgerData.id %>">
-
-                          <small class="text-muted">
-                            Ledgers from <strong>Purchase Accounts</strong>
-                          </small>
-                        </div>
 
                         <!-- Date -->
                         <div class="col-md-3">
@@ -172,7 +154,6 @@
                       </span>
                     </div>
 
-
                     <div class="card-body p-2 p-md-3">
                       <div id="purchaseItems">
 
@@ -180,9 +161,6 @@
 
                         <div class="row g-2 g-md-3 purchase-row align-items-end mb-3">
 
-                          <!-- Hidden Fields -->
-
-                          <!-- Purchase Order Item ID -->
                           <input type="hidden" name="items[<%= index %>][purchase_order_item_id]" value="<%= item.id %>">
 
                           <input type="hidden" name="items[<%= index %>][stock_item_id]" value="<%= item.stock_item_id || item.product?.id || '' %>">
@@ -199,7 +177,7 @@
                               Item Name
                             </label>
 
-                            <input type="text" class="form-control" value="<%= item.product?.item_name || '' %>" readonly>
+                            <input type="text" class="form-control" value="<%= item.product?.product_name || '' %>" readonly>
                           </div>
 
                           <!-- GST -->
@@ -226,7 +204,7 @@
                               Quantity *
                             </label>
 
-                            <input type="number" name="items[<%= index %>][quantity]" class="form-control qty" value="<%= Number(item.quantity || 0).toFixed(3) %>" step="0.001" min="0.001" required>
+                            <input type="number" name="items[<%= index %>][quantity]" class="form-control qty" value="<%= Number(item.quantity || 0).toFixed(3) %>" step="0.001" min="0.001" max="<%= Number(item.quantity || 0).toFixed(3) %>" required>
                           </div>
 
                           <!-- Rate -->
@@ -244,117 +222,44 @@
                               Amount
                             </label>
 
-                            <input type="number" name="items[<%= index %>][amount]" class="form-control amount" value="<%= Number(item.amount || 0).toFixed(2) %>" step="0.01" readonly>
+                            <input type="number" name="items[<%= index %>][amount]" class="form-control amount" value="<%= (Number(item.quantity || 0) * Number(item.rate || 0)).toFixed(2) %>" step="0.01" readonly>
                           </div>
 
                         </div>
+
                         <% }) %>
 
                       </div>
-                    </div>
 
+                      <div class="row">
+                        <div class="col-md-3 ms-auto">
+                          <p class="fw-bold fs-5 mb-0">
+                            Final Total: ₹<span id="grandTotal">0.00</span>
+                          </p>
+                        </div>
+                      </div>
+
+                    </div>
 
 
                   </div>
 
-                  <!-- Invoice Summary -->
                   <div class="card mb-4">
 
-                    <div class="card-header bg-white py-2 px-3">
 
-                      <span class="fw-semibold px-3 py-1 rounded-end" style="
-      background:#e8f8ee;
-      color:#198754;
-      border-left:5px solid #198754;
-    ">
-                        <i class="bi bi-calculator-fill me-2"></i>
-                        Invoice Summary
-                      </span>
-
-                    </div>
 
                     <div class="card-body">
 
-                      <div class="row g-2">
 
-                        <!-- Total Qty -->
-                        <div class="col-md-3">
-                          <label>Total Qty</label>
-
-                          <input type="number" name="total_qty" class="form-control" value="<%= purchaseOrder.total_qty ?? 0 %>" readonly>
-                        </div>
-
-                        <!-- Sub Total -->
-                        <div class="col-md-3">
-                          <label>Sub Total</label>
-
-                          <input type="number" name="sub_total" class="form-control" value="<%= purchaseOrder.sub_total ?? 0 %>" readonly>
-                        </div>
-
-
-
-                        <!-- CGST -->
-                        <div class="col-md-3 <%= Number(mycompanyStateId) === Number(findledger?.state_id) ? '' : 'd-none' %>" id="cgstBox">
-                          <label>CGST</label>
-
-                          <input type="number" name="cgst" class="form-control" value="<%= purchaseOrder.cgst ?? 0 %>" readonly>
-                        </div>
-
-                        <!-- SGST -->
-                        <div class="col-md-3 <%= Number(mycompanyStateId) === Number(findledger?.state_id) ? '' : 'd-none' %>" id="sgstBox">
-                          <label>SGST</label>
-
-                          <input type="number" name="sgst" class="form-control" value="<%= purchaseOrder.sgst ?? 0 %>" readonly>
-                        </div>
-
-                        <!-- IGST -->
-                        <div class="col-md-3 <%= Number(mycompanyStateId) === Number(findledger?.state_id) ? 'd-none' : '' %>" id="igstBox">
-                          <label>IGST</label>
-
-                          <input type="number" name="igst" class="form-control" value="<%= purchaseOrder.igst ?? 0 %>" readonly>
-                        </div>
-
-                        <!-- Round Off -->
-                        <div class="col-md-3">
-                          <label>Round Off</label>
-
-                          <input type="number" name="round_off" class="form-control" value="<%= purchaseOrder.round_off ?? 0 %>" readonly>
-                        </div>
-
-                        <!-- GST Amount -->
-                        <div class="col-md-3">
-                          <label>GST Amount</label>
-
-                          <input type="number" name="gst_amount_total" class="form-control" value="<%= purchaseOrder.gst_amount_total ?? 0 %>" readonly>
-                        </div>
-
-                        <!-- Grand Total -->
-                        <div class="col-md-3">
-                          <label>Grand Total</label>
-
-                          <input type="number" name="grand_total" class="form-control fw-bold" value="<%= purchaseOrder.grand_total ?? 0 %>" readonly>
-                        </div>
-
-                      </div>
-
-                      <!-- Submit -->
                       <div class="d-flex justify-content-end mt-4">
-
                         <button type="submit" class="btn btn-success px-5">
                           <i class="bi bi-check-circle me-2"></i>
                           Save Invoice
                         </button>
-
                       </div>
 
                     </div>
-
-
-
-
-
                   </div>
-
                 </form>
 
 
@@ -395,4 +300,40 @@
   window.addEventListener("pageshow", function() {
     document.getElementById("purchaseInvoiceform").reset();
   });
+</script>
+
+<script>
+  function updateGrandTotal() {
+    let total = 0;
+
+    document.querySelectorAll(".amount").forEach(input => {
+      total += Number(input.value || 0);
+    });
+
+    document.getElementById("grandTotal").textContent = total.toFixed(2);
+  }
+
+  document.querySelectorAll(".qty").forEach(input => {
+    input.addEventListener("input", function() {
+      const row = this.closest(".row");
+
+      const maxQty = Number(this.max || 0);
+      let qty = Number(this.value || 0);
+      const rate = Number(row.querySelector(".rate")?.value || 0);
+      const amount = row.querySelector(".amount");
+
+      if (qty > maxQty) {
+        alert(`Only ${maxQty.toFixed(3)} quantity is available.`);
+        this.value = "0.000";
+        qty = 0;
+      }
+
+      amount.value = (qty * rate).toFixed(2);
+
+      updateGrandTotal();
+    });
+  });
+
+  // Calculate total on page load from existing amounts
+  updateGrandTotal();
 </script>

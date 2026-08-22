@@ -7,9 +7,6 @@
   </title>
   <link rel="shortcut icon" href="<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Paces is a modern, responsive admin dashboard available on ThemeForest. Ideal for building CRM, CMS, project management tools, and custom web applications with a clean UI, flexible layouts, and rich features." />
-  <meta name="keywords" content="Paces, admin dashboard, ThemeForest, Bootstrap 5 admin, responsive admin, CRM dashboard, CMS admin, web app UI, admin theme, premium admin template" />
-  <meta name="author" content="Coderthemes" />
 
 
   <script src="/assets/js/config.js"></script>
@@ -73,29 +70,18 @@
 
 
           <div class="col-md-6 mb-4">
-
             <div class="card">
-
               <div class="card-body">
-
                 <div class="table-wrapper">
-
                   <div class="d-flex justify-content-between align-items-center mb-3">
-
                     <h4 class="card-title mb-0">Our Products</h4>
-
                     <div class="d-flex align-items-center">
-
                       <input type="text" class="table-search form-control form-control-sm me-2" placeholder="Search...">
-
                       <a href="#addproducts" class="btn btn-dark btn-sm" data-bs-toggle="modal">
-
                         <i class="ti ti-plus me-1"></i>
                         Add Product
                       </a>
-
                     </div>
-
                   </div>
 
 
@@ -127,7 +113,10 @@
 
                           <td>
                             <h6 class="mb-0">
-                              <%= capitalize(product.product_name) %>
+                              <%= capitalize(product.product_name) %><br>
+                              <small style="background-color: #fff8d6; color: #5c4a00; padding: 0 5px; border: 1px solid #eadb91; border-radius: 4px; font-size: 11px;">
+  <%= capitalize(product.product_stock_name) %>
+</small>
                             </h6>
                           </td>
                           <td>
@@ -212,6 +201,7 @@
                           <th style="width:80px; color:#fff;">Sr. No.</th>
 
                           <th style="color:#fff;">Category Heading</th>
+                          <th style="color:#fff;">Hsn code</th>
                           <th style="color:#fff;">Create Date</th>
 
                           <th class="text-center" style="width:1%; color:#fff;">
@@ -242,6 +232,13 @@
                               <%= heading.quotation_heading %>
                             </h6>
                           </td>
+
+                          <td>
+                            <h6 class="mb-0">
+                              <%= heading.hsn_sac_code %>
+                            </h6>
+                          </td>
+
 
                           <td>
                             <h6 class="mb-0">
@@ -571,7 +568,7 @@
 
                           <td>
                             <h6 class="mb-0">
-                              <%= capitalize(color.color_name) %>
+                              <%= color.color_name %>
                             </h6>
                           </td>
 
@@ -717,35 +714,29 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <form id="editProductForm" method="post" onsubmit="return confirm('Are you sure you want to update this product?');">
-
         <input type="hidden" id="edit_product_id" name="id">
-
         <div class="modal-body">
-
           <div class="mb-3">
-
             <label class="form-label fw-semibold">
               Product Name *
             </label>
-
             <input type="text" id="edit_product_name" name="product_name" class="form-control unique-check" data-type="product_name" placeholder="Enter Product Name" autocomplete="off" required>
-
             <div class="invalid-feedback"></div>
-
           </div>
-
           <div class="mb-3">
-
             <label class="form-label fw-semibold">
               HSN/SAC Code *
             </label>
-
-            <input type="number" id="edit_hsn_sac_code" name="hsn_sac_code" class="form-control unique-check" data-type="hsn_sac_code" placeholder="Enter HSN/SAC Code" autocomplete="off" required>
-
+            <input type="text" id="edit_hsn_sac_code" name="hsn_sac_code" class="form-control unique-check" data-type="hsn_sac_code" placeholder="Enter HSN/SAC Code" autocomplete="off" required>
             <div class="invalid-feedback"></div>
-
           </div>
-
+          <div class="mb-3">
+            <label class="form-label fw-semibold">
+              Stock Item Name *
+            </label>
+            <input type="text" id="product_stock_name" name="product_stock_name" class="form-control unique-check" data-type="product_stock_name" placeholder="Enter Stock Item Name" autocomplete="off" required>
+            <div class="invalid-feedback"></div>
+          </div>
         </div>
 
         <div class="modal-footer">
@@ -786,15 +777,29 @@
       </div>
       <form action="/configuration/save-quotationheading" method="post" onsubmit="return confirm('Are you sure you want to save this data?');">
         <div class="modal-body">
-          <div class="col-12">
-            <label class="form-label fw-semibold">
+
+
+          <div class="col-12 mb-3">
+            <label for="quotation_heading" class="form-label fw-semibold">
               Heading Name
             </label>
 
-            <input type="text" id="quotation_heading" name="quotation_heading" class="form-control unique-check" data-type="quotation_heading" placeholder="Enter Heading" autocomplete="off" required>
+            <input type="text" id="quotation_heading" name="quotation_heading" class="form-control unique-check" data-type="quotation_heading" placeholder="Enter Heading Name" autocomplete="off" maxlength="255" required>
 
             <div class="invalid-feedback"></div>
           </div>
+
+
+          <div class="col-12">
+            <label for="hsn_sac_code" class="form-label fw-semibold">
+              HSN / SAC Code
+            </label>
+
+            <input type="text" id="hsn_sac_code" name="hsn_sac_code" class="form-control" placeholder="Enter HSN / SAC Code" autocomplete="off" maxlength="20">
+
+            <div class="invalid-feedback"></div>
+          </div>
+
         </div>
 
         <div class="modal-footer">
@@ -802,12 +807,16 @@
             Cancel
           </button>
 
+
           <button type="submit" id="saveQuotationBtn" class="btn btn-danger">
             <i class="ti ti-check me-1"></i>
             Save
           </button>
+
+
         </div>
       </form>
+
     </div>
   </div>
 </div>
@@ -821,7 +830,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title fw-semibold" id="editQuoationheading">
-          <i class="ti ti-file-text me-2 text-danger"></i> Quotation Items Heading
+          <i class="ti ti-file-text me-2 text-danger"></i> Update Quotation Items Heading
         </h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
@@ -831,8 +840,8 @@
 
         <div class="modal-body">
 
-          <div class="col-12">
-
+          <!-- Heading Name -->
+          <div class="col-12 mb-3">
             <label class="form-label fw-semibold">
               Heading Name
             </label>
@@ -840,7 +849,17 @@
             <input type="text" id="edit_quotation_heading" name="quotation_heading" class="form-control unique-check" data-type="quotation_heading" placeholder="Enter Heading" autocomplete="off" required>
 
             <div class="invalid-feedback"></div>
+          </div>
 
+          <!-- HSN/SAC Code -->
+          <div class="col-12">
+            <label class="form-label fw-semibold">
+              HSN/SAC Code
+            </label>
+
+            <input type="text" id="edit_hsn_sac_code_qtn_head" name="hsn_sac_code" class="form-control unique-check" data-type="hsn_sac_code" placeholder="Enter HSN/SAC Code" autocomplete="off">
+
+            <div class="invalid-feedback"></div>
           </div>
 
         </div>
@@ -859,6 +878,8 @@
         </div>
 
       </form>
+
+
     </div>
   </div>
 </div>
@@ -1160,7 +1181,8 @@
     fields: {
       edit_product_id: "id",
       edit_product_name: "product_name",
-      edit_hsn_sac_code: "hsn_sac_code"
+      edit_hsn_sac_code: "hsn_sac_code",
+      product_stock_name: "product_stock_name"
     }
   });
 
@@ -1172,7 +1194,8 @@
     errorMessage: "Unable to load quotation heading.",
     fields: {
       edit_heading_id: "id",
-      edit_quotation_heading: "quotation_heading"
+      edit_quotation_heading: "quotation_heading",
+      edit_hsn_sac_code_qtn_head: "hsn_sac_code"
     }
   });
 </script>
