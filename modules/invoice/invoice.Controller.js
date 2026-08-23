@@ -3,6 +3,8 @@ const { Lead } = require("../../models");
 const { Op } = require("sequelize");
 const asyncHandler = require("../../utils/AsyncHandler");
 const InvoicePDFService = require("./invoice.pdf.service");
+const ApiError = require("../../utils/ApiError");
+const HTTP_STATUS = require("../../constants/httpStatus");
 
 
 
@@ -34,10 +36,6 @@ class InvoiceController {
 
 
   static saveInvoice = asyncHandler(async (req, res) => {
-    console.dir(req.body, {
-      depth: null,
-      colors: true
-    });
 
     const staffId = req.user?.id || 1;
 
@@ -117,13 +115,57 @@ class InvoiceController {
   static getInvoiceView = asyncHandler(async (req, res) => {
     const { uuid, id } = req.params;
 
-
     const invoice = await InvoiceService.getInvoicebyId(uuid, id);
 
     return res.render("invoice/invoice-view", {
       invoice,
     });
   });
+
+
+
+
+
+
+  static editInvoice = asyncHandler(async (req, res) => {
+    const { invoiceId } = req.params;
+
+    const invoiceData = await InvoiceService.getInvoiceItemById(invoiceId);
+
+    return res.render("invoice/editInvoice", {
+      invoice: invoiceData.invoice,
+      categorySummary: invoiceData.categorySummary,
+    });
+  });
+
+
+
+  
+  static updateInvoiceItems = asyncHandler(async (req, res) => {
+    const { invoiceId } = req.params;
+
+    const result = await InvoiceService.updateInvoiceItems(
+      invoiceId,
+      req.body
+    );
+
+    return res.redirect(
+      `/invoice/view/${invoiceId}/${result.invoice_uuid}`
+    );
+  });
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -201,16 +243,31 @@ class InvoiceController {
   }
 
 
-
-
-
   static async downloadInvoicePDF(req, res, next) {
     try {
-      const pdfBuffer = await InvoicePDFService.generate();
+      const { id, uuid } = req.params;
+
+      if (!id || !uuid) {
+        throw new ApiError(
+          HTTP_STATUS.BAD_REQUEST,
+          "Invoice ID and UUID are required"
+        );
+      }
+
+      const invoice = await InvoiceService.getInvoicebyId(
+        uuid,
+        id
+      );
+
+      const pdfBuffer = await InvoicePDFService.generate(invoice);
+
+      const fileName = `Invoice-${invoice.invoice_no}`
+        .replace(/[<>:"/\\|?*\x00-\x1F]/g, "-")
+        .trim();
 
       res.set({
         "Content-Type": "application/pdf",
-        "Content-Disposition": 'attachment; filename="Invoice.pdf"',
+        "Content-Disposition": `attachment; filename="${fileName}.pdf"`,
         "Content-Length": pdfBuffer.length,
       });
 
@@ -219,6 +276,7 @@ class InvoiceController {
       next(error);
     }
   }
+
 
 
 

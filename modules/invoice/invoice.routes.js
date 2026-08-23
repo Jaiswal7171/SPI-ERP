@@ -61,6 +61,17 @@ router.get(
 );
 
 
+router.get(
+    "/edit/:invoiceId/:uuid",
+    authMiddleware,
+    permissionMiddleware("INVOICE_VIEW"),
+    InvoiceController.editInvoice
+);
+
+router.post("/update-invoice/:invoiceId/", InvoiceController.updateInvoiceItems);
+
+
+
 // ===============================
 // Invoice Status Dropdown
 // ===============================
@@ -72,16 +83,12 @@ router.get(
 );
 
 
-// ===============================
-// Download Invoice PDF
-// ===============================
 router.get(
     "/downloadpdf/:id/:uuid",
     authMiddleware,
     permissionMiddleware("INVOICE_DOWNLOAD"),
     InvoiceController.downloadInvoicePDF
 );
-
 
 // Issued Material Screen
 router.get(

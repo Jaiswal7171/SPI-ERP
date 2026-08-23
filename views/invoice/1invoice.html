@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Invoice View | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <link rel="stylesheet" href="http://localhost:4000/assets/css/gauravpdf.css">
+</head>
+
+<body>
+
+  <div class="wrapper">
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="container-xxl" id="pdf-content">
+
+          <div class="invoice-card">
+            <div class="card-body">
+
+              <!-- ===========================
+                 HEADER
+            =========================== -->
+              <table class="header-tbl no-break">
+                <tr>
+                  <td class="header-logo-cell">
+                    <div class="logo-mark">
+                      <svg viewBox="0 0 40 40" width="34" height="34">
+                        <polygon points="4,20 20,4 36,20 20,36" fill="none" stroke="#1a9fd8" stroke-width="4" />
+                        <polygon points="14,20 20,14 26,20" fill="#3bb273" />
+                      </svg>
+                    </div>
+                    <div class="logo-text">SAI PRIME</div>
+                  </td>
+                  <td class="header-addr-cell">
+                    <div class="addr-line-top">
+                      <span class="addr-icon">&#128205;</span>
+                      <strong>Factory Address:-</strong> Gat no 402, Moi Nighoje Road, Nighoje, Chakan, Pune&ndash; 410501
+                    </div>
+                    <div class="hr-thin"></div>
+                    <div class="addr-line-mid">
+                      <span><strong>+91 90280 40354</strong></span>
+                      <span class="sep">|</span>
+                      <span>E-Mail: sales.saiprime@gmail.com</span>
+                    </div>
+                    <div class="hr-thin"></div>
+                    <div class="addr-line-bottom">
+                      <span>State Name: Maharashtra, Code: 27</span>
+                      <span class="sep">|</span>
+                      <span>GSTIN: 27ABQCS5096J1ZH</span>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+              <div class="header-rule"></div>
+
+              <!-- ===========================
+                 TITLE
+            =========================== -->
+              <div class="tax-invoice-title">
+                <h1>Tax Invoice</h1>
+              </div>
+
+              <!-- ===========================
+                 META GRID (real table)
+            =========================== -->
+              <table class="inv-meta-tbl no-break">
+                <tr>
+                  <td>
+                    <div class="meta-lbl">Invoice No.</div>
+                    <div class="meta-val">INV/2026/08/0003</div>
+                  </td>
+                  <td>
+                    <div class="meta-lbl">Invoice Date</div>
+                    <div class="meta-val">23/08/2026</div>
+                  </td>
+                  <td>
+                    <div class="meta-lbl">E-Way Bill No.</div>
+                    <div class="meta-val">121234567890</div>
+                  </td>
+                  <td>
+                    <div class="meta-lbl">Mode / Terms of Payment</div>
+                    <div class="meta-val">Cash</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="meta-lbl">Delivery Note</div>
+                    <div class="meta-val">Dn 2026 001</div>
+                  </td>
+                  <td>
+                    <div class="meta-lbl">Reference No.</div>
+                    <div class="meta-val">REF-2026-001</div>
+                  </td>
+                  <td>
+                    <div class="meta-lbl">Other References</div>
+                    <div class="meta-val">Test Reference</div>
+                  </td>
+                  <td>
+                    <div class="meta-lbl">Buyer's Order No.</div>
+                    <div class="meta-val">BO-2026-001</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="meta-lbl">Buyer's Order Date</div>
+                    <div class="meta-val">23/08/2026</div>
+                  </td>
+                  <td>
+                    <div class="meta-lbl">Dispatch Doc No.</div>
+                    <div class="meta-val">DD-2026-001</div>
+                  </td>
+                  <td>
+                    <div class="meta-lbl">Dispatched Through</div>
+                    <div class="meta-val">Abc Transport</div>
+                  </td>
+                  <td>
+                    <div class="meta-lbl">Motor Vehicle No.</div>
+                    <div class="meta-val">MH12AB1234</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="meta-lbl">Bill Of Lading No.</div>
+                    <div class="meta-val">LR-2026-001</div>
+                  </td>
+                  <td>
+                    <div class="meta-lbl">Delivery Note Date</div>
+                    <div class="meta-val">23/08/2026</div>
+                  </td>
+                  <td>
+                    <div class="meta-lbl">GSTIN</div>
+                    <div class="meta-val">27XYZAB1234C1Z5</div>
+                  </td>
+                  <td>
+                    <div class="meta-lbl">Transport Charges</div>
+                    <div class="meta-val">&#8377; 1,500.00</div>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- ===========================
+                 BUYER / CONSIGNEE
+            =========================== -->
+              <table class="party-tbl no-break">
+                <tr>
+                  <td class="party-cell">
+                    <div class="party-title">Buyer (Bill To)</div>
+                    <div class="party-body">
+                      <div class="party-name">Apex Precision Components Pvt Ltd</div>
+                      <div class="party-text">Plot No. 45, Midc Bhosari, Pune 411026</div>
+                      <div class="party-text"><strong>GST / UIN No.:</strong> 27AAACA1234A1Z5</div>
+                      <div class="party-text"><strong>State:</strong> Maharashtra &nbsp; <strong>City:</strong> Pune &nbsp; <strong>Code:</strong> -</div>
+                    </div>
+                  </td>
+                  <td class="party-cell">
+                    <div class="party-title">Consignee (Ship To)</div>
+                    <div class="party-body">
+                      <div class="party-name">Apex Precision Components Pvt Ltd</div>
+                      <div class="party-text">Plot No. 45, Midc Bhosari, Pune 411026</div>
+                      <div class="party-text"><strong>GST / UIN No.:</strong> 27AAACA1234A1Z5</div>
+                      <div class="party-text"><strong>State:</strong> Maharashtra &nbsp; <strong>City:</strong> Pune &nbsp; <strong>Code:</strong> -</div>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- ===========================
+                 ITEMS TABLE
+            =========================== -->
+              <table class="inv-table">
+                <thead>
+                  <tr>
+                    <th style="width:42px;">Sr. No.</th>
+                    <th>Description of Goods &amp; Services</th>
+                    <th style="width:78px;">HSN/SAC</th>
+                    <th style="width:90px;">Qty / Total RMT</th>
+                    <th style="width:70px;">Rate</th>
+                    <th style="width:56px;">Per</th>
+                    <th style="width:110px;">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="group-row">
+                    <td class="text-center">1</td>
+                    <td colspan="6">Other Charges</td>
+                  </tr>
+                  <tr class="item-row">
+                    <td class="text-center">1.1</td>
+                    <td class="item-desc">Downspout Pipe</td>
+                    <td class="text-center">AS23WE1</td>
+                    <td class="text-end">11.000 RMT</td>
+                    <td class="text-end">11.00</td>
+                    <td class="text-center">RMT</td>
+                    <td class="text-end">121.00</td>
+                  </tr>
+                  <tr class="total-row">
+                    <td colspan="6" class="text-end">Total</td>
+                    <td class="text-end">121.00</td>
+                  </tr>
+                  <tr>
+                    <td colspan="5" class="text-end">Transportation Charges</td>
+                    <td class="text-center">996511</td>
+                    <td class="text-end">1,500.00</td>
+                  </tr>
+                  <tr>
+                    <td colspan="5" class="text-end">Output CGST @ 9.00%</td>
+                    <td class="text-center">9.00%</td>
+                    <td class="text-end">145.89</td>
+                  </tr>
+                  <tr>
+                    <td colspan="5" class="text-end">Output SGST @ 9.00%</td>
+                    <td class="text-center">9.00%</td>
+                    <td class="text-end">145.89</td>
+                  </tr>
+                  <tr class="grand-total-row">
+                    <td colspan="6" class="text-end">Grand Total</td>
+                    <td class="text-end">&#8377;1,912.78</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- ===========================
+                 AMOUNT IN WORDS
+            =========================== -->
+              <table class="amt-words-tbl no-break">
+                <tr>
+                  <td class="amt-words-label">Tax Amount (in words):</td>
+                  <td class="amt-words-text">INR One Thousand Nine Hundred Twelve Rupees And Seventy Eight Paise Only</td>
+                </tr>
+              </table>
+
+              <!-- ===========================
+                 DECLARATION / SIGNATURE
+            =========================== -->
+              <table class="declaration-tbl no-break">
+                <tr>
+                  <td class="decl-cell">
+                    <div class="box-title">Declaration</div>
+                    <div class="box-text">We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.</div>
+                  </td>
+                  <td class="sign-cell">
+                    <div class="sign-for">for SAI PRIME INDUSTRIES</div>
+                    <div class="sign-space"></div>
+                    <div class="sign-line">Authorised Signatory</div>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- ===========================
+                 TERMS / ACCOUNT DETAILS
+            =========================== -->
+              <table class="terms-tbl no-break">
+                <tr>
+                  <td class="terms-cell">
+                    <div class="box-title">A) Terms &amp; Conditions</div>
+                    <ul class="terms-list">
+                      <li>Transport Extra.</li>
+                      <li>Payment: 50% Advance, 50% at the time of delivery.</li>
+                      <li>Rate valid for Two Days.</li>
+                      <li>Material to be taken within Two days of production; else debit charge applies.</li>
+                      <li>Transport in customer scope. Damage in transit is not our responsibility.</li>
+                    </ul>
+                  </td>
+                  <td class="account-cell">
+                    <div class="box-title">B) Account Details</div>
+                    <table class="account-inner-tbl">
+                      <tr>
+                        <td class="acc-lbl">Name:</td>
+                        <td class="acc-val">SAI PRIME INDUSTRIES</td>
+                      </tr>
+                      <tr>
+                        <td class="acc-lbl">Bank:</td>
+                        <td class="acc-val">ICICI BANK</td>
+                      </tr>
+                      <tr>
+                        <td class="acc-lbl">A/C No:</td>
+                        <td class="acc-val">777705929090</td>
+                      </tr>
+                      <tr>
+                        <td class="acc-lbl">IFSC:</td>
+                        <td class="acc-val">ICIC0005599</td>
+                      </tr>
+                      <tr>
+                        <td class="acc-lbl">Branch:</td>
+                        <td class="acc-val">ICICI Bank Nighoje Branch</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- ===========================
+                 FOOTER
+            =========================== -->
+              <div class="invoice-footer no-break">
+                <div class="footer-thanks">
+                  <div class="thanks-text">Thank you for your business!</div>
+                  <div class="footer-sign">Authorized Signature &mdash; Sai Prime Industries</div>
+                </div>
+                <svg class="footer-wave" viewBox="0 0 900 60" preserveAspectRatio="none">
+                  <rect x="0" y="52" width="900" height="8" fill="#1a6fa8"></rect>
+                  <polygon points="620,52 760,12 900,52" fill="#3bb273" opacity="0.85"></polygon>
+                  <polygon points="720,52 830,24 900,52" fill="#7fd6a8" opacity="0.9"></polygon>
+                </svg>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

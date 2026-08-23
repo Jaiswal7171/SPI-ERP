@@ -65,6 +65,13 @@ module.exports = (sequelize) => {
         as: "stockItem",
       });
 
+      Product.hasMany(models.InvoiceItem, {
+        foreignKey: "product_id",
+        as: "invoiceItems",
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE",
+      });
+
 
 
     }
@@ -112,6 +119,13 @@ module.exports = (sequelize) => {
 
       gst_rate: {
         type: DataTypes.DECIMAL(10, 2),
+        allowNull: false,
+        defaultValue: 0,
+      },
+
+
+      stock_unit: {
+        type: DataTypes.STRING(50),
         allowNull: false,
         defaultValue: 0,
       },

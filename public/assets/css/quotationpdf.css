@@ -1,0 +1,703 @@
+/*==================================================
+RESET
+==================================================*/
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+}
+
+
+/* MAIN FONT */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #333;
+  background: #fff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/*==================================================
+COMMON
+==================================================*/
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+.text-left {
+  text-align: left;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-bold {
+  font-weight: 700;
+}
+
+.page-break {
+  page-break-before: always;
+  break-before: page;
+}
+
+.no-break {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/*==================================================
+MAIN CONTAINER
+==================================================*/
+
+.invoice {
+  width: 100%;
+  background: #fff;
+}
+
+.invoice-content {
+  padding: 15px;
+  padding-bottom: 0;
+}
+/*==================================================
+DOCUMENT HEADER
+==================================================*/
+
+.invoice-header {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  page-break-after: avoid;
+  break-after: avoid;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.invoice-header img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/*==================================================
+DOCUMENT CONTENT HEADER
+==================================================*/
+
+.document-header {
+  margin: 15px 0 18px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+/*==================================================
+TITLE
+==================================================*/
+
+.tax-invoice-title {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.tax-invoice-title h1 {
+  margin: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: #222222;
+  text-transform: uppercase;
+}
+/*==================================================
+CUSTOMER / QUOTATION INFO
+==================================================*/
+
+.info-card {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  border: 1px solid #d7dde4;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.info-left,
+.info-right {
+  display: table-cell;
+  width: 50%;
+  padding: 12px 15px;
+  vertical-align: top;
+}
+
+.info-left {
+  border-right: 1px solid #d7dde4;
+}
+
+/*==================================================
+SECTION HEADING
+==================================================*/
+
+.section-heading {
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #555;
+}
+
+/*==================================================
+INFO TABLE
+==================================================*/
+
+.info-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.info-table tbody {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.info-table tr {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.info-table td {
+  padding: 5px 0;
+  vertical-align: top;
+  line-height: 1.45;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.info-table td:first-child {
+  width: 42%;
+  font-weight: 600;
+  color: #666;
+}
+
+.info-table td:last-child {
+  font-weight: 600;
+  color: #222;
+}
+
+/*==================================================
+ITEMS SECTION
+==================================================*/
+
+.items-section {
+  width: 100%;
+  margin: 0 0 18px;
+  page-break-inside: auto;
+  break-inside: auto;
+}
+
+/*==================================================
+ITEM TABLE
+==================================================*/
+
+.invoice-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border: 1px solid #cfd6de;
+  font-variant-numeric: tabular-nums;
+  page-break-inside: auto;
+  break-inside: auto;
+}
+
+/*==================================================
+TABLE HEADER
+==================================================*/
+
+.invoice-table thead {
+  display: table-header-group;
+}
+
+.invoice-table thead tr {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.invoice-table thead th {
+  padding: 5px 4px;
+  border: 1px solid #bcc8d5;
+  background: #dfeaf5;
+  color: #333;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.invoice-content {
+  padding: 15px;
+}
+
+.summary-section,
+.additional-section {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.additional-section-sign{
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+
+/*==================================================
+TABLE BODY
+==================================================*/
+
+.invoice-table tbody {
+  display: table-row-group;
+}
+
+.invoice-table tbody tr {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.invoice-table tbody td {
+  padding: 4px 5px;
+  border: 1px solid #dde3ea;
+font-size: 9.5px;
+
+  vertical-align: top;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/*==================================================
+COLUMN ALIGNMENT
+==================================================*/
+
+.invoice-table th:nth-child(1),
+.invoice-table td:nth-child(1) {
+  text-align: center;
+}
+
+.invoice-table th:nth-child(2),
+.invoice-table td:nth-child(2) {
+  text-align: left;
+}
+
+.invoice-table th:nth-child(3),
+.invoice-table td:nth-child(3),
+.invoice-table th:nth-child(4),
+.invoice-table td:nth-child(4),
+.invoice-table th:nth-child(5),
+.invoice-table td:nth-child(5) {
+  text-align: center;
+}
+
+.invoice-table th:nth-child(n + 6),
+.invoice-table td:nth-child(n + 6) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/*==================================================
+ITEM DETAILS
+==================================================*/
+
+.item-name {
+  margin-bottom: 2px;
+  font-weight: 700;
+  color: #222;
+}
+
+.item-description {
+  font-size: 9px;
+  line-height: 1.25;
+  color: #666;
+}
+
+/*==================================================
+CATEGORY ROW
+==================================================*/
+
+.category-row {
+  page-break-inside: avoid;
+  break-inside: avoid;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+.category-row td {
+  padding: 5px;
+  font-size: 10px;
+  border: 1px solid #d8ca84;
+  background: #fff3b5;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: left !important;
+}
+
+
+.sub-row td {
+  padding: 5px 6px;
+  font-size: 10px;
+}
+
+
+/*==================================================
+SUMMARY SECTION
+==================================================*/
+
+.summary-section {
+  width: 100%;
+  margin: 18px 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  page-break-before: auto;
+  break-before: auto;
+}
+
+/*==================================================
+TOTALS TABLE
+==================================================*/
+
+.totals-table {
+  width: 320px;
+  margin-left: auto;
+  border-collapse: collapse;
+  table-layout: fixed;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.totals-table tbody {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.totals-table tr {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.totals-table td {
+  padding: 6px 8px;
+  border: 1px solid #d8dee6;
+  font-size: 10px;
+
+
+  line-height: 1.45;
+  vertical-align: middle;
+}
+
+.total-title {
+  width: 55%;
+  background: #f7f8fa;
+  font-weight: 600;
+  text-align: left;
+  color: #555;
+}
+
+.total-amount {
+  width: 45%;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+  color: #222;
+}
+
+.grand-total-row {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.grand-total-row td {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-top: 2px solid #999;
+}
+
+.grand-total-title {
+  background: #eceff3;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  color: #222;
+}
+
+.grand-total-amount {
+  background: #eceff3;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+  color: #0b7d32;
+}
+/*==================================================
+ADDITIONAL SECTION
+==================================================*/
+
+.additional-section {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  margin-top: 18px;
+  border: 1px solid #d7dde4;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  page-break-before: auto;
+  break-before: auto;
+}
+
+/*==================================================
+LEFT / RIGHT COLUMN
+==================================================*/
+
+.terms-section,
+.bank-section {
+  display: table-cell;
+  width: 50%;
+  padding: 14px;
+  vertical-align: top;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.terms-section {
+  border-right: 1px solid #d7dde4;
+}
+
+/*==================================================
+TERMS
+==================================================*/
+
+.terms-section ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.terms-section li {
+  margin-bottom: 7px;
+  line-height: 1.55;
+  color: #555;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.terms-section li:last-child {
+  margin-bottom: 0;
+}
+
+/*==================================================
+BANK TABLE
+==================================================*/
+
+.bank-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.bank-table tbody {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.bank-table tr {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.bank-table td {
+  padding: 5px 0;
+  vertical-align: top;
+  line-height: 1.45;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.bank-table td:first-child {
+  width: 38%;
+  font-weight: 600;
+  color: #666;
+}
+
+.bank-table td:last-child {
+  font-weight: 600;
+  color: #222;
+}
+/*==================================================
+FOOTER
+==================================================*/
+
+/*==================================================
+HELPER CLASSES
+==================================================*/
+
+.no-break {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.page-break {
+  page-break-before: always;
+  break-before: page;
+}
+
+/*==================================================
+PRINT
+==================================================*/
+
+@media print {
+  .invoice {
+    width: 100%;
+  }
+
+  .invoice-table thead {
+    display: table-header-group;
+  }
+
+  .invoice-table tbody {
+    display: table-row-group;
+  }
+
+  .invoice-table tbody tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .document-header,
+  .info-card,
+  .summary-section,
+  .additional-section,
+
+
+}
+
+@media print {
+
+    .page-one {
+        margin-top: 0;
+    }
+
+
+    .page-two-onwards {
+        page-break-before: always;
+        break-before: page;
+        padding-top: 25mm;
+    }
+
+}
+
+
+
+/* new */
+
+
+/*==================================================
+SUBTOTAL ROW
+==================================================*/
+
+.sub-row td {
+  padding: 8px 6px;
+  background: #eef3f8;
+  border-top: 2px solid #b8c7d8;
+  border-bottom: 2px solid #b8c7d8;
+  font-weight: 700;
+  color: #2f3d4a;
+  vertical-align: middle;
+}
+
+.sub-row td:first-child {
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.sub-row td:nth-child(9) {
+  text-align: right;
+  white-space: nowrap;
+  color: #0b5394;
+  font-weight: 700;
+}
+
+.sub-row td:nth-child(11) {
+  text-align: right;
+  white-space: nowrap;
+  color: #198754;
+  font-weight: 700;
+}
+
+
+  /* ---- ADD THIS BLOCK ---- */
+  @page {
+    margin-top: 10mm;    /* space from top — applies to page 2, 3, 4... */
+    margin-bottom: 0mm;
+    margin-left: 0mm;
+    margin-right: 0mm;
+  }
+
+  @page :first {
+    margin-top: 0;        /* page 1 stays exactly as is — no top space */
+  }
+  /* ---- END BLOCK ---- */
+
+  thead {
+    display: table-header-group;   /* repeats table header on every page */
+  }
+
+  tr {
+    page-break-inside: avoid;      /* row won't split across 2 pages */
+  }
+
+
+.sub-total-cell{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    justify-content:flex-end;
+    text-align:right;
+}
+
+.sub-total-cell span,
+.sub-total-cell small{
+    width:100%;
+    text-align:right;
+    display:block;
+}

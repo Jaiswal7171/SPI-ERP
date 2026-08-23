@@ -2,15 +2,14 @@ const DocumentNumberUtil = require("../../utils/document-number.util");
 const {
     Invoice,
     InvoiceItem,
-    DeliveryChallanItem
+    DeliveryChallanItem,
+    QuotationItemHeading,
+    StockItem,
 } = require("../../models");
+const ApiError = require("../../utils/ApiError");
 
+const HTTP_STATUS = require("../../constants/httpStatus");
 class InvoiceRepository {
-
-
-
-
-
 
 
 
@@ -20,6 +19,13 @@ class InvoiceRepository {
         staffId,
         transaction
     ) {
+        if (!deliveryChallan.lead_id) {
+            throw new ApiError(
+                HTTP_STATUS.BAD_REQUEST,
+                "Delivery Challan does not have a lead_id"
+            );
+        }
+
         const invoiceNo =
             await DocumentNumberUtil.yearMonthNumberGenerate({
                 model: Invoice,
@@ -32,6 +38,7 @@ class InvoiceRepository {
                 lead_id: deliveryChallan.lead_id,
                 staff_id: staffId,
                 delivery_challan_id: deliveryChallan.id,
+
                 invoice_no: invoiceNo,
                 invoice_date: payload.invoice_date || new Date(),
 
@@ -39,18 +46,27 @@ class InvoiceRepository {
                 reference_no: payload.reference_no ?? null,
                 other_references: payload.other_references ?? null,
                 delivery_note: payload.delivery_note ?? null,
+
                 buyers_order_no: payload.buyers_order_no ?? null,
                 buyers_order_date: payload.buyers_order_date ?? null,
+
                 dispatch_doc_no: payload.dispatch_doc_no ?? null,
                 delivery_note_date: payload.delivery_note_date ?? null,
+
                 payment_terms: payload.payment_terms ?? null,
                 dispatched_through: payload.dispatched_through ?? null,
+
                 bill_of_lading_no: payload.bill_of_lading_no ?? null,
                 motor_vehicle_no: payload.motor_vehicle_no ?? null,
+
                 gst_mode: payload.gst_mode || "intra",
-                transport_charges: Number(payload.transport_charges || 0),
+
+                transport_charges:
+                    Number(payload.transport_charges || 0),
+
                 address: payload.address ?? null,
                 gstin: payload.gstin ?? null,
+
                 buyer_lead_name: payload.buyer_lead_name ?? null,
                 buyer_address: payload.buyer_address ?? null,
 
@@ -64,232 +80,242 @@ class InvoiceRepository {
 
 
 
-    static async finalizeInvoice(
-        invoice,
-        payload,
-        deliveryChallan,
-        transaction
-    ) {
-        const categories = payload.items || [];
+
+
+    static async finalizeInvoice(invoice, payload, deliveryChallan, transaction) {
+        const items = payload.items || [];
 
         if (!invoice) {
-            throw new ApiError(
-                HTTP_STATUS.BAD_REQUEST,
-                "Invoice not found"
-            );
+            throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Invoice not found");
         }
 
         if (!deliveryChallan) {
-            throw new ApiError(
-                HTTP_STATUS.BAD_REQUEST,
-                "Delivery Challan not found"
-            );
+            throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Delivery Challan not found");
         }
 
-        if (!categories.length) {
-            throw new ApiError(
-                HTTP_STATUS.BAD_REQUEST,
-                "Invoice items are required"
-            );
+        if (!items.length) {
+            throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Invoice items are required");
         }
 
-        const payloadItems = [];
+        const deliveryChallanItems = await DeliveryChallanItem.findAll({
+            where: {
+                delivery_challan_id: deliveryChallan.id
+            },
+            include: [
+                {
+                    model: QuotationItemHeading,
+                    as: "quotationItemHeading",
+                    attributes: ["id", "show_items_in_invoice"]
+                }
+            ],
+            transaction
+        });
 
-        for (const category of categories) {
-            const products = category.products || [];
-
-            for (const product of products) {
-                payloadItems.push({
-                    ...product,
-                    quotation_item_heading_id:
-                        Number(category.quotation_item_heading_id),
-                    quotation_item_unit:
-                        category.quotation_item_unit ||
-                        product.quotation_item_unit ||
-                        null,
-                });
-            }
-        }
-
-        if (!payloadItems.length) {
-            throw new ApiError(
-                HTTP_STATUS.BAD_REQUEST,
-                "Invoice products are required"
-            );
-        }
-
-        const deliveryChallanItems =
-            await DeliveryChallanItem.findAll({
-                where: {
-                    delivery_challan_id: deliveryChallan.id,
-                },
-                transaction,
-            });
-
-        if (!deliveryChallanItems.length) {
-            throw new ApiError(
-                HTTP_STATUS.BAD_REQUEST,
-                "Delivery Challan items not found"
-            );
-        }
-
-        const dcItemMap = new Map();
-
-        for (const dcItem of deliveryChallanItems) {
-            dcItemMap.set(Number(dcItem.id), dcItem);
-        }
-
-        const CGST = Number(
-            process.env.CGST_PERCENTAGE || 9
+        const dcItemMap = new Map(
+            deliveryChallanItems.map((item) => [
+                Number(item.id),
+                item
+            ])
         );
 
-        const SGST = Number(
-            process.env.SGST_PERCENTAGE || 9
-        );
-
-        const IGST = Number(
-            process.env.APPLIED_GST || 18
-        );
-
-        const isInterState =
-            invoice.gst_mode === "inter";
-
+        const CGST = Number(process.env.CGST_PERCENTAGE || 9);
+        const SGST = Number(process.env.SGST_PERCENTAGE || 9);
+        const IGST = Number(process.env.APPLIED_GST || 18);
+        const isInterState = invoice.gst_mode === "inter";
         const invoiceItems = [];
         let totalAmount = 0;
 
-        for (const item of payloadItems) {
-            const dcItemId = Number(
-                item.delivery_challan_item_id
-            );
+        for (const category of items) {
+            const categoryItems =
+                Array.isArray(category.products) && category.products.length > 0
+                    ? category.products
+                    : [category];
 
-            if (!Number.isInteger(dcItemId) || dcItemId <= 0) {
-                throw new ApiError(
-                    HTTP_STATUS.BAD_REQUEST,
-                    "Invalid Delivery Challan item ID"
+            for (const item of categoryItems) {
+                const dcItemId = Number(item.delivery_challan_item_id);
+
+                if (!dcItemId) {
+                    throw new ApiError(
+                        HTTP_STATUS.BAD_REQUEST,
+                        "Delivery Challan item ID is required"
+                    );
+                }
+
+                const dcItem = dcItemMap.get(dcItemId);
+
+                if (!dcItem) {
+                    throw new ApiError(
+                        HTTP_STATUS.BAD_REQUEST,
+                        `Invalid Delivery Challan item: ${dcItemId}`
+                    );
+                }
+
+                const heading = dcItem.quotationItemHeading;
+
+                if (!heading) {
+                    throw new ApiError(
+                        HTTP_STATUS.BAD_REQUEST,
+                        `Quotation item heading not found for Delivery Challan item: ${dcItemId}`
+                    );
+                }
+
+                const headingId = Number(heading.id);
+                const showItems = Boolean(heading.show_items_in_invoice);
+
+                let productId = null;
+
+                if (
+                    item.product_id !== undefined &&
+                    item.product_id !== null &&
+                    item.product_id !== ""
+                ) {
+                    productId = Number(item.product_id);
+
+                    if (!Number.isInteger(productId) || productId <= 0) {
+                        throw new ApiError(
+                            HTTP_STATUS.BAD_REQUEST,
+                            `Invalid product ID: ${item.product_id}`
+                        );
+                    }
+
+                    if (Number(dcItem.product_id) !== productId) {
+                        throw new ApiError(
+                            HTTP_STATUS.BAD_REQUEST,
+                            `Product ${productId} does not belong to Delivery Challan item ${dcItemId}`
+                        );
+                    }
+                }
+
+                if (showItems && !productId) {
+                    throw new ApiError(
+                        HTTP_STATUS.BAD_REQUEST,
+                        `Product ID is required for Delivery Challan item: ${dcItemId}`
+                    );
+                }
+
+                const weight =
+                    item.weight !== "" &&
+                        item.weight !== null &&
+                        item.weight !== undefined
+                        ? Number(item.weight)
+                        : null;
+
+                if (weight !== null && weight < 0) {
+                    throw new ApiError(
+                        HTTP_STATUS.BAD_REQUEST,
+                        "Weight cannot be negative"
+                    );
+                }
+
+                const rmtQty =
+                    item.rmt_qty !== "" &&
+                        item.rmt_qty !== null &&
+                        item.rmt_qty !== undefined
+                        ? Number(item.rmt_qty)
+                        : null;
+
+                if (rmtQty !== null && rmtQty < 0) {
+                    throw new ApiError(
+                        HTTP_STATUS.BAD_REQUEST,
+                        "RMT quantity cannot be negative"
+                    );
+                }
+
+                const qty = Number(item.qty || 0);
+
+                if (qty < 0) {
+                    throw new ApiError(
+                        HTTP_STATUS.BAD_REQUEST,
+                        "Quantity cannot be negative"
+                    );
+                }
+
+                const rate = Number(item.rate || 0);
+
+                if (rate < 0) {
+                    throw new ApiError(
+                        HTTP_STATUS.BAD_REQUEST,
+                        "Rate cannot be negative"
+                    );
+                }
+
+                const billableQty =
+                    rmtQty !== null && rmtQty > 0
+                        ? rmtQty
+                        : weight !== null && weight > 0
+                            ? weight
+                            : qty;
+
+                const amount = Number((billableQty * rate).toFixed(2));
+
+                let cgstAmount = 0;
+                let sgstAmount = 0;
+                let igstAmount = 0;
+
+                if (isInterState) {
+                    igstAmount = Number((amount * IGST / 100).toFixed(2));
+                } else {
+                    cgstAmount = Number((amount * CGST / 100).toFixed(2));
+                    sgstAmount = Number((amount * SGST / 100).toFixed(2));
+                }
+
+                const gstAmount = Number(
+                    (cgstAmount + sgstAmount + igstAmount).toFixed(2)
                 );
+
+                const grandTotalAmount = Number(
+                    (amount + gstAmount).toFixed(2)
+                );
+
+                invoiceItems.push({
+                    invoice_id: invoice.id,
+                    delivery_challan_id: deliveryChallan.id,
+                    delivery_challan_item_id: dcItem.id,
+                    quotation_item_heading_id: headingId,
+                    product_id: productId,
+                    quotation_item_unit: dcItem.quotation_item_unit || "PCS",
+                    total_weight:
+                        weight !== null
+                            ? Number(weight.toFixed(2))
+                            : null,
+                    rmt_qty:
+                        rmtQty !== null
+                            ? Number(rmtQty.toFixed(2))
+                            : null,
+                    total_qty: Math.trunc(qty),
+                    rate: Number(rate.toFixed(2)),
+                    total_amount: amount,
+                    applied_cgst: isInterState ? 0 : CGST,
+                    cgst_total_amount: cgstAmount,
+                    applied_sgst: isInterState ? 0 : SGST,
+                    sgst_total_amount: sgstAmount,
+                    applied_igst: isInterState ? IGST : 0,
+                    igst_total_amount: igstAmount,
+                    gst_total_amount: gstAmount,
+                    grand_total_amount: grandTotalAmount,
+                    uom_id: dcItem.uom_id
+                });
+
+                totalAmount += amount;
             }
-
-            const dcItem = dcItemMap.get(dcItemId);
-
-            if (!dcItem) {
-                throw new ApiError(
-                    HTTP_STATUS.BAD_REQUEST,
-                    `Invalid Delivery Challan item: ${dcItemId}`
-                );
-            }
-
-            const weight = Number(item.weight || 0);
-
-            const rmtQty =
-                item.rmt_qty !== null &&
-                    item.rmt_qty !== undefined &&
-                    item.rmt_qty !== ""
-                    ? Number(item.rmt_qty)
-                    : null;
-
-            const qty = Number(item.qty || 0);
-            const rate = Number(item.rate || 0);
-
-            let billableQty = 0;
-
-            if (rmtQty !== null && rmtQty > 0) {
-                billableQty = rmtQty;
-            } else if (weight > 0) {
-                billableQty = weight;
-            } else {
-                billableQty = qty;
-            }
-
-            const amount = Number(
-                (billableQty * rate).toFixed(2)
-            );
-
-            const invoiceItem = {
-                invoice_id: invoice.id,
-                delivery_challan_id: deliveryChallan.id,
-                delivery_challan_item_id: dcItem.id,
-                quotation_item_heading_id:
-                    Number(item.quotation_item_heading_id),
-                quotation_item_unit:
-                    item.quotation_item_unit ||
-                    dcItem.quotation_item_unit ||
-                    "PCS",
-                total_weight: weight,
-                rmt_qty: rmtQty,
-                total_qty: qty,
-                rate: rate,
-                total_amount: amount,
-                applied_cgst: 0,
-                cgst_total_amount: 0,
-                applied_sgst: 0,
-                sgst_total_amount: 0,
-                applied_igst: 0,
-                igst_total_amount: 0,
-                gst_total_amount: 0,
-                grand_total_amount: 0,
-                uom_id: dcItem.uom_id,
-            };
-
-            if (isInterState) {
-                invoiceItem.applied_igst = IGST;
-
-                invoiceItem.igst_total_amount = Number(
-                    (amount * IGST / 100).toFixed(2)
-                );
-
-                invoiceItem.gst_total_amount =
-                    invoiceItem.igst_total_amount;
-            } else {
-                invoiceItem.applied_cgst = CGST;
-                invoiceItem.applied_sgst = SGST;
-
-                invoiceItem.cgst_total_amount = Number(
-                    (amount * CGST / 100).toFixed(2)
-                );
-
-                invoiceItem.sgst_total_amount = Number(
-                    (amount * SGST / 100).toFixed(2)
-                );
-
-                invoiceItem.gst_total_amount = Number(
-                    (
-                        invoiceItem.cgst_total_amount +
-                        invoiceItem.sgst_total_amount
-                    ).toFixed(2)
-                );
-            }
-
-            invoiceItem.grand_total_amount = Number(
-                (
-                    amount +
-                    invoiceItem.gst_total_amount
-                ).toFixed(2)
-            );
-
-            invoiceItems.push(invoiceItem);
-            totalAmount += amount;
         }
 
-        totalAmount = Number(
-            totalAmount.toFixed(2)
-        );
+        if (!invoiceItems.length) {
+            throw new ApiError(
+                HTTP_STATUS.BAD_REQUEST,
+                "No invoice items to save"
+            );
+        }
 
-        await InvoiceItem.bulkCreate(
-            invoiceItems,
-            {
-                transaction,
-            }
-        );
+        totalAmount = Number(totalAmount.toFixed(2));
 
-        const transportCharges = Number(
-            invoice.transport_charges || 0
-        );
+        await InvoiceItem.bulkCreate(invoiceItems, {
+            transaction
+        });
 
+        const transportCharges = Number(invoice.transport_charges || 0);
         const taxableAmount = Number(
-            (
-                totalAmount +
-                transportCharges
-            ).toFixed(2)
+            (totalAmount + transportCharges).toFixed(2)
         );
 
         let cgst = 0;
@@ -297,63 +323,29 @@ class InvoiceRepository {
         let igst = 0;
 
         if (isInterState) {
-            igst = Number(
-                (
-                    taxableAmount * IGST / 100
-                ).toFixed(2)
-            );
+            igst = Number((taxableAmount * IGST / 100).toFixed(2));
         } else {
-            cgst = Number(
-                (
-                    taxableAmount * CGST / 100
-                ).toFixed(2)
-            );
-
-            sgst = Number(
-                (
-                    taxableAmount * SGST / 100
-                ).toFixed(2)
-            );
+            cgst = Number((taxableAmount * CGST / 100).toFixed(2));
+            sgst = Number((taxableAmount * SGST / 100).toFixed(2));
         }
 
-        const gst = Number(
-            (
-                cgst +
-                sgst +
-                igst
-            ).toFixed(2)
-        );
-
-        const grand = Number(
-            (
-                taxableAmount +
-                gst
-            ).toFixed(2)
-        );
+        const gst = Number((cgst + sgst + igst).toFixed(2));
+        const grand = Number((taxableAmount + gst).toFixed(2));
 
         await invoice.update(
             {
-                applied_cgst:
-                    isInterState ? 0 : CGST,
-                cgst_total_amount:
-                    cgst,
-                applied_sgst:
-                    isInterState ? 0 : SGST,
-                sgst_total_amount:
-                    sgst,
-                applied_igst:
-                    isInterState ? IGST : 0,
-                igst_total_amount:
-                    igst,
-                gst_total_amount:
-                    gst,
-                total_amount:
-                    totalAmount,
-                grand_total_amount:
-                    grand,
+                applied_cgst: isInterState ? 0 : CGST,
+                cgst_total_amount: cgst,
+                applied_sgst: isInterState ? 0 : SGST,
+                sgst_total_amount: sgst,
+                applied_igst: isInterState ? IGST : 0,
+                igst_total_amount: igst,
+                gst_total_amount: gst,
+                total_amount: totalAmount,
+                grand_total_amount: grand
             },
             {
-                transaction,
+                transaction
             }
         );
 
@@ -369,8 +361,147 @@ class InvoiceRepository {
             igst,
             gst,
             grand_total: grand,
-            item_count: invoiceItems.length,
+            item_count: invoiceItems.length
         };
+    }
+
+
+
+
+    static async deductInvoiceStock(invoiceId, transaction) {
+        const invoiceItems = await InvoiceItem.findAll({
+            where: {
+                invoice_id: invoiceId
+            },
+            transaction
+        });
+
+        for (const item of invoiceItems) {
+            const productId = Number(item.product_id);
+
+            if (!Number.isInteger(productId) || productId <= 0) {
+                continue;
+            }
+
+            const unit = String(
+                item.quotation_item_unit || ""
+            ).trim().toUpperCase();
+
+            let deductQuantity = 0;
+
+            switch (unit) {
+                case "NOS":
+                case "PCS":
+                    deductQuantity = Number(item.total_qty || 0);
+                    break;
+
+                case "KG":
+                    deductQuantity = Number(item.total_weight || 0);
+                    break;
+
+                case "G":
+                    deductQuantity =
+                        Number(item.total_weight || 0) / 1000;
+                    break;
+
+                case "TON":
+                    deductQuantity =
+                        Number(item.total_weight || 0) * 1000;
+                    break;
+
+                case "RMT":
+                case "M":
+                    deductQuantity = Number(item.rmt_qty || 0);
+                    break;
+
+                case "MM":
+                    deductQuantity =
+                        Number(item.rmt_qty || 0) / 1000;
+                    break;
+
+                case "CM":
+                    deductQuantity =
+                        Number(item.rmt_qty || 0) / 100;
+                    break;
+
+                case "FT":
+                    deductQuantity =
+                        Number(item.rmt_qty || 0) * 0.3048;
+                    break;
+
+                case "IN":
+                    deductQuantity =
+                        Number(item.rmt_qty || 0) * 0.0254;
+                    break;
+
+                case "SQM":
+                    deductQuantity = Number(item.total_qty || 0);
+                    break;
+
+                case "SQFT":
+                    deductQuantity =
+                        Number(item.total_qty || 0) * 0.092903;
+                    break;
+
+                case "NA":
+                    continue;
+
+                default:
+                    throw new ApiError(
+                        HTTP_STATUS.BAD_REQUEST,
+                        `Unsupported stock unit: ${unit} for product ${productId}`
+                    );
+            }
+
+            if (
+                !Number.isFinite(deductQuantity) ||
+                deductQuantity <= 0
+            ) {
+                continue;
+            }
+
+            const stockItem = await StockItem.findOne({
+                where: {
+                    stock_product_id: productId
+                },
+                transaction,
+                lock: transaction.LOCK.UPDATE
+            });
+
+            if (!stockItem) {
+                throw new ApiError(
+                    HTTP_STATUS.BAD_REQUEST,
+                    `Stock item not found for product ${productId}`
+                );
+            }
+
+            const currentStock = Number(
+                stockItem.current_quantity || 0
+            );
+
+            if (currentStock < deductQuantity) {
+                throw new ApiError(
+                    HTTP_STATUS.BAD_REQUEST,
+                    `Insufficient stock for product ${productId}. ` +
+                    `Available: ${currentStock}, Required: ${deductQuantity}`
+                );
+            }
+
+            stockItem.current_quantity = Number(
+                (currentStock - deductQuantity).toFixed(3)
+            );
+
+            stockItem.outward_quantity = Number(
+                (
+                    Number(stockItem.outward_quantity || 0) +
+                    deductQuantity
+                ).toFixed(3)
+            );
+
+            await stockItem.save({
+                transaction
+            });
+        }
     }
 }
 

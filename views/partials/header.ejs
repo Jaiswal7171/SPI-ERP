@@ -107,7 +107,7 @@
            <div id="user-dropdown-detailed" class="topbar-item nav-user">
              <div class="dropdown">
                <a class="topbar-link dropdown-toggle drop-arrow-none px-2" data-bs-toggle="dropdown" href="#!" aria-haspopup="false" aria-expanded="false">
-                 <img src="<%= auth.avatar %>" class="rounded-circle me-lg-2 d-flex" style="width:40px; height:40px; object-fit:cover; border-radius:50%;" alt="user-image" />
+                 <img src="<%= auth?.avatar || '/assets/images/staffdefault.webp' %>" class="rounded-circle me-lg-2 d-flex" style="width:40px; height:40px; object-fit:cover; border-radius:50%;" alt="user-image" onerror="this.onerror=null; this.src='/assets/images/staffdefault.webp';" />
                  <div class="d-lg-flex align-items-center gap-1 d-none">
                    <span>
                      <h5 class="my-0 lh-1 pro-username">
@@ -131,12 +131,12 @@
                  <div class="dropdown-header noti-title">
                    <h6 class="text-overflow m-0">Welcome back 👋!</h6>
                  </div>
-                 <% if (hasPermission("PROFILE_VIEW")) { %>
+                 <!-- <% if (hasPermission("PROFILE_VIEW")) { %>
                  <a href="/profile" class="dropdown-item">
                    <i class="ti ti-user-circle me-1 fs-lg align-middle"></i>
                    <span class="align-middle">Profile</span>
                  </a>
-                 <% } %>
+                 <% } %> -->
 
 
                  <a href="javascript:void(0);" class="dropdown-item">

@@ -25,10 +25,10 @@ class QuotationController {
 
 
 
-
-
   static async dropdown(req, res, next) {
     try {
+      const loggedInUserId = req.user.id;
+
       const search = (req.query.search || "")
         .trim()
         .replace(/\s+/g, " ");
@@ -37,12 +37,13 @@ class QuotationController {
         return res.json([]);
       }
 
-      // Escape SQL LIKE wildcards
       const escapedSearch = search.replace(/[%_\\]/g, "\\$&");
 
       const leads = await Lead.findAll({
         attributes: ["id", "uuid", "lead_name"],
         where: {
+          added_by: loggedInUserId,
+
           lead_name: {
             [Op.like]: `%${escapedSearch}%`,
           },
@@ -370,55 +371,55 @@ class QuotationController {
 
 
   static async deleteQuotationItem(req, res, next) {
-  const { id } = req.params;
+    const { id } = req.params;
 
-  if (!id || isNaN(Number(id))) {
-    throw new AppError("Invalid quotation item id", 400);
+    if (!id || isNaN(Number(id))) {
+      throw new AppError("Invalid quotation item id", 400);
+    }
+
+    const deletedCount = await QuotationItem.destroy({
+      where: {
+        id: Number(id),
+      },
+    });
+
+    if (deletedCount === 0) {
+      throw new AppError("Quotation item not found", 404);
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Quotation item deleted successfully",
+    });
   }
-
-  const deletedCount = await QuotationItem.destroy({
-    where: {
-      id: Number(id),
-    },
-  });
-
-  if (deletedCount === 0) {
-    throw new AppError("Quotation item not found", 404);
-  }
-
-  return res.status(200).json({
-    success: true,
-    message: "Quotation item deleted successfully",
-  });
-}
 
 
 
 
   static async deleteQuotationBlock(req, res, next) {
- const { quotationId, headingId } = req.params;
+    const { quotationId, headingId } = req.params;
 
     if (!quotationId || isNaN(Number(quotationId)) || !headingId || isNaN(Number(headingId))) {
-        throw new AppError('Invalid quotation or heading id', 400);
+      throw new AppError('Invalid quotation or heading id', 400);
     }
 
     const deletedCount = await QuotationItem.destroy({
-        where: {
-            quotation_id: Number(quotationId),
-            quotation_item_heading_id: Number(headingId)
-        }
+      where: {
+        quotation_id: Number(quotationId),
+        quotation_item_heading_id: Number(headingId)
+      }
     });
 
     if (deletedCount === 0) {
-        throw new AppError('No items found for this heading in the quotation', 404);
+      throw new AppError('No items found for this heading in the quotation', 404);
     }
 
     return res.status(200).json({
-        success: true,
-        message: `Deleted ${deletedCount} item(s) from block`,
-        deletedCount
+      success: true,
+      message: `Deleted ${deletedCount} item(s) from block`,
+      deletedCount
     });
-}
+  }
 
 
 

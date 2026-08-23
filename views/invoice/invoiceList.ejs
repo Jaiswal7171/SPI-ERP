@@ -199,7 +199,7 @@
                             <i class="ti ti-eye fs-lg text-info"></i>
                           </a>
 
-                          <a href="/invoice/issued-material/<%= invoice.id %>/<%= invoice.uuid %>" target="_blank" rel="noopener noreferrer" class="btn btn-default btn-icon btn-sm" title="Issue Material">
+                          <a href="/invoice/edit/<%= invoice.id %>/<%= invoice.uuid %>" target="_blank" rel="noopener noreferrer" class="btn btn-default btn-icon btn-sm" title="Issue Material">
                             <i class="ti ti-tool fs-lg text-primary"></i>
                           </a>
 
@@ -256,28 +256,7 @@
       </div>
       <!-- container -->
 
-      <!-- Footer Start -->
-      <footer class="footer">
-        <div class="container-fluid">
-          <div class="row">
-            <div class="col-md-6 text-center text-md-start">
-              <script>
-                document.write(new Date().getFullYear())
-              </script>
-              © Paces - By <span class="fw-bold text-decoration-underline text-uppercase text-reset fs-12">Coderthemes</span>
-            </div>
-            <div class="col-md-6">
-              <div class="d-none d-md-flex justify-content-end gap-3">
-                <a href="javascript: void(0);" class="link-reset">About</a>
-                <a href="javascript: void(0);" class="link-reset">Support</a>
-                <a href="javascript: void(0);" class="link-reset">Contact Us</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </footer>
-      <!-- end Footer -->
-
+      <%- include('../partials/footer.ejs') %>
     </div>
   </div>
 

@@ -111,8 +111,10 @@
 
 
                 <tr>
-                  <td>Marketing Person</td>
-                  <td><%= quotation.marketing_person || 'NA' %></td>
+                  <td>Sales Person Name</td>
+                  <td> <%= capitalize(
+        `${quotation.creator?.first_name || ""} ${quotation.creator?.last_name || ""}`
+      ) %></td>
                 </tr>
 
               </tbody>

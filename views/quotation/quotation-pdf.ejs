@@ -5,11 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>Quotation</title>
-  <link rel="stylesheet" href="http://localhost:4000/assets/css/pdfcss.css">
+  <link rel="stylesheet" href="http://localhost:4000/assets/css/quotationpdf.css">
+  
 </head>
 
 <body>
   <div class="invoice">
+
+
     <header class="invoice-header">
       <img src="http://localhost:4000/assets/images/invoiceHeaders/header.jpeg" alt="Sai Prime Industries Header">
     </header>
@@ -50,12 +53,15 @@
                 </tr>
 
 
-
                 <tr>
                   <td>Contact Person</td>
                   <td><%= capitalize(quotation.lead?.contact_person_name || 'NA') %></td>
                 </tr>
 
+                <tr>
+                  <td>Project Name</td>
+                  <td><%= capitalize(quotation.project?.project_name || 'NA') %></td>
+                </tr>
 
 
                 <tr>

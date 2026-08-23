@@ -347,6 +347,16 @@ Regards,
                         </div>
 
 
+                        <div class="col-5 lbl party-text">
+                          <strong>Sales Person Name</strong>
+                        </div>
+                        <div class="col-7 val">
+                          <%= capitalize(
+        `${quotation.creator?.first_name || ""} ${quotation.creator?.last_name || ""}`
+      ) %>
+                        </div>
+
+
 
                       </div>
                     </div>

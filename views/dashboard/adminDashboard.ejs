@@ -48,7 +48,7 @@
                       <div class="overflow-hidden flex-shrink-0">
                         <h3 class="fw-normal text-reset fs-20 lh-base">
                           <span class="text-muted fs-base text-uppercase h5">Good Day,</span> <br />
-                          <b>Gaurav !</b>
+                          <b> <%= auth.first_name %> !</b>
                         </h3>
                       </div>
                       <div class="flex-grow-1 text-end">
@@ -329,7 +329,7 @@
                 <div class="card card-h-100">
                   <div class="card-header justify-content-between">
                     <h4 class="card-title">Recent Activity</h4>
-                  
+
                   </div>
 
 
@@ -408,99 +408,80 @@
             <div data-table data-table-rows-per-page="6" class="card card-h-100">
               <div class="card-header justify-content-between">
                 <h4 class="card-title">Recent Challan</h4>
-                <div>
-                  <a href="#" class="btn btn-sm btn-default"><i class="ti ti-cloud-upload me-1"></i> Export</a>
-                  <a href="#" class="btn btn-sm btn-light"><i class="ti ti-download me-1"></i> Import</a>
-                </div>
               </div>
+
               <div class="card-body p-0">
                 <div class="table-responsive">
                   <table class="table table-custom table-centered table-hover w-100 mb-0">
+
                     <thead class="table-light text-nowrap">
                       <tr>
-                        <th>Challan No</th>
+                        <th>Sr. No.</th>
                         <th>Lead Name</th>
-                        <th>Contact Person</th>
-                        <th>Created By</th>
-                        <th>Date</th>
-                        <th>Status</th>
+                        <th>Challan No</th>
+                        <th>Challan Date</th>
+                        <th>Vehicle No</th>
+                        <th>Action</th>
                       </tr>
                     </thead>
 
                     <tbody class="text-nowrap">
 
+                      <% if (challans && challans.length > 0) { %>
+
+                      <% challans.forEach((challan, index) => { %>
+
                       <tr>
-                        <td><strong>DC-2026-001</strong></td>
-                        <td>ABC Industries</td>
-                        <td>Rahul Sharma</td>
-                        <td>Admin User</td>
-                        <td>14 Jul 2026</td>
                         <td>
-                          <span class="badge bg-success-subtle text-success px-2 py-1 rounded-pill">
-                            Delivered
-                          </span>
+                          <%= index + 1 %>
+                        </td>
+
+                        <td class="table-scroll-cell">
+                          <%= challan.lead?.lead_name || "-" %>
+                        </td>
+
+                        <td>
+                          <strong>
+                            <%= challan.challan_no || "-" %>
+                          </strong>
+                        </td>
+
+
+
+                        <td>
+                          <%= challan.challan_date ? formatDateTime(challan.challan_date) : "NA" %>
+                        </td>
+
+
+
+                        <td>
+                          <%= challan.vehicle_no || "-" %>
+                        </td>
+
+                        <td>
+                          <a href="/deliveryChallan/view/<%= challan.id %>/<%= challan.uuid %>" class="btn btn-sm btn-primary">
+                            View
+                          </a>
                         </td>
                       </tr>
 
+                      <% }) %>
+
+                      <% } else { %>
+
                       <tr>
-                        <td><strong>DC-2026-002</strong></td>
-                        <td>XYZ Engineering</td>
-                        <td>Amit Patel</td>
-                        <td>John Doe</td>
-                        <td>13 Jul 2026</td>
-                        <td>
-                          <span class="badge bg-warning-subtle text-warning px-2 py-1 rounded-pill">
-                            Pending
-                          </span>
+                        <td colspan="6" class="text-center py-4">
+                          No recent delivery challans found.
                         </td>
                       </tr>
 
-                      <tr>
-                        <td><strong>DC-2026-003</strong></td>
-                        <td>Shree Steel</td>
-                        <td>Vikas Singh</td>
-                        <td>Admin User</td>
-                        <td>12 Jul 2026</td>
-                        <td>
-                          <span class="badge bg-info-subtle text-info px-2 py-1 rounded-pill">
-                            In Transit
-                          </span>
-                        </td>
-                      </tr>
-
-                      <tr>
-                        <td><strong>DC-2026-004</strong></td>
-                        <td>Metro Plastics</td>
-                        <td>Sanjay Kumar</td>
-                        <td>Priya Shah</td>
-                        <td>11 Jul 2026</td>
-                        <td>
-                          <span class="badge bg-success-subtle text-success px-2 py-1 rounded-pill">
-                            Delivered
-                          </span>
-                        </td>
-                      </tr>
-
-                      <tr>
-                        <td><strong>DC-2026-005</strong></td>
-                        <td>Global Packaging</td>
-                        <td>Rohit Mehta</td>
-                        <td>Admin User</td>
-                        <td>10 Jul 2026</td>
-                        <td>
-                          <span class="badge bg-danger-subtle text-danger px-2 py-1 rounded-pill">
-                            Cancelled
-                          </span>
-                        </td>
-                      </tr>
+                      <% } %>
 
                     </tbody>
+
                   </table>
                 </div>
-                <!-- end table-responsive -->
               </div>
-              <!-- end card-body -->
-
               <div class="card-footer border-0">
                 <div class="d-flex justify-content-between align-items-center">
                   <div data-table-pagination-info="products"></div>
@@ -519,93 +500,87 @@
                   <a href="#" class="btn btn-sm btn-light"><i class="ti ti-download me-1"></i> Import</a>
                 </div>
               </div>
+
               <div class="card-body p-0">
                 <div class="table-responsive">
+
                   <table class="table table-custom table-centered table-hover w-100 mb-0">
+
                     <thead class="table-light text-nowrap">
                       <tr>
+                        <th>Sr. No.</th>
                         <th>Invoice No</th>
                         <th>Lead Name</th>
-                        <th>Contact Person</th>
                         <th>Created By</th>
                         <th>Date</th>
-                        <th>Status</th>
+                        <th>Action</th>
                       </tr>
                     </thead>
 
                     <tbody class="text-nowrap">
 
+                      <% if (invoices && invoices.length > 0) { %>
+
+                      <% invoices.forEach((invoice, index) => { %>
+
                       <tr>
-                        <td><strong>INV-2026-001</strong></td>
-                        <td>ABC Industries</td>
-                        <td>Rahul Sharma</td>
-                        <td>Admin User</td>
-                        <td>14 Jul 2026</td>
+
                         <td>
-                          <span class="badge bg-success-subtle text-success px-2 py-1 rounded-pill">
-                            Paid
-                          </span>
+                          <%= index + 1 %>
+                        </td>
+
+                        <td>
+                          <strong>
+                            <%= invoice.invoice_no || "-" %>
+                          </strong>
+                        </td>
+
+                        <td class="table-scroll-cell">
+                          <%= invoice.lead?.lead_name || "-" %>
+                        </td>
+
+
+
+                        <td>
+                          <%= invoice.lead?.creator
+                                    ? `${invoice.lead.creator.first_name} ${invoice.lead.creator.last_name}`
+                                    : "-"
+                                %>
+                        </td>
+
+
+                        <td>
+                          <%= invoice.created_at ? formatDateTime(invoice.created_at) : "NA" %>
+                        </td>
+
+
+
+                        <td>
+                          <a href="/invoice/view/<%= invoice.id %>/<%= invoice.uuid %>" class="btn btn-sm btn-primary">
+                            View
+                          </a>
+                        </td>
+
+                      </tr>
+
+                      <% }) %>
+
+                      <% } else { %>
+
+                      <tr>
+                        <td colspan="7" class="text-center py-4">
+                          No recent invoices found.
                         </td>
                       </tr>
 
-                      <tr>
-                        <td><strong>INV-2026-002</strong></td>
-                        <td>XYZ Engineering</td>
-                        <td>Amit Patel</td>
-                        <td>John Doe</td>
-                        <td>13 Jul 2026</td>
-                        <td>
-                          <span class="badge bg-warning-subtle text-warning px-2 py-1 rounded-pill">
-                            Pending
-                          </span>
-                        </td>
-                      </tr>
-
-                      <tr>
-                        <td><strong>INV-2026-003</strong></td>
-                        <td>Shree Steel</td>
-                        <td>Vikas Singh</td>
-                        <td>Priya Shah</td>
-                        <td>12 Jul 2026</td>
-                        <td>
-                          <span class="badge bg-info-subtle text-info px-2 py-1 rounded-pill">
-                            Partially Paid
-                          </span>
-                        </td>
-                      </tr>
-
-                      <tr>
-                        <td><strong>INV-2026-004</strong></td>
-                        <td>Metro Plastics</td>
-                        <td>Sanjay Kumar</td>
-                        <td>Admin User</td>
-                        <td>11 Jul 2026</td>
-                        <td>
-                          <span class="badge bg-success-subtle text-success px-2 py-1 rounded-pill">
-                            Paid
-                          </span>
-                        </td>
-                      </tr>
-
-                      <tr>
-                        <td><strong>INV-2026-005</strong></td>
-                        <td>Global Packaging</td>
-                        <td>Rohit Mehta</td>
-                        <td>Neha Joshi</td>
-                        <td>10 Jul 2026</td>
-                        <td>
-                          <span class="badge bg-danger-subtle text-danger px-2 py-1 rounded-pill">
-                            Overdue
-                          </span>
-                        </td>
-                      </tr>
+                      <% } %>
 
                     </tbody>
+
                   </table>
+
                 </div>
-                <!-- end table-respo.-->
               </div>
-              <!-- end card-body-->
 
               <div class="card-footer border-0">
                 <div class="d-flex justify-content-between align-items-center">

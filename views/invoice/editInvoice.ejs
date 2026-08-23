@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+
+
+<head>
+  <meta charset="utf-8" />
+  <title>Create Staff | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- App favicon -->
+
+  <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <!-- Theme Config Js -->
+  <script src="/assets/js/config.js"></script>
+  <script src="demo.js"></script>
+
+  <!-- Vendor css -->
+  <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+
+  <!-- App css -->
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+
+<body>
+  <!-- Begin page -->
+  <div class="wrapper">
+
+
+    <%- include('../partials/header.ejs') %>
+    <%- include('../partials/navbar.ejs') %>
+
+
+
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Add Staff</h4>
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">HRMs</a></li>
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Staff</a></li>
+              <li class="breadcrumb-item active">Create</li>
+            </ol>
+          </div>
+        </div>
+
+
+
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <!-- Card Header -->
+              <div class="card-header card-tabs d-flex align-items-center py-2 px-3 bg-white">
+                <div class="flex-grow-1">
+                  <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="
+                  background:#e8f8ee;
+                  color:#198754;
+                  border-left:5px solid #198754;
+                  box-shadow:0 2px 8px rgba(25,135,84,.15);
+                  font-size:15px;
+              ">
+                    <i class="bi bi-person-fill me-2"></i> Personal Details
+                  </span>
+                </div>
+              </div>
+              <div class="card-body">
+
+                <form id="invoiceItemsForm" action="/invoice/update-invoice/<%= invoice.id %>" method="post">
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-3">
+                      <label class="form-label">Invoice No</label>
+                      <input type="text" class="form-control" name="invoice_no" value="<%= invoice.invoice_no || '' %>" readonly>
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label">Invoice Date</label>
+                      <input type="date" class="form-control" name="invoice_date" value="<%= invoice.invoice_date || '' %>">
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label">E-Way Bill No</label>
+                      <input type="text" class="form-control" name="eway_bill_no" value="<%= invoice.eway_bill_no || '' %>">
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label">Reference No</label>
+                      <input type="text" class="form-control" name="reference_no" value="<%= invoice.reference_no || '' %>">
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label">Buyer's Order No</label>
+                      <input type="text" class="form-control" name="buyers_order_no" value="<%= invoice.buyers_order_no || '' %>">
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label">Buyer's Order Date</label>
+                      <input type="date" class="form-control" name="buyers_order_date" value="<%= invoice.buyers_order_date || '' %>">
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label">Dispatch Document No</label>
+                      <input type="text" class="form-control" name="dispatch_doc_no" value="<%= invoice.dispatch_doc_no || '' %>">
+                    </div>
+                    <div class="col-md-3">
+                      <label class="form-label">Delivery Note Date</label>
+                      <input type="date" class="form-control" name="delivery_note_date" value="<%= invoice.delivery_note_date || '' %>">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label">Payment Terms</label>
+                      <input type="text" class="form-control" name="payment_terms" value="<%= invoice.payment_terms || '' %>">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label">Dispatched Through</label>
+                      <input type="text" class="form-control" name="dispatched_through" value="<%= invoice.dispatched_through || '' %>">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label">Bill of Lading No</label>
+                      <input type="text" class="form-control" name="bill_of_lading_no" value="<%= invoice.bill_of_lading_no || '' %>">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label">Motor Vehicle No</label>
+                      <input type="text" class="form-control" name="motor_vehicle_no" value="<%= invoice.motor_vehicle_no || '' %>">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label">Transport Charges</label>
+                      <input type="number" class="form-control" name="transport_charges" step="0.01" min="0" value="<%= invoice.transport_charges ?? 0 %>">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label">GST Mode</label>
+                      <select class="form-select" name="gst_mode">
+                        <option value="intra" <%= invoice.gst_mode === "intra" ? "selected" : "" %>>CGST + SGST</option>
+                        <option value="inter" <%= invoice.gst_mode === "inter" ? "selected" : "" %>>IGST</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Delivery Note</label>
+                      <textarea class="form-control" name="delivery_note" rows="2"><%= invoice.delivery_note || "" %></textarea>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Other References</label>
+                      <textarea class="form-control" name="other_references" rows="2"><%= invoice.other_references || "" %></textarea>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Address</label>
+                      <textarea class="form-control" name="address" rows="2"><%= invoice.address || "" %></textarea>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Terms of Delivery</label>
+                      <textarea class="form-control" name="terms_of_delivery" rows="2"><%= invoice.terms_of_delivery || "" %></textarea>
+                    </div>
+                  </div>
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                      <label class="form-label">Buyer Name</label>
+                      <input type="text" class="form-control" name="buyer_lead_name" value="<%= invoice.buyer_lead_name || '' %>">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label">GSTIN</label>
+                      <input type="text" class="form-control" name="gstin" value="<%= invoice.gstin || '' %>">
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label">Buyer Address</label>
+                      <textarea class="form-control" name="buyer_address" rows="1"><%= invoice.buyer_address || "" %></textarea>
+                    </div>
+                  </div><br>
+                  <table class="table table-bordered table-sm summary-table mb-0">
+
+                    <% let rowIndex = 0; %>
+
+                    <% categorySummary.forEach(category => { %>
+
+                    <thead class="table-light">
+
+                      <tr>
+                        <th colspan="6">
+                          <%= category.name %>
+                          <span class="text-muted ms-2">
+                            (<%= category.quotation_item_unit %>)
+                          </span>
+                        </th>
+                      </tr>
+
+                      <tr>
+                        <th>Product</th>
+                        <th>Weight</th>
+                        <th>Qty</th>
+                        <th>RMT Qty</th>
+                        <th>Rate</th>
+                        <th>Amount</th>
+                      </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                      <% category.items.forEach(item => { %>
+
+                      <tr class="product-row">
+
+                        <input type="hidden" name="items[<%= rowIndex %>][invoice_item_id]" value="<%= item.id %>">
+
+                        <input type="hidden" name="items[<%= rowIndex %>][quotation_item_heading_id]" value="<%= item.quotation_item_heading_id %>">
+
+                        <input type="hidden" name="items[<%= rowIndex %>][product_id]" value="<%= item.product_id || '' %>">
+
+                        <input type="hidden" name="items[<%= rowIndex %>][uom_id]" value="<%= item.uom_id %>">
+
+                        <input type="hidden" name="items[<%= rowIndex %>][quotation_item_unit]" value="<%= item.quotation_item_unit || '' %>">
+
+                        <input type="hidden" name="items[<%= rowIndex %>][delivery_challan_id]" value="<%= item.delivery_challan_id %>">
+
+                        <input type="hidden" name="items[<%= rowIndex %>][delivery_challan_item_id]" value="<%= item.delivery_challan_item_id %>">
+
+                        <input type="hidden" class="amount-input" name="items[<%= rowIndex %>][total_amount]" value="0">
+
+                        <td>
+                          <%= item.product?.product_name || '' %>
+                        </td>
+
+                        <td>
+                          <input type="number" class="form-control form-control-sm weight-input" name="items[<%= rowIndex %>][weight]" step="0.01" min="0" value="<%= item.total_weight ?? 0 %>">
+                        </td>
+
+                        <td>
+                          <input type="number" class="form-control form-control-sm qty-input" name="items[<%= rowIndex %>][qty]" min="0" value="<%= item.total_qty ?? 0 %>">
+                        </td>
+
+                        <td>
+
+                          <% if (item.rmt_qty !== null && item.rmt_qty !== undefined) { %>
+
+                          <input type="number" class="form-control form-control-sm rmt-input" name="items[<%= rowIndex %>][rmt_qty]" step="0.01" min="0" value="<%= item.rmt_qty %>">
+
+                          <% } else { %>
+
+                          <span class="text-muted">&mdash;</span>
+
+                          <% } %>
+
+                        </td>
+
+                        <td>
+                          <input type="number" class="form-control form-control-sm rate-input" name="items[<%= rowIndex %>][rate]" step="0.01" min="0" value="<%= item.rate ?? '' %>">
+                        </td>
+
+                        <td class="amount-value">
+                          0.00
+                        </td>
+
+                      </tr>
+
+                      <% rowIndex++; %>
+
+                      <% }) %>
+
+                    </tbody>
+
+                    <tfoot>
+
+                      <tr class="category-total-row">
+
+                        <td colspan="5" class="text-end fw-semibold">
+                          Subtotal
+                        </td>
+
+                        <td class="category-total fw-semibold">
+                          0.00
+                        </td>
+
+                      </tr>
+
+                    </tfoot>
+
+                    <% }) %>
+
+                    <tfoot>
+
+                      <tr class="table-secondary">
+
+                        <td colspan="5" class="text-end fw-bold">
+                          Grand Total
+                        </td>
+
+                        <td class="grand-total fw-bold">
+                          0.00
+                        </td>
+
+                      </tr>
+
+                    </tfoot>
+
+                  </table>
+
+                  <div class="text-end mt-3">
+                    <button type="submit" class="btn btn-primary">
+                      <i class="bi bi-save me-1"></i>
+                      Update Invoice Items
+                    </button>
+                  </div>
+                </form>
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- container -->
+      <!-- Footer Start -->
+      <footer class="footer">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-6 text-center text-md-start">
+              <script>
+                document.write(new Date().getFullYear())
+              </script>
+              © Paces - By <span class="fw-bold text-decoration-underline text-uppercase text-reset fs-12">Coderthemes</span>
+            </div>
+            <div class="col-md-6">
+              <div class="d-none d-md-flex justify-content-end gap-3">
+                <a href="javascript: void(0);" class="link-reset">About</a>
+                <a href="javascript: void(0);" class="link-reset">Support</a>
+                <a href="javascript: void(0);" class="link-reset">Contact Us</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <script src="/assets/js/vendors.min.js"></script>
+  <script src="/assets/js/app.js"></script>
+</body>
+
+
+</html>
+
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+
+    const table = document.querySelector(".summary-table");
+    if (!table) return;
+
+    function calcRow(row) {
+      const rmt = Number(row.querySelector(".rmt-input")?.value) || 0;
+      const weight = Number(row.querySelector(".weight-input")?.value) || 0;
+      const qty = Number(row.querySelector(".qty-input")?.value) || 0;
+      const rate = Number(row.querySelector(".rate-input")?.value) || 0;
+
+      let amount = 0;
+      if (rmt > 0) amount = rmt * rate;
+      else if (weight > 0) amount = weight * rate;
+      else if (qty > 0) amount = qty * rate;
+
+      row.querySelector(".amount-value").textContent = amount.toFixed(2);
+      row.querySelector(".amount-input").value = amount.toFixed(2);
+
+      return amount;
+    }
+
+    function calcAll() {
+      let grandTotal = 0;
+
+      // each thead/tbody/tfoot group = one category block
+      table.querySelectorAll("tbody").forEach((tbody) => {
+        let subtotal = 0;
+
+        tbody.querySelectorAll(".product-row").forEach((row) => {
+          subtotal += calcRow(row);
+        });
+
+        const footerRow = tbody.nextElementSibling; // tfoot right after tbody
+        if (footerRow) {
+          footerRow.querySelector(".category-total").textContent = subtotal.toFixed(2);
+        }
+
+        grandTotal += subtotal;
+      });
+
+      table.querySelector(".grand-total").textContent = grandTotal.toFixed(2);
+    }
+
+    table.addEventListener("input", (e) => {
+      if (e.target.matches(".rmt-input, .weight-input, .qty-input, .rate-input")) {
+        calcAll();
+      }
+    });
+
+    calcAll();
+  });
+</script>

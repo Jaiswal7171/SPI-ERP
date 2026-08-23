@@ -34,7 +34,7 @@ module.exports = {
         type: Sequelize.BIGINT.UNSIGNED,
         allowNull: false,
         references: {
-          model: "delivery_challans",
+          model: "deliverychallans",
           key: "id",
         },
         onUpdate: "CASCADE",
@@ -92,9 +92,20 @@ module.exports = {
 
       delivery_challan_item_id: {
         type: Sequelize.BIGINT.UNSIGNED,
-        allowNull: false,
+        allowNull: true,
         references: {
           model: "delivery_challan_items",
+          key: "id",
+        },
+        onUpdate: "CASCADE",
+        onDelete: "RESTRICT",
+      },
+
+      product_id: {
+        type: Sequelize.BIGINT.UNSIGNED,
+        allowNull: true,
+        references: {
+          model: "products",
           key: "id",
         },
         onUpdate: "CASCADE",

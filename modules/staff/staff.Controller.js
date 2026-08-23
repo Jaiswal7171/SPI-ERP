@@ -47,17 +47,43 @@ class StaffController {
 
 
 
-  static editPage = asyncHandler(async (req, res) => {
-    const { uuid } = req.params;
+  static async editPage(req, res) {
+    try {
+      const data = await StaffService.editPageStaffPage(req.params.uuid);
+      res.render("staff/staff-edit", data);
 
-    const pageData = await StaffService.editPageStaffPage(uuid);
+    } catch (error) {
+      console.error("EDIT STAFF ERROR:", error);
 
-    return res.render("staff/staff-edit", {
-      ...pageData,
-      errors: {},
-      old: {},
-    });
-  });
+      res.status(500).json({
+        success: false,
+        message: error.message,
+        errors: [],
+      });
+    }
+  }
+
+
+
+
+  // update
+  static async update(req, res, next) {
+    try {
+      const staffData = { ...req.body };
+
+      if (req.file) {
+        staffData.avatar = `/assets/images/staff/${req.file.filename}`;
+      }
+
+      await StaffService.update(req.params.uuid, staffData);
+
+      return res.redirect("/staff");
+    } catch (error) {
+      next(error);
+    }
+  }
+
+
 
 
 

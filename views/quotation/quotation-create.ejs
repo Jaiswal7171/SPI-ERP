@@ -131,7 +131,6 @@
                     <div class="col-12 col-md-4">
                       <div class="d-flex align-items-center justify-content-between mb-1">
                         <label for="partyName" class="form-label mb-0">
-                          <input type="radio" name="display_name_type" value="company" checked>
                           Party / Company Name <span class="text-danger">*</span>
                         </label>
                         <small class="text-muted">Read Only</small>
@@ -144,7 +143,6 @@
                     <div class="col-12 col-md-4">
                       <div class="d-flex align-items-center justify-content-between mb-1">
                         <label for="contact_person_name" class="form-label mb-0">
-                          <input type="radio" name="display_name_type" value="contact">
                           Contact Person Name <span class="text-danger">*</span>
                         </label>
                         <small class="text-muted">Read Only</small>
@@ -176,7 +174,7 @@
                     </div>
 
 
-                    
+
                     <div class="col-12 col-md-4">
                       <label class="form-label">GST No.</label>
                       <input type="text" class="form-control" name="gst_no" id="gstNo" value="<%= leadinfo?.gst_no || '' %>" placeholder="GST Number" />
@@ -189,14 +187,17 @@
                       <label class="form-label">
                         Project <span class="text-danger">*</span>
                       </label>
+                      <select class="form-select" name="project_id" id="leadProject">
+                        <option value="">Select Project</option>
 
-                 <select class="form-select" name="project_id" id="leadProject">
-    <% if (getleadProject?.[0]) { %>
-        <option value="<%= getleadProject[0].id %>">
-            <%= getleadProject[0].project_name %>
-        </option>
-    <% } %>
-</select>
+                        <% if (Array.isArray(getleadProject) && getleadProject.length > 0) { %>
+                        <% getleadProject.forEach(project => { %>
+                        <option value="<%= project.id %>">
+                          <%= project.project_name %>
+                        </option>
+                        <% }) %>
+                        <% } %>
+                      </select>
                     </div>
 
                     <div class="card-header d-flex justify-content-between align-items-center">
@@ -243,6 +244,7 @@
                             <div class="col-md-6">
                               <select class="form-select unit-select" required>
                                 <option value="">Select Unit</option>
+                                <option value="NA">NA (Not Available)</option>
 
                                 <option value="NOS">NOS (Numbers)</option>
                                 <option value="RMT">Running Meter</option>
@@ -259,7 +261,6 @@
 
                                 <option value="SQFT">SQFT (Square Feet)</option>
                                 <option value="SQM">SQM (Square Meter)</option>
-                                  <option value="NA">NA (Not Available)</option>
 
                               </select>
                             </div>
@@ -410,7 +411,9 @@
                       </div>
 
                       <button type="button" class="btn btn-light me-2">Cancel</button>
-                      <button type="submit" class="btn btn-primary">Save Order</button>
+                      <button type="submit" class="btn btn-primary" onclick="return confirm('Are you sure you want to save this order?');">
+                        Save Order
+                      </button>
                     </div>
 
                   </div>

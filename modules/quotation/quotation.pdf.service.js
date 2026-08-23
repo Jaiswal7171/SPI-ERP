@@ -4,6 +4,7 @@ const PDFGenerator = require("../../utils/pdf.generator");
 const { capitalize } = require("../../utils/textformat");
 const { formatDate, formatDateTime } = require("../../utils/dateformat");
 const NumberHelper = require("../../utils/number.helper");
+const NumberToWordHelper = require("../../utils/numbertoword.helper");
 const Money = require("../../utils/moneycalculation");
 
 class QuotationPDFService {
@@ -22,6 +23,7 @@ class QuotationPDFService {
             formatDateTime,
             NumberHelper,
             Money,
+            NumberToWordHelper,
         });
 
         return PDFGenerator.generate(html);

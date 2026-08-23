@@ -261,6 +261,17 @@
 
                             <option value="">Select Lead Source</option>
 
+                            <optgroup label="Other">
+                              <option value="just_dial" <%= lead.lead_source === 'just_dial' ? 'selected' : '' %>>
+                                Just Dial
+                              </option>
+                              <option value="india_mart" <%= lead.lead_source === 'india_mart' ? 'selected' : '' %>>
+                                IndiaMART
+                              </option>
+                            </optgroup>
+
+
+
                             <optgroup label="Direct Acquisition">
                               <option value="office_walk_in" <%= lead.lead_source==='office_walk_in'?'selected':'' %>>Office Walk-in</option>
                               <option value="field_visit" <%= lead.lead_source==='field_visit'?'selected':'' %>>Field Visit</option>

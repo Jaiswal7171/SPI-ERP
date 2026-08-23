@@ -39,6 +39,17 @@ router.get(
     StaffController.editPage
 );
 
+
+
+router.post(
+    "/update/:uuid",
+    permissionMiddleware("STAFF_EDIT"),
+    UploadMiddleware.uploadSingleImage("avatar"),
+    StaffController.update
+);
+
+
+
 router.get(
     "/profile/:uuid",
     permissionMiddleware("STAFF_VIEW"),
@@ -47,18 +58,5 @@ router.get(
 
 // ================================= Leave =================================
 
-router.get(
-    "/leave-list",
-    permissionMiddleware("LEAVE_VIEW"),
-    LeavesController.leaveListPage
-);
-
-// ============================== Documentation =============================
-
-router.get(
-    "/offer-letter",
-    permissionMiddleware("OFFERLETTER_LIST"),
-    DocumentationController.offerLetterList
-);
 
 module.exports = router;

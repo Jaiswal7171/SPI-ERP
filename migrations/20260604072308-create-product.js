@@ -49,6 +49,13 @@ module.exports = {
       },
 
 
+      stock_unit: {
+        type: Sequelize.STRING(50),
+        allowNull: true,
+      },
+
+
+
 
 
       hsn_sac_code: {

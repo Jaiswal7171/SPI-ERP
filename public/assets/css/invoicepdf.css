@@ -1,379 +1,403 @@
-/* ===========================
-   A4 PAGE
-=========================== */
-
 @page {
   size: A4;
-  margin: 10mm;
+  margin: 0;
 }
-
 * {
   box-sizing: border-box;
 }
-
 html,
 body {
   margin: 0;
   padding: 0;
+  width: 210mm;
+  min-height: 297mm;
   background: #fff;
-  color: #222;
+  color: #2b2b2b;
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 11px;
+  font-size: 10.5px;
   line-height: 1.35;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
-
-/* ===========================
-   WRAPPER
-=========================== */
-
-.wrapper,
-.content-page,
-.container-fluid,
-.container-xxl,
-#pdf-content {
+body {
+  overflow-x: hidden;
+}
+.invoice-page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+}
+.invoice-header {
   width: 100%;
   margin: 0;
   padding: 0;
+  line-height: 0;
+  page-break-after: avoid;
+  break-after: avoid;
+  page-break-inside: avoid;
+  break-inside: avoid;
 }
-
-.invoice-card {
-  background: #fff;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
+.invoice-header img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
-
-.card-body {
-  padding: 8px !important;
+.invoice-content {
+  width: 100%;
+  padding: 0 10mm 7mm;
 }
-
+.header-rule {
+  width: 100%;
+  height: 2px;
+  margin: 0 0 12px;
+  background: linear-gradient(90deg, #3bb273 0%, #3bb273 48%, #1a9fd8 100%);
+}
+.tax-invoice-title {
+  margin: 0 0 12px;
+  text-align: center;
+}
+.tax-invoice-title h1 {
+  margin: 0;
+  padding: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #17324d;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10.5px;
+  color: #2b2b2b;
+}
+td,
+th {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: inherit;
+  color: inherit;
+}
 .no-break {
   page-break-inside: avoid;
   break-inside: avoid;
 }
-
-/* ===========================
-   HEADER
-=========================== */
-
-.invoice-header {
-  margin-bottom: 12px;
-}
-
-.invoice-header img {
+.inv-meta-tbl {
   width: 100%;
-  display: block;
-}
-
-/* ===========================
-   TITLE
-=========================== */
-
-.tax-invoice-title {
-  text-align: center;
-  margin-bottom: 16px;
-}
-
-.tax-invoice-title h1 {
-  margin: 0;
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-}
-
-/* ===========================
-   INVOICE GRID
-=========================== */
-
-.inv-meta-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  margin: 0 0 10px;
+  table-layout: fixed;
   border: 1px solid #cfd3d8;
-  margin-bottom: 12px;
 }
-
-.meta-cell {
-  border-right: 1px solid #cfd3d8;
-  border-bottom: 1px solid #cfd3d8;
-  min-height: 72px;
-  padding: 7px;
+.inv-meta-tbl td {
+  width: 25%;
+  height: 38px;
+  padding: 5px 7px;
+  vertical-align: top;
+  border: 1px solid #cfd3d8;
 }
-
-.meta-cell:nth-child(4n) {
-  border-right: none;
-}
-
-.meta-cell:nth-last-child(-n + 4) {
-  border-bottom: none;
-}
-
 .meta-lbl {
-  font-size: 9px;
-  color: #666;
-  text-transform: uppercase;
+  margin: 0 0 2px;
+  font-size: 8.2px;
   font-weight: 700;
-  margin-bottom: 4px;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: #666;
 }
-
 .meta-val {
-  font-size: 11px;
-  color: #222;
+  font-size: 10px;
   font-weight: 600;
+  line-height: 1.2;
+  color: #222;
+  overflow-wrap: anywhere;
   word-break: break-word;
 }
-
-/* ===========================
-   ADDRESS
-=========================== */
-
-.address-section {
-  margin-bottom: 12px;
-}
-
-.addr-box {
+.party-tbl {
+  width: 100%;
+  margin: 0 0 10px;
+  table-layout: fixed;
   border: 1px solid #cfd3d8;
-  min-height: 135px;
-  padding: 10px;
 }
-
-.addr-title {
-  margin: -10px -10px 10px;
-  padding: 7px 10px;
-  background: #f5f6f8;
+.party-cell {
+  width: 50%;
+  padding: 0;
+  vertical-align: top;
+  border: 1px solid #cfd3d8;
+}
+.party-title {
+  padding: 5px 8px;
+  background: #eef2f7;
   border-bottom: 1px solid #cfd3d8;
-  font-size: 11px;
-  color: #666;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
   text-transform: uppercase;
+  color: #555;
+}
+.party-body {
+  padding: 7px 9px;
+}
+.party-name {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #17324d;
+}
+.party-text {
+  margin: 0 0 2px;
+  font-size: 9.5px;
+  line-height: 1.3;
+}
+.party-text strong {
   font-weight: 700;
 }
-
-.addr-name {
-  font-size: 13px;
-  font-weight: bold;
-  margin-bottom: 6px;
-}
-
-.addr-text {
-  font-size: 11px;
-  margin-bottom: 4px;
-}
-
-.addr-text strong {
-  font-weight: bold;
-}
-
-/* ===========================
-   TABLE
-=========================== */
-
-.tbl-wrap {
-  margin-bottom: 12px;
-}
-
 .inv-table {
   width: 100%;
-  border-collapse: collapse;
-}
-
-.inv-table thead th {
-  background: #dbe4ef;
-  color: #222;
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  text-align: center;
+  margin: 0 0 10px;
   border: 1px solid #cfd3d8;
-  padding: 8px 6px;
+  table-layout: fixed;
+  page-break-inside: auto;
 }
-
-.inv-table tbody td {
-  border: 1px solid #d7d7d7;
-  padding: 7px;
-  font-size: 11px;
+.inv-table thead {
+  display: table-header-group;
+}
+.inv-table thead th {
+  padding: 6px 5px;
+  background: #dbe4ef;
+  border: 1px solid #cfd3d8;
+  font-size: 8.8px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
   vertical-align: middle;
 }
-
 .inv-table tbody tr {
-  height: 32px;
+  page-break-inside: avoid;
+  break-inside: avoid;
 }
-
+.inv-table tbody td {
+  padding: 5px 6px;
+  border: 1px solid #d7d7d7;
+  font-size: 9.8px;
+  line-height: 1.25;
+  vertical-align: middle;
+}
 .inv-table .text-start {
   text-align: left;
 }
-
 .inv-table .text-center {
   text-align: center;
 }
-
 .inv-table .text-end {
   text-align: right;
 }
-
-.total-row td {
-  font-weight: bold;
-  background: #fff;
+.group-row td {
+  font-weight: 700;
+  background: #f7f9fb;
 }
-
-.grand-total-row td {
-  font-weight: bold;
-  font-size: 12px;
-  background: #f8f8f8;
-}
-
-/* ===========================
-   AMOUNT WORDS
-=========================== */
-
-.amt-words-box {
-  border: 1px solid #cfd3d8;
-  padding: 10px;
-  margin-bottom: 12px;
-}
-
-.amt-words-wrapper {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.amt-words-label {
-  font-weight: bold;
-  white-space: nowrap;
-}
-
-.amt-words-text {
-  text-align: right;
+.item-row .item-desc {
+  padding-left: 12px;
+  color: #1a6fa8;
   font-weight: 600;
 }
-
-/* ===========================
-   BANK
-=========================== */
-
-.bank-box {
-  border: 1px solid #cfd3d8;
-  padding: 10px;
-  margin-bottom: 12px;
+.total-row td {
+  font-weight: 700;
+  background: #fff;
 }
-
-.section-title {
-  background: #f5f6f8;
-  margin: -10px -10px 10px;
-  padding: 7px 10px;
-  border-bottom: 1px solid #cfd3d8;
-  text-transform: uppercase;
+.grand-total-row td {
+  padding-top: 6px;
+  padding-bottom: 6px;
   font-size: 11px;
-  color: #666;
-  font-weight: bold;
+  font-weight: 700;
+  background: #eef2f7;
+  color: #17324d;
 }
-
-.bank-box table {
+.amt-words-tbl {
   width: 100%;
-  border-collapse: collapse;
-}
-
-.bank-box td {
-  padding: 5px 4px;
-  font-size: 11px;
-}
-
-.bank-box td:first-child {
-  width: 140px;
-  font-weight: bold;
-}
-
-/* ===========================
-   GST SUMMARY
-=========================== */
-
-.gst-summary-box {
+  margin: 0 0 10px;
   border: 1px solid #cfd3d8;
-  padding: 10px;
-  margin-bottom: 12px;
 }
-
-.gst-summary-box table {
-  width: 100%;
-  border-collapse: collapse;
+.amt-words-tbl td {
+  padding: 7px 9px;
+  border: 0;
+  vertical-align: middle;
+  background: #fafbfc;
 }
-
-.gst-summary-box th {
-  background: #dbe4ef;
-  border: 1px solid #cfd3d8;
-  padding: 6px;
-  font-size: 10px;
-  text-transform: uppercase;
-}
-
-.gst-summary-box td {
-  border: 1px solid #cfd3d8;
-  padding: 6px;
-  font-size: 11px;
-}
-
-/* ===========================
-   FOOTER
-=========================== */
-
-.invoice-footer {
-  margin-top: 18px;
-  font-size: 10px;
+.amt-words-label {
+  width: 22%;
+  font-weight: 700;
+  white-space: nowrap;
   color: #444;
 }
-
-.signature-box {
-  border-top: 1px solid #999;
-  margin-top: 50px;
-  padding-top: 5px;
-  text-align: center;
-  font-weight: bold;
+.amt-words-text {
+  font-weight: 600;
+  text-align: right;
+  color: #222;
 }
-
-/* ===========================
-   PRINT
-=========================== */
-
+.declaration-tbl,
+.terms-tbl {
+  width: 100%;
+  margin: 0 0 10px;
+  border-collapse: separate;
+  border-spacing: 8px 0;
+}
+.decl-cell,
+.sign-cell,
+.terms-cell,
+.account-cell {
+  width: 50%;
+  padding: 9px;
+  vertical-align: top;
+  border: 1px solid #cfd3d8;
+}
+.decl-cell,
+.terms-cell {
+  background: #fafbfc;
+}
+.box-title {
+  margin: 0 0 5px;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #444;
+}
+.box-text {
+  font-size: 9.5px;
+  line-height: 1.35;
+  color: #555;
+}
+.sign-cell {
+  text-align: right;
+}
+.sign-space {
+  height: 28px;
+}
+.sign-for {
+  font-size: 10px;
+  font-weight: 700;
+  color: #17324d;
+}
+.terms-list {
+  margin: 0;
+  padding: 0 0 0 15px;
+  font-size: 9.2px;
+  line-height: 1.35;
+  color: #555;
+}
+.terms-list li {
+  margin: 0 0 3px;
+  padding: 0;
+}
+.account-inner-tbl {
+  width: 100%;
+  margin: 4px 0 0;
+  border: 0;
+  table-layout: fixed;
+}
+.account-inner-tbl td {
+  padding: 2px 0;
+  border: 0;
+  font-size: 9.2px;
+  line-height: 1.25;
+}
+.acc-lbl {
+  width: 60px;
+  font-weight: 600;
+  color: #777;
+}
+.acc-val {
+  padding-left: 8px !important;
+  font-weight: 700;
+  text-align: left;
+  color: #222;
+  overflow-wrap: anywhere;
+}
+.invoice-footer {
+  position: relative;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 7px 0 42px;
+  border-top: 1px solid #e5e5e5;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.footer-thanks {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+}
+.thanks-text {
+  font-size: 10px;
+  font-weight: 700;
+  color: #333;
+}
+.footer-sign {
+  margin-top: 1px;
+  font-size: 8.5px;
+  font-style: italic;
+  color: #3bb273;
+}
+.footer-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: block;
+  width: 100%;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+}
 @media print {
   html,
   body {
     width: 210mm;
-    height: 297mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 0;
+    background: #fff;
   }
-
-  .container-fluid,
-  .container-xxl {
-    padding: 0 !important;
-    margin: 0 !important;
+  .invoice-page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 0;
   }
-
-  .table-responsive {
-    overflow: visible !important;
+  .invoice-header {
+    width: 100%;
+    margin: 0;
+    padding: 0;
   }
-
-  .row {
-    page-break-inside: avoid;
+  .invoice-header img {
+    width: 100%;
+    height: auto;
   }
-
-  .no-break {
-    page-break-inside: avoid;
+  .invoice-content {
+    width: 100%;
+    padding: 0 10mm 7mm;
   }
-
   .inv-table {
     page-break-inside: auto;
   }
-
   .inv-table tr {
     page-break-inside: avoid;
+    break-inside: avoid;
   }
-
   .inv-table thead {
     display: table-header-group;
   }
-
-  .inv-table tfoot {
-    display: table-footer-group;
+  .no-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
   }
 }

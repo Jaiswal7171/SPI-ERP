@@ -10,8 +10,6 @@ const {
   DeliveryChallan
 } = require("../../models");
 
-
-
 const ApiError = require("../../utils/ApiError");
 const HTTP_STATUS = require("../../constants/httpStatus");
 const { Op, fn, col, where } = require("sequelize");

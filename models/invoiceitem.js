@@ -39,6 +39,14 @@ module.exports = (sequelize) => {
         onDelete: "RESTRICT",
         onUpdate: "CASCADE",
       });
+
+      InvoiceItem.belongsTo(models.Product, {
+        foreignKey: "product_id",
+        as: "product",
+        onDelete: "RESTRICT",
+        onUpdate: "CASCADE",
+      });
+
     }
   }
 
@@ -68,10 +76,16 @@ module.exports = (sequelize) => {
         allowNull: false,
       },
 
+      product_id: {
+        type: DataTypes.BIGINT.UNSIGNED,
+        allowNull: true,
+      },
+
       total_weight: {
         type: DataTypes.DECIMAL(12, 2),
-        allowNull: false,
-        defaultValue: 0,
+        allowNull: true,
+        defaultValue: null,
+
       },
 
       delivery_challan_id: {

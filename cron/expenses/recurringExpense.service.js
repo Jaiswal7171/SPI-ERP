@@ -8,7 +8,7 @@ const {
 
 class RecurringExpenseService {
 
-  
+
   static async processRecurringExpenses() {
     console.log(
       "Processing recurring expenses"
@@ -102,8 +102,7 @@ class RecurringExpenseService {
             expense_category_id:
               item.expense_category_id,
 
-            vendor_id:
-              item.vendor_id,
+
           },
           { transaction }
         );

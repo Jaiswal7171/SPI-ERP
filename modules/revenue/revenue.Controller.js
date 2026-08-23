@@ -32,10 +32,17 @@ class RevenueController {
 
   static async getProfitLoss(req, res, next) {
     try {
-      const data = await RevenueService.getProfitLoss();
+      const { from_date, to_date } = req.query;
+
+      const data = await RevenueService.getProfitLoss({
+        from_date,
+        to_date,
+      });
 
       return res.render("revenue/profitLossPage", {
         data,
+        from_date,
+        to_date,
       });
     } catch (error) {
       return next(error);

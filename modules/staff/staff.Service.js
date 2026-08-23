@@ -189,62 +189,87 @@ class StaffService {
 
 
 
-
   static async editPageStaffPage(uuid) {
-    const [getSingleEmployeeDetails, getAllDepartments] = await Promise.all([
+
+    const [staff, departments, designations, roles] = await Promise.all([
       Staff.findOne({
         where: {
           uuid: uuid,
-          status: true,
+          employee_status: "active",
         },
+        include: [
+          {
+            model: Role,
+            as: "roles",
+            through: {
+              attributes: [],
+            },
+          },
+        ],
       }),
 
       Department.findAll({
         where: {
           status: true,
         },
-        order: [["createdAt", "ASC"]],
+        order: [["created_at", "ASC"]],
+      }),
+
+      StaffDesignation.findAll({
+        where: {
+          isActive: true,
+        },
+        order: [["designation_name", "ASC"]],
+      }),
+
+      Role.findAll({
+        where: {
+          is_active: true,
+        },
+        order: [["name", "ASC"]],
       }),
     ]);
 
-    if (!getSingleEmployeeDetails) {
+
+
+    if (!staff) {
       throw new Error("Employee not found");
     }
 
     return {
       title: "Edit Staff",
-      staff: getSingleEmployeeDetails,
-      departments: getAllDepartments,
+      staff,
+      departments,
+      designations,
+      roles,
     };
   }
 
-  static async staffProfile(uuid) {
+
+
+  static async update(uuid, data) {
     const staff = await Staff.findOne({
       where: { uuid },
-
-      include: [
-        {
-          model: Department,
-          as: "department",
-          attributes: ["department_name"],
-        },
-      ],
-
-      raw: true,
-      nest: true,
     });
 
     if (!staff) {
-      const error = new Error("Staff not found");
-      error.statusCode = 404;
-      throw error;
+      throw new Error("Employee not found");
     }
 
-    return {
-      title: "Staff Profile",
-      staff,
-    };
+    if (
+      typeof data.password === "string" &&
+      data.password.trim() !== ""
+    ) {
+      data.password = await bcrypt.hash(data.password.trim(), 12);
+    } else {
+      delete data.password;
+    }
+
+    await staff.update(data);
+
+    return staff;
   }
+
 
 
 

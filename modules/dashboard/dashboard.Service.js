@@ -551,6 +551,10 @@ class DashboardService {
 
 
 
+
+
+
+
   static async adminDashboard() {
     const LIMIT = 15;
 
@@ -648,17 +652,31 @@ class DashboardService {
         order: [["created_at", "DESC"]],
         limit: LIMIT,
       }),
-
       DeliveryChallan.findAll({
         where: recentWhere,
+
         attributes: [
           "id",
           "uuid",
           "lead_id",
           "challan_no",
+          "vehicle_no",
           "created_at",
+          "challan_date",
         ],
-        include: [leadInclude],
+
+        include: [
+          {
+            model: Lead,
+            as: "lead",
+            attributes: [
+              "id",
+              "lead_name",
+              "contact_person_name",
+            ],
+          },
+        ],
+
         order: [["created_at", "DESC"]],
         limit: LIMIT,
       }),
@@ -795,7 +813,7 @@ class DashboardService {
           type: "Challan Created",
           icon: "ti ti-truck-delivery",
           color: "text-bg-warning",
-          url: "/challan/view",
+          url: "/deliveryChallan/view",
           referenceNo: item.challan_no,
           leadData: item.lead,
           creator: item.lead?.creator,
@@ -847,6 +865,8 @@ class DashboardService {
         leadsTimeline.slice(0, 20),
 
       orderProcessingTimeline,
+      challans,
+      invoices
     };
   }
 

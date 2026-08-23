@@ -301,7 +301,7 @@
                           </div>
                         </td>
                         <% } %>
-                        <td class="table-scroll-cell" s>
+                        <td class="table-scroll-cell">
                           <%= capitalize(lead.address) %>,
                         </td>
 
@@ -489,6 +489,15 @@
 
                       <select class="form-select lead-source-select" name="lead_source" required>
                         <option value="">Select Lead Source</option>
+
+
+                        <optgroup label="Other">
+                          <option value="just_dial">Just Dial</option>
+                          <option value="india_mart">India Mart</option>
+
+                        </optgroup>
+
+
 
                         <optgroup label="Direct Acquisition">
                           <option value="office_walk_in">Office Walk-in</option>

@@ -82,6 +82,11 @@ document.addEventListener("DOMContentLoaded", () => {
         newRow.querySelector('input[name="quotation_item_des[]"]').value =
             prevRow.querySelector('input[name="quotation_item_des[]"]').value;
 
+        newRow.querySelector('input[name="width[]"]').value =
+            prevRow.querySelector('input[name="width[]"]').value;
+
+
+
 
         newRow.querySelector('input[name="rate[]"]').value =
             prevRow.querySelector('input[name="rate[]"]').value;
