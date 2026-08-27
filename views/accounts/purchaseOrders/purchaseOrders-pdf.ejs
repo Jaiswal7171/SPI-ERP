@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="http://localhost:4000/assets/css/invoicePdf.css">
+</head>
+
+<body>
+  <div class="invoice-page">
+    <header class="invoice-header">
+      <img src="http://localhost:4000/assets/images/invoiceHeaders/header.jpeg" alt="Sai Prime Industries Header">
+    </header>
+    <main class="invoice-content">
+
+      <div class="tax-invoice-title">
+        <h1>Purchase Order</h1>
+      </div>
+
+      <table class="inv-meta-tbl no-break">
+        <tr>
+          <td>
+            <div class="meta-lbl">PO No.</div>
+            <div class="meta-val">
+              <%= purchaseOrderById.purchase_order_no || "-" %>
+            </div>
+          </td>
+
+          <td>
+            <div class="meta-lbl">Party Name</div>
+            <div class="meta-val">
+              <%= capitalize(purchaseOrderById.partyAccount?.ledger_name || "-") %>
+            </div>
+          </td>
+
+          <td>
+            <div class="meta-lbl">Primary Contact</div>
+            <div class="meta-val">
+              <%= purchaseOrderById.partyAccount?.country_code || "" %> <%= purchaseOrderById.partyAccount?.mobile || "-" %>
+            </div>
+          </td>
+
+          <td>
+            <div class="meta-lbl">Pan No</div>
+            <div class="meta-val">
+
+              <%= purchaseOrderById.partyAccount?.pan_no || "-" %>
+            </div>
+          </td>
+
+          <td>
+            <div class="meta-lbl">GST No.</div>
+            <div class="meta-val">
+              <%= purchaseOrderById.partyAccount?.gst_no || "-" %>
+            </div>
+          </td>
+        </tr>
+
+        <tr>
+          <td>
+            <div class="meta-lbl">Order Date</div>
+            <div class="meta-val">
+              <%= formatDate(purchaseOrderById.order_date) %>
+            </div>
+          </td>
+
+          <td>
+            <div class="meta-lbl">Expected Delivery</div>
+            <div class="meta-val">
+              <%= formatDate(purchaseOrderById.expected_delivery_date) %>
+            </div>
+          </td>
+
+          <td>
+            <div class="meta-lbl">Order Status</div>
+            <div class="meta-val">
+              <%= capitalize(purchaseOrderById.status || "-") %>
+            </div>
+          </td>
+
+          <td colspan="2">
+            <div class="meta-lbl">Address</div>
+            <div class="meta-val">
+              <%= capitalize(purchaseOrderById.partyAccount?.address || "-") %>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+
+
+
+      <table class="inv-table">
+        <thead>
+          <tr>
+            <th class="text-center align-middle" style="width:42px;">
+              Sr. No.
+            </th>
+
+            <th class="text-center align-middle">
+              Description of Goods &amp; Services
+            </th>
+
+            <th class="text-center align-middle" style="width:78px;">
+              Quantity
+            </th>
+
+            <th class="text-center align-middle" style="width:90px;">
+              Rate
+            </th>
+
+            <th class="text-center align-middle" style="width:70px;">
+              UOM / Per
+            </th>
+
+            <th class="text-center align-middle" style="width:110px;">
+              Amount
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <% purchaseOrderById.items.forEach((item, index) => { %>
+
+          <!-- ITEM -->
+          <tr class="item-row">
+
+            <!-- SR NO -->
+            <td class="text-center">
+              <%= index + 1 %>
+            </td>
+
+            <!-- DESCRIPTION -->
+            <td class="item-desc text-start">
+
+              <div>
+                <strong>
+                  <%= capitalize(
+                item.product?.product_stock_name || "NA"
+              ) %>
+                </strong>
+              </div>
+
+              <div class="text-muted" style="font-size:11px;">
+                <%= capitalize(
+              item.product?.product_item_code || "NA"
+            ) %>
+                |
+                <%= capitalize(
+              item.product?.product_name || "NA"
+            ) %>
+              </div>
+
+              <div class="text-muted" style="font-size:11px;">
+                <%= capitalize(
+              item.product?.description || "NA"
+            ) %>
+              </div>
+
+            </td>
+
+            <!-- QUANTITY -->
+            <td class="text-end">
+              <%= NumberHelper.quantity(item.quantity) %>
+            </td>
+
+            <!-- RATE -->
+            <td class="text-end">
+              <%= NumberHelper.indianCurrency(item.rate) %>
+            </td>
+
+            <!-- UOM -->
+            <td class="text-center">
+              <%= capitalize(
+            item.uom?.name ||
+            item.product?.uom?.name ||
+            "NA"
+          ) %>
+            </td>
+
+            <!-- AMOUNT -->
+            <td class="text-end">
+              <%= NumberHelper.indianCurrency(item.amount) %>
+            </td>
+
+          </tr>
+
+          <% }) %>
+
+
+
+          <tr style="height:25px;">
+            <td colspan="6"></td>
+          </tr>
+
+          <tr style="height:25px;">
+            <td colspan="6"></td>
+          </tr>
+
+
+          <!-- SUB TOTAL -->
+          <tr style="font-weight:500;">
+
+            <td colspan="5" class="text-end text-muted">
+              Sub Total
+            </td>
+
+            <td class="text-end">
+              <%= NumberHelper.indianCurrency(
+          purchaseOrderById.sub_total
+        ) %>
+            </td>
+
+          </tr>
+
+
+          <!-- CGST -->
+          <% if (Number(purchaseOrderById.cgst) > 0) { %>
+
+          <tr style="font-weight:500;">
+
+            <td colspan="5" class="text-end text-muted">
+              CGST @ 9%
+            </td>
+
+            <td class="text-end">
+              <%= NumberHelper.indianCurrency(
+            purchaseOrderById.cgst
+          ) %>
+            </td>
+
+          </tr>
+
+          <% } %>
+
+
+          <!-- SGST -->
+          <% if (Number(purchaseOrderById.sgst) > 0) { %>
+
+          <tr style="font-weight:500;">
+
+            <td colspan="5" class="text-end text-muted">
+              SGST @ 9%
+            </td>
+
+            <td class="text-end">
+              <%= NumberHelper.indianCurrency(
+            purchaseOrderById.sgst
+          ) %>
+            </td>
+
+          </tr>
+
+          <% } %>
+
+
+          <!-- IGST -->
+          <% if (Number(purchaseOrderById.igst) > 0) { %>
+
+          <tr style="font-weight:500;">
+
+            <td colspan="5" class="text-end text-muted">
+              IGST @ 18%
+            </td>
+
+            <td class="text-end">
+              <%= NumberHelper.indianCurrency(
+            purchaseOrderById.igst
+          ) %>
+            </td>
+
+          </tr>
+
+          <% } %>
+
+
+          <!-- SPACING -->
+          <tr style="font-weight:500;">
+
+            <td colspan="5" class="text-end text-muted">
+            </td>
+
+            <td class="text-end">
+            </td>
+
+          </tr>
+
+
+          <!-- GRAND TOTAL -->
+          <tr style="
+        font-weight:bold;
+        font-size:14px;
+        background:#f8f9fa;
+      ">
+
+            <td colspan="2" class="text-end">
+              Total Qty
+            </td>
+
+            <td class="text-end">
+              <strong>
+                <%= NumberHelper.quantity(
+            purchaseOrderById.total_qty
+          ) %>
+              </strong>
+            </td>
+
+            <td colspan="2" class="text-end">
+              Grand Total
+            </td>
+
+            <td class="text-end">
+              <strong>
+                <%= NumberHelper.indianCurrency(
+            purchaseOrderById.grand_total
+          ) %>
+              </strong>
+            </td>
+
+          </tr>
+
+        </tbody>
+      </table>
+
+
+      <!-- AMOUNT IN WORDS -->
+      <table class="amt-words-tbl no-break">
+
+        <tr>
+
+          <td class="amt-words-label">
+            Tax Amount (in words):
+          </td>
+
+          <td class="amt-words-text">
+            <%= NumberToWordHelper.amountInWords(
+        purchaseOrderById.grand_total
+      ) %>
+          </td>
+
+        </tr>
+
+      </table>
+      <table class="declaration-tbl no-break">
+        <tr>
+          <td class="decl-cell">
+            <div class="box-title">Narration / Other Details</div>
+
+            <div class="box-text">
+              <%= purchaseOrderById.remarks || "-" %>
+            </div>
+          </td>
+
+          <td class="sign-cell" style="
+                position: relative;
+                height: 140px;
+                vertical-align: top;
+                text-align: center;
+            ">
+            <div class="box-title" style="
+                    text-align: right;
+                    margin-bottom: 5px;
+                ">
+
+            </div>
+
+            <!-- Company Stamp -->
+            <img src="http://localhost:4000/assets/images/stamp.png" alt="Company Stamp" style="
+                    position: absolute;
+                    width: 80px;
+                    height: 80px;
+                    object-fit: contain;
+                    right: 50%;
+                    transform: translateX(50%);
+                    top: 28px;
+                    z-index: 2;
+                ">
+
+            <!-- Company Name -->
+            <div class="sign-for" style="
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    bottom: 8px;
+                    text-align: center;
+                    white-space: nowrap;
+                    z-index: 1;
+                ">
+              For SPI Roofing Pvt Ltd.
+            </div>
+          </td>
+        </tr>
+      </table>
+    </main>
+  </div>
+</body>
+
+</html>

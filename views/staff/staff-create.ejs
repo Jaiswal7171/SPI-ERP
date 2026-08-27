@@ -72,129 +72,221 @@
 
               <div class="card-body">
 
-
                 <form id="staffForm" action="/staff/save-staff" method="post" enctype="multipart/form-data">
 
                   <!-- PERSONAL INFORMATION -->
+
                   <div class="card mb-4">
+
                     <div class="card-body">
+
                       <div class="row g-3">
 
 
                         <div class="col-md-3">
+
                           <label class="form-label">First Name *</label>
+
                           <input type="text" name="first_name" class="form-control" required>
+
                         </div>
 
+
                         <div class="col-md-3">
+
                           <label class="form-label">Middle Name</label>
+
                           <input type="text" name="middle_name" class="form-control">
+
                         </div>
 
+
                         <div class="col-md-3">
+
                           <label class="form-label">Last Name *</label>
+
                           <input type="text" name="last_name" class="form-control" required>
+
                         </div>
 
+
                         <div class="col-md-3">
+
                           <label class="form-label">Email *</label>
+
                           <input type="email" name="email" class="form-control" required maxlength="255" autocomplete="email" title="Please enter a valid email address (e.g. john@example.com).">
+
                           <small class="text-danger">Example: john@example.com</small>
+
                         </div>
 
+
                         <div class="col-md-3">
+
                           <label class="form-label">Phone *</label>
+
                           <input type="tel" name="phone_number" class="form-control" required inputmode="numeric" pattern="^[6-9][0-9]{9}$" minlength="10" maxlength="10" autocomplete="tel" title="Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.">
-                          <small class="text-danger">Enter a valid 10-digit mobile number (e.g. 9876543210).</small>
+
+                          <small class="text-danger">
+                            Enter a valid 10-digit mobile number (e.g. 9876543210).
+                          </small>
+
                         </div>
 
+
                         <div class="col-md-3">
+
                           <label class="form-label">Gender *</label>
+
                           <select name="gender" class="form-select" required>
+
                             <option value="">Select</option>
+
                             <option value="male">Male</option>
+
                             <option value="female">Female</option>
+
                             <option value="other">Other</option>
+
                           </select>
+
                         </div>
 
+
                         <div class="col-md-3">
-                          <label class="form-label">Date of Birth *</label>
+
+                          <label class="form-label">Date of Birth</label>
+
                           <input type="date" class="form-control" name="date_of_birth" data-provider="flatpickr" id="staffJoinDate" />
+
                         </div>
 
+
                         <div class="col-md-3">
-                          <label class="form-label">Marital Status *</label>
-                          <select name="marital_status" class="form-select" required>
+
+                          <label class="form-label">Marital Status</label>
+
+                          <select name="marital_status" class="form-select">
+
                             <option value="">Select</option>
+
                             <option value="single">Single</option>
+
                             <option value="married">Married</option>
+
                             <option value="divorced">Divorced</option>
+
                             <option value="widowed">Widowed</option>
+
                           </select>
+
                         </div>
 
+
                         <div class="col-md-3">
-                          <label class="form-label">Blood Group *</label>
-                          <select name="blood_group" class="form-select" required>
+
+                          <label class="form-label">Blood Group</label>
+
+                          <select name="blood_group" class="form-select">
+
                             <option value="">Select</option>
+
                             <option value="A+">A+</option>
+
                             <option value="A-">A-</option>
+
                             <option value="B+">B+</option>
+
                             <option value="B-">B-</option>
+
                             <option value="AB+">AB+</option>
+
                             <option value="AB-">AB-</option>
+
                             <option value="O+">O+</option>
+
                             <option value="O-">O-</option>
+
                           </select>
+
                         </div>
 
-                        <div class="col-md-3">
-                          <label class="form-label">City *</label>
-                          <input type="text" name="city" class="form-control" value="Pune" required>
-                        </div>
 
                         <div class="col-md-3">
-                          <label class="form-label">State *</label>
-                          <input type="text" name="state" class="form-control" value="Maharashtra" required>
+
+                          <label class="form-label">City</label>
+
+                          <input type="text" name="city" class="form-control" value="Pune">
+
                         </div>
 
+
                         <div class="col-md-3">
-                          <label class="form-label">Country *</label>
-                          <input type="text" name="country" class="form-control" value="India" required>
+
+                          <label class="form-label">State</label>
+
+                          <input type="text" name="state" class="form-control" value="Maharashtra">
+
                         </div>
+
+
+                        <div class="col-md-3">
+
+                          <label class="form-label">Country</label>
+
+                          <input type="text" name="country" class="form-control" value="India">
+
+                        </div>
+
 
                         <div class="col-md-12">
-                          <label class="form-label">Address *</label>
-                          <textarea name="address" class="form-control" rows="2" required></textarea>
+
+                          <label class="form-label">Address</label>
+
+                          <textarea name="address" class="form-control" rows="2"></textarea>
+
                         </div>
 
+
                         <div class="col-md-3">
-                          <label class="form-label">Profile Photo *</label>
-                          <input type="file" name="avatar" class="form-control" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required title="Only JPG, JPEG, and PNG images are allowed. Maximum file size is 5MB.">
+
+                          <label class="form-label">Profile Photo</label>
+
+                          <input type="file" name="avatar" class="form-control" accept=".jpg,.jpeg,.png,image/jpeg,image/png" title="Only JPG, JPEG, and PNG images are allowed. Maximum file size is 5MB.">
 
                           <small class="text-danger">
                             Allowed formats: JPG, JPEG, PNG | Maximum size: 5MB
                           </small>
+
                         </div>
 
                       </div>
+
                     </div>
+
                   </div>
 
+
                   <div class="card-header card-tabs d-flex align-items-center py-2 px-3 bg-white">
+
                     <div class="flex-grow-1">
+
                       <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="
-                background:#e8f8ee;
-                color:#198754;
-                border-left:5px solid #198754;
-                box-shadow:0 2px 8px rgba(25,135,84,.15);
-                font-size:15px;
-            ">
+        background:#e8f8ee;
+        color:#198754;
+        border-left:5px solid #198754;
+        box-shadow:0 2px 8px rgba(25,135,84,.15);
+        font-size:15px;
+      ">
+
                         <i class="bi bi-briefcase-fill me-2"></i>Job Details
+
                       </span>
+
                     </div>
+
                   </div>
+
 
                   <div class="card mb-4">
 
@@ -202,9 +294,13 @@
 
                       <div class="row g-3">
 
+
                         <div class="col-sm-6 col-lg-3">
+
                           <label for="departmentId" class="form-label">
+
                             Department <span class="text-danger">*</span>
+
                           </label>
 
                           <select id="departmentId" name="department_id" class="form-select" required>
@@ -212,230 +308,390 @@
                             <option value="">Select Department*</option>
 
                             <% departments.forEach((dept, index) => { %>
+
                             <option value="<%= dept.id %>" <%= index === 0 ? 'selected' : '' %>>
+
                               <%= dept.department_code %> | <%= dept.department_name %>
+
                             </option>
+
                             <% }) %>
 
                           </select>
+
                         </div>
 
+
                         <div class="col-sm-6 col-lg-3">
-                          <label class="form-label">Designation*<span class="text-danger">*</span></label>
+
+                          <label class="form-label">Designation *</label>
+
                           <select name="designation_id" class="form-select" required>
+
                             <option value="">Select Designation</option>
 
                             <% designations.forEach(designation => { %>
+
                             <option value="<%= designation.id %>">
+
                               <%= designation.designation_name %>
+
                             </option>
+
                             <% }) %>
+
                           </select>
+
                         </div>
 
+
                         <div class="col-sm-6 col-lg-3">
-                          <label class="form-label">Joining Date *</label>
+
+                          <label class="form-label">Joining Date</label>
+
                           <input type="date" class="form-control" name="joining_date" data-provider="flatpickr" id="staffJoinDate" />
+
                         </div>
 
+
                         <div class="col-sm-6 col-lg-3">
-                          <label class="form-label">Shift *</label>
-                          <select name="shift" class="form-select" required>
+
+                          <label class="form-label">Shift</label>
+
+                          <select name="shift" class="form-select">
+
                             <option value="">Select</option>
+
                             <option value="morning" selected>Morning</option>
+
                             <option value="evening">Evening</option>
+
                             <option value="night">Night</option>
+
                           </select>
+
                         </div>
 
+
                         <div class="col-sm-6 col-lg-3">
-                          <label class="form-label">Work Mode *</label>
-                          <select name="work_mode" class="form-select" required>
+
+                          <label class="form-label">Work Mode</label>
+
+                          <select name="work_mode" class="form-select">
+
                             <option value="">Select</option>
+
                             <option value="office" selected>Office</option>
+
                             <option value="remote">Remote</option>
+
                             <option value="hybrid">Hybrid</option>
+
                           </select>
+
                         </div>
 
+
                         <div class="col-sm-6 col-lg-3">
-                          <label class="form-label">Employment Type *</label>
-                          <select name="employment_type" class="form-select" required>
+
+                          <label class="form-label">Employment Type</label>
+
+                          <select name="employment_type" class="form-select">
+
                             <option value="">Select</option>
+
                             <option value="full_time" selected>Full Time</option>
+
                             <option value="part_time">Part Time</option>
+
                             <option value="contract">Contract</option>
+
                             <option value="intern">Intern</option>
+
                           </select>
+
                         </div>
 
-                        <div class="col-sm-6 col-lg-3">
-                          <label class="form-label">Salary*</label>
-                          <input type="number" name="salary" class="form-control" required>
-                        </div>
 
                         <div class="col-sm-6 col-lg-3">
+
+                          <label class="form-label">Salary</label>
+
+                          <input type="number" name="salary" class="form-control">
+
+                        </div>
+
+
+                        <div class="col-sm-6 col-lg-3">
+
                           <label class="form-label">Reimbursement</label>
+
                           <input type="number" name="reimbursement" class="form-control">
+
                         </div>
+
 
                       </div>
+
                     </div>
+
                   </div>
+
 
                   <div class="card-header card-tabs d-flex align-items-center py-2 px-3 bg-white">
+
                     <div class="flex-grow-1">
+
                       <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="
-                background:#e8f8ee;
-                color:#198754;
-                border-left:5px solid #198754;
-                box-shadow:0 2px 8px rgba(25,135,84,.15);
-                font-size:15px;
-            ">
+        background:#e8f8ee;
+        color:#198754;
+        border-left:5px solid #198754;
+        box-shadow:0 2px 8px rgba(25,135,84,.15);
+        font-size:15px;
+      ">
+
                         <i class="bi bi-bank2 me-2"></i>Bank Details
+
                       </span>
+
                     </div>
+
                   </div>
 
+
                   <!-- BANK DETAILS -->
+
                   <div class="card mb-4">
+
                     <div class="card-body">
+
                       <div class="row g-3">
 
-                        <div class="col-md-3">
-                          <label class="form-label">Bank Name*</label>
-                          <input type="text" name="bank_name" class="form-control" required>
-                        </div>
 
                         <div class="col-md-3">
-                          <label class="form-label">Account Number*</label>
-                          <input type="text" name="account_number" class="form-control" required>
+
+                          <label class="form-label">Bank Name</label>
+
+                          <input type="text" name="bank_name" class="form-control">
+
                         </div>
 
-                        <div class="col-md-3">
-                          <label class="form-label">IFSC Code*</label>
-                          <input type="text" name="ifsc_swift_code" class="form-control" required>
-                        </div>
 
                         <div class="col-md-3">
-                          <label class="form-label">Branch Name*</label>
-                          <input type="text" name="branch_name" class="form-control" required>
+
+                          <label class="form-label">Account Number</label>
+
+                          <input type="text" name="account_number" class="form-control">
+
                         </div>
+
+
+                        <div class="col-md-3">
+
+                          <label class="form-label">IFSC Code</label>
+
+                          <input type="text" name="ifsc_swift_code" class="form-control">
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                          <label class="form-label">Branch Name</label>
+
+                          <input type="text" name="branch_name" class="form-control">
+
+                        </div>
+
 
                       </div>
+
                     </div>
+
                   </div>
 
 
                   <!-- Emergency Contact -->
+
                   <div class="card-header card-tabs d-flex align-items-center py-2 px-3 bg-white">
+
                     <div class="flex-grow-1">
+
                       <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="
-                background:#e8f8ee;
-                color:#198754;
-                border-left:5px solid #198754;
-                box-shadow:0 2px 8px rgba(25,135,84,.15);
-                font-size:15px;
-            ">
+        background:#e8f8ee;
+        color:#198754;
+        border-left:5px solid #198754;
+        box-shadow:0 2px 8px rgba(25,135,84,.15);
+        font-size:15px;
+      ">
+
                         <i class="bi bi-person-fill-exclamation me-2"></i>Emergency Contact
+
                       </span>
+
                     </div>
+
                   </div>
+
+
                   <!-- EMERGENCY CONTACT -->
+
                   <div class="card mb-4">
+
                     <div class="card-body">
+
                       <div class="row g-3">
 
-                        <div class="col-sm-6 col-lg-3">
-                          <label class="form-label">Contact Name*</label>
-                          <input type="text" name="emergency_contact_person_name" class="form-control" required>
-                        </div>
 
                         <div class="col-sm-6 col-lg-3">
-                          <label class="form-label">Relation*</label>
-                          <input type="text" name="emergency_contact_person_relation" class="form-control" required>
+
+                          <label class="form-label">Contact Name</label>
+
+                          <input type="text" name="emergency_contact_person_name" class="form-control">
+
+                        </div>
+
+
+                        <div class="col-sm-6 col-lg-3">
+
+                          <label class="form-label">Relation</label>
+
+                          <input type="text" name="emergency_contact_person_relation" class="form-control">
+
                         </div>
 
 
                         <div class="col-md-3">
-                          <label class="form-label">Phone *</label>
-                          <input type="tel" name="emergency_contact_person_number" class="form-control" required inputmode="numeric" pattern="^[6-9][0-9]{9}$" minlength="10" maxlength="10" autocomplete="tel" title="Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.">
-                          <small class="text-danger">Enter a valid 10-digit mobile number (e.g. 9876543210).</small>
+
+                          <label class="form-label">Phone</label>
+
+                          <input type="tel" name="emergency_contact_person_number" class="form-control" inputmode="numeric" pattern="^[6-9][0-9]{9}$" minlength="10" maxlength="10" autocomplete="tel" title="Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.">
+
+                          <small class="text-danger">
+                            Enter a valid 10-digit mobile number (e.g. 9876543210).
+                          </small>
+
                         </div>
 
 
                         <div class="col-sm-6 col-lg-3">
-                          <label class="form-label">Address*</label>
-                          <textarea name="emergency_contact_person_address" class="form-control" required></textarea>
+
+                          <label class="form-label">Address</label>
+
+                          <textarea name="emergency_contact_person_address" class="form-control"></textarea>
+
                         </div>
+
 
                       </div>
+
                     </div>
+
                   </div>
+
 
                   <div class="card-header card-tabs d-flex align-items-center py-2 px-3 bg-white">
+
                     <div class="flex-grow-1">
+
                       <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="
-                background:#e8f8ee;
-                color:#198754;
-                border-left:5px solid #198754;
-                box-shadow:0 2px 8px rgba(25,135,84,.15);
-                font-size:15px;
-            ">
+        background:#e8f8ee;
+        color:#198754;
+        border-left:5px solid #198754;
+        box-shadow:0 2px 8px rgba(25,135,84,.15);
+        font-size:15px;
+      ">
+
                         <i class="bi bi-shield-lock-fill me-2"></i>Access Details
+
                       </span>
+
                     </div>
+
                   </div>
+
+
                   <div class="card mb-4">
+
                     <div class="card-body">
+
                       <div class="row g-3">
 
-                        <div class="col-lg-4">
-                          <label class="form-label">
-                            <i class="bi bi-person-fill me-1"></i> Username
-                          </label>
-                          <input type="text" name="username" class="form-control">
-                        </div>
 
                         <div class="col-lg-4">
+
                           <label class="form-label">
-                            <i class="bi bi-key-fill me-1"></i> Password
+
+                            <i class="bi bi-person-fill me-1"></i> Username *
+
                           </label>
-                          <input type="password" name="password" class="form-control">
+
+                          <input type="text" name="username" class="form-control" required>
+
                         </div>
+
+
                         <div class="col-lg-4">
+
                           <label class="form-label">
+
+                            <i class="bi bi-key-fill me-1"></i> Password *
+
+                          </label>
+
+                          <input type="password" name="password" class="form-control" required>
+
+                        </div>
+
+
+                        <div class="col-lg-4">
+
+                          <label class="form-label">
+
                             Add Role *
+
                           </label>
 
                           <select name="role_id" class="form-select" required>
+
                             <option value="">Select Role</option>
 
                             <% staffRoles.forEach(role => { %>
+
                             <option value="<%= role.id %>">
+
                               <%= role.name %>
+
                             </option>
+
                             <% }) %>
 
                           </select>
+
                         </div>
 
-                      </div>
-                    </div>
-                  </div>
 
+                      </div>
+
+                    </div>
+
+                  </div>
 
 
                   <!-- SUBMIT -->
+
                   <div class="text-end">
+
                     <button type="submit" class="btn btn-primary">
+
                       Save Staff
+
                     </button>
+
                   </div>
 
+
                 </form>
-
-
               </div>
             </div>
           </div>

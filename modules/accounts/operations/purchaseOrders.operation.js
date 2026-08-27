@@ -2,9 +2,6 @@
 
 
 const {
-    sequelize,
-
-    VoucherType,
     State,
     PurchaseOrder,
     Product, Ledger,
@@ -28,7 +25,7 @@ class PurchaseOrderesOperation {
                 id,
             },
             include: [
-              
+
                 {
                     model: Ledger,
                     as: "partyAccount",
@@ -279,13 +276,15 @@ class PurchaseOrderesOperation {
 
 
 
+
+
     static async getPurchaseOrdersById(id) {
         return await PurchaseOrder.findOne({
             where: {
                 id,
             },
             include: [
-               
+
 
                 {
                     model: Ledger,
@@ -294,6 +293,8 @@ class PurchaseOrderesOperation {
                         "id",
                         "ledger_name",
                         "gst_no",
+                        "pan_no",
+                        "country_code",
                         "mobile",
                         "address",
                         "state_id",
@@ -327,6 +328,7 @@ class PurchaseOrderesOperation {
                                 "product_stock_name",
                                 "product_item_code",
                                 "description",
+                                "product_name"
                             ],
                         },
 

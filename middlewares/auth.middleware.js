@@ -12,7 +12,7 @@ const authMiddleware = async (req, res, next) => {
   try {
     const decoded = JwtHelper.verifyToken(token);
 
-    // Fetch latest user details from database for header/profile
+
     const user = await Staff.findByPk(decoded.id, {
       attributes: [
         "id",
@@ -35,17 +35,17 @@ const authMiddleware = async (req, res, next) => {
       return res.redirect("/");
     }
 
-    // Keep JWT data for authorization
+
     req.user = decoded;
 
-    // Database user data for EJS views
+
     res.locals.auth = user;
 
 
-    // Permission check
+
     res.locals.hasPermission = (...permissions) => {
 
-      // SUPER_ADMIN bypass
+
       if (decoded.roles?.includes("SUPER_ADMIN")) {
         return true;
       }

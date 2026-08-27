@@ -13,16 +13,16 @@ class QuotationRepository {
             fieldName: "quotation_no",
             prefix: "QTN",
         });
-return await Quotation.create({
-    quotation_no: quotationNo,
-    project_id: payload.project_id ?? null,
-    added_by: staffId,
-    lead_id: payload.lead_id ?? null,
-    quotation_date: payload.quotation_date ?? null,
-    delivery_date: payload.delivery_date ?? null,
-    marketing_person: payload.marketing_person ?? null,
-    display_name: payload.display_name ?? null,
-});
+        return await Quotation.create({
+            quotation_no: quotationNo,
+            project_id: payload.project_id || null,
+            added_by: staffId,
+            lead_id: payload.lead_id ?? null,
+            quotation_date: payload.quotation_date ?? null,
+            delivery_date: payload.delivery_date ?? null,
+            marketing_person: payload.marketing_person ?? null,
+            display_name: payload.display_name ?? null,
+        });
 
     }
 

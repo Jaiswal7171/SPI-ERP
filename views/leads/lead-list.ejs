@@ -243,17 +243,15 @@
                         </td>
 
 
-                        <td class="text-dark">
-                          <a href="/leads/profile/<%= lead.id %>/<%= lead.uuid %>" class="text-decoration-none text-dark">
-                            <%= capitalize(lead.lead_name) %>
-                          </a>
-
-                          <br />
-
-                          <span class="mb-0 small text-danger fw-semibold ">
-                            <%= capitalize(lead.industry) %>
-                          </span>
-                        </td>
+                    <td class="text-dark table-scroll-cell">
+  <a href="/leads/profile/<%= lead.id %>/<%= lead.uuid %>" class="text-decoration-none text-dark">
+    <%= capitalize(lead.lead_name) %>
+  </a>
+  <br />
+  <span class="mb-0 small text-danger fw-semibold">
+    <%= capitalize(lead.industry) %>
+  </span>
+</td>
 
                         <td>
                           <% if (lead.phone_number) { %>

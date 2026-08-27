@@ -35,7 +35,7 @@ router.get(
 router.get(
     "/dc/pdfdownload/:id/:uuid",
     authMiddleware,
-    permissionMiddleware("DOWNLOAD_CHALLAN"),
+    permissionMiddleware("PRODUCTIONORDER_DOWNLOAD_PDF"),
     DeliveryChallanController.downloadPDF
 );
 

@@ -16,7 +16,7 @@ module.exports = {
         unique: true,
       },
 
-  
+
 
       purchase_order_id: {
         type: Sequelize.BIGINT.UNSIGNED,
@@ -30,7 +30,7 @@ module.exports = {
       },
 
       supplier_invoice_no: {
-        type: Sequelize.STRING(100),
+        type: Sequelize.STRING(200),
         allowNull: true,
       },
 
@@ -58,7 +58,7 @@ module.exports = {
         onDelete: "RESTRICT",
       },
 
-    
+
 
       invoice_date: {
         type: Sequelize.DATEONLY,

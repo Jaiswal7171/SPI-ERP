@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
-  <title>Quotation</title>
+  <title>Delivery Challan</title>
   <link rel="stylesheet" href="http://localhost:4000/assets/css/pdfcss.css">
 </head>
 
@@ -83,6 +83,13 @@
                   </td>
                 </tr>
 
+                <tr>
+                  <td>Challan Date</td>
+                  <td>
+                    <%= formatDate(deliveryChallan.challan_date) %>
+                  </td>
+                </tr>
+
 
 
 
@@ -140,14 +147,6 @@
                 </tr>
 
 
-
-
-                <tr>
-                  <td>Challan Date</td>
-                  <td>
-                    <%= formatDate(deliveryChallan.challan_date) %>
-                  </td>
-                </tr>
 
 
 
@@ -487,7 +486,7 @@
             <!-- Company Stamp -->
             <td style="width:33.33%; text-align:center; border-right:1px solid #dcdcdc; padding:15px;">
 
-              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZy3VNlv0vGBciI3PgT0DsjVzggKVP38LiZMPXut8Opg&s=10" alt="Company Stamp" style="height:70px; max-width:180px; object-fit:contain; display:block; margin:0 auto;">
+              <img src="http://localhost:4000/assets/images/stamp.png" alt="Company Stamp" style="height:70px; max-width:180px; object-fit:contain; display:block; margin:0 auto;">
 
               <div style="margin-top:10px; font-size:12px; font-weight:600;">
                 Company Stamp

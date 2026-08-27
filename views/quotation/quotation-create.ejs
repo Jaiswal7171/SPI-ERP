@@ -115,17 +115,7 @@
                       <input type="datetime-local" name="delivery_date" data-provider="flatpickr" data-altFormat="F j, Y" class="form-control flatpickr-input" id="deliveryDate" required />
                     </div>
 
-                    <!-- Marketing Person -->
-                    <div class="col-12 col-md-4">
-                      <div class="d-flex align-items-center justify-content-between mb-1">
-                        <label for="marketingPerson" class="form-label mb-0">
-                          Marketing Person <span class="text-danger">*</span>
-                        </label>
-                        <small class="text-muted">Read Only</small>
-                      </div>
-
-                      <input type="text" class="form-control" name="marketing_person" id="marketingPerson" value="<%= leadinfo?.contact_person_name || '' %>" placeholder="Marketing Person" readonly required>
-                    </div>
+                 
 
                     <!-- Party / Company Name -->
                     <div class="col-12 col-md-4">
@@ -147,22 +137,10 @@
                         </label>
                         <small class="text-muted">Read Only</small>
                       </div>
-
                       <input type="text" class="form-control" id="contact_person_name" name="contact_person_name" value="<%= leadinfo?.contact_person_name || '' %>" placeholder="Contact Person Name" readonly>
                     </div>
 
 
-
-
-
-                    <div class="col-12 col-md-4">
-                      <div class="d-flex align-items-center justify-content-between mb-1">
-                        <label for="email" class="form-label mb-0">Email <span class="text-danger">*</span></label>
-                        <small class="text-muted">Read Only</small>
-                      </div>
-
-                      <input type="email" class="form-control" name="email" id="email" value="<%= leadinfo?.email || '' %>" placeholder="mason.carter@shopmail.com" readonly required />
-                    </div>
 
                     <div class="col-12 col-md-4">
                       <div class="d-flex align-items-center justify-content-between mb-1">
@@ -175,17 +153,13 @@
 
 
 
-                    <div class="col-12 col-md-4">
-                      <label class="form-label">GST No.</label>
-                      <input type="text" class="form-control" name="gst_no" id="gstNo" value="<%= leadinfo?.gst_no || '' %>" placeholder="GST Number" />
-                    </div>
 
 
 
 
                     <div class="col-12 col-md-4">
                       <label class="form-label">
-                        Project <span class="text-danger">*</span>
+                        Project <span class="text-danger"></span>
                       </label>
                       <select class="form-select" name="project_id" id="leadProject">
                         <option value="">Select Project</option>
@@ -310,7 +284,7 @@
                           </div>
                           <div class="col-xl-3 col-md-6 col-12">
                             <label class="form-label">Description <small class="text-muted">(20-25 chars max)</small></label>
-                            <input type="text" value="You Can Add Other Data here" name="quotation_item_des[]" class="form-control" required>
+                            <input type="text" name="quotation_item_des[]" class="form-control">
                           </div>
 
                           <div class="col-xl-2 col-sm-4 col-6">
@@ -353,12 +327,12 @@
 
                           <div class="col-md-2">
                             <label>Length</label>
-                            <input type="text" step="0.01" name="length[]" class="form-control" required>
+                            <input type="text" step="0.01" name="length[]" class="form-control">
                           </div>
 
                           <div class="col-md-2">
                             <label>Width</label>
-                            <input type="text" step="0.01" name="width[]" class="form-control" required>
+                            <input type="text" step="0.01" name="width[]" class="form-control">
                           </div>
 
                           <div class="col-md-2">
@@ -463,8 +437,3 @@
 
 
 </html>
-<!-- <script>
-  window.addEventListener("pageshow", function() {
-    document.getElementById("quoatationCreateForm").reset();
-  });
-</script> -->

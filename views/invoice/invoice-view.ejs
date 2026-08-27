@@ -188,14 +188,14 @@
                     <div class="col-6 col-md-3 meta-cell no-bottom">
                       <div class="meta-lbl">Delivery Note Date</div>
                       <div class="meta-val">
-                        <%= invoice?.delivery_note_date ? formatDate(invoice.delivery_note_date) : '-' %>
+                        <%= invoice?.delivery_note_date || '-' %>
                       </div>
                     </div>
 
                     <div class="col-6 col-md-3 meta-cell no-bottom">
                       <div class="meta-lbl">GSTIN</div>
                       <div class="meta-val">
-                        <%= invoice?.gstin || '-' %>
+                        <%= invoice?.lead?.gst_no || '-' %>
                       </div>
                     </div>
 
@@ -211,7 +211,7 @@
 
                   <div class="row g-2 mb-3">
 
-                    <!-- Consignee (Ship To) -->
+
                     <div class="col-md-6">
                       <div class="addr-box h-100">
 
@@ -233,20 +233,17 @@
 
                         <div class="addr-text">
                           <strong>State:</strong>
-                          <%= capitalize(invoice?.lead?.state || '-') %>
-
+                          <%= invoice?.lead?.state?.name || '-' %>
                           &nbsp;|&nbsp;
 
                           <strong>City:</strong>
                           <%= capitalize(invoice?.lead?.city || '-') %>
 
-                          &nbsp;|&nbsp;
-
-                          <strong>Code:</strong>
-                          <%= invoice?.lead?.state_code || '-' %>
                         </div>
                       </div>
                     </div>
+
+
 
 
                     <div class="col-md-6">
@@ -254,7 +251,7 @@
                         <div class="addr-title">Consignee (Ship To)</div>
 
                         <div class="addr-name">
-                          <%= capitalize(invoice?.buyer_lead_name || invoice?.lead?.lead_name || '-') %>
+                          <%= capitalize(invoice?.consignee_name||  '-') %>
                         </div>
 
                         <div class="addr-text">

@@ -92,10 +92,7 @@
 
 
 
-                  <!-- Delete Button -->
-                  <button data-table-delete-selected class="btn btn-danger d-none">
-                    Delete
-                  </button>
+                  <% if (canEditQuotation) { %>
 
                   <div class="lead-search">
                     <i class="ti ti-search"></i>
@@ -103,6 +100,8 @@
                       <option value="">Search Lead...</option>
                     </select>
                   </div>
+
+                  <% } %>
 
 
 
@@ -195,7 +194,7 @@
                       <td>
                         <div class="d-flex align-items-center gap-2">
                           <div class="avatar avatar-sm">
-                            <img src="<%= quotation.creator?.avatar || '/assets/images/users/user-1.jpg' %>" alt="Avatar" class="img-fluid rounded-circle avatar-hover-zoom" />
+                            <img src="<%= quotation.creator?.avatar?.trim() || '/assets/images/staffdefault.webp' %>" alt="Avatar" class="img-fluid rounded-circle avatar-hover-zoom" />
                           </div>
 
                           <div>
@@ -225,18 +224,20 @@
                         <%= formatDate(quotation.created_at) %>
                       </td>
 
-
                       <td>
                         <div class="d-flex align-items-center justify-content-center gap-1">
 
-                          <!-- View -->
+
                           <a href="/quotation/view/<%= quotation.id %>/<%= quotation.uuid %>" target="_blank" rel="noopener noreferrer" class="btn btn-default btn-icon btn-sm" title="View Quotation">
                             <i class="ti ti-eye fs-lg text-info"></i>
                           </a>
 
+
+                          <% if (canEditQuotation) { %>
                           <a href="/quotation/edit/<%= quotation.id %>/<%= quotation.uuid %>" class="btn btn-default btn-icon btn-sm" title="Edit Quotation">
                             <i class="ti ti-edit fs-lg text-warning"></i>
                           </a>
+                          <% } %>
 
                         </div>
                       </td>

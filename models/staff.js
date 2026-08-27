@@ -4,9 +4,7 @@ const { Model } = require("sequelize");
 
 module.exports = (sequelize, DataTypes) => {
   class Staff extends Model {
-
     static associate(models) {
-
       Staff.belongsTo(models.Department, {
         foreignKey: "department_id",
         as: "department",
@@ -17,7 +15,6 @@ module.exports = (sequelize, DataTypes) => {
         as: "designation",
       });
 
-
       Staff.hasMany(models.Lead, {
         foreignKey: "added_by",
         as: "created_leads",
@@ -27,7 +24,6 @@ module.exports = (sequelize, DataTypes) => {
         foreignKey: "added_by",
         as: "created_quotations",
       });
-
 
       Staff.hasMany(models.StaffRole, {
         foreignKey: "staff_id",
@@ -41,25 +37,16 @@ module.exports = (sequelize, DataTypes) => {
         as: "roles",
       });
 
-
       Staff.hasMany(models.Invoice, {
-        foreignKey: 'staff_id',
-        as: 'invoices'
+        foreignKey: "staff_id",
+        as: "invoices",
       });
-
 
       Staff.hasMany(models.DeliveryChallan, {
-        foreignKey: 'staff_id',
-        as: 'deliverychallans'
+        foreignKey: "staff_id",
+        as: "deliverychallans",
       });
-
-
-
-
     }
-
-
-
   }
 
   Staff.init(
@@ -78,46 +65,62 @@ module.exports = (sequelize, DataTypes) => {
         allowNull: false,
       },
 
+      // REQUIRED
       first_name: {
         type: DataTypes.STRING(100),
         allowNull: false,
       },
 
-      middle_name: DataTypes.STRING(100),
+      // OPTIONAL
+      middle_name: {
+        type: DataTypes.STRING(100),
+        allowNull: true,
+      },
+
+      // REQUIRED
       last_name: {
         type: DataTypes.STRING(100),
         allowNull: false,
       },
 
-      avatar: DataTypes.STRING(250),
+      // OPTIONAL
+      avatar: {
+        type: DataTypes.STRING(250),
+        allowNull: true,
+      },
 
+      // System generated
       employee_code: {
         type: DataTypes.STRING(50),
         allowNull: false,
         unique: true,
       },
 
+      // REQUIRED
       email: {
         type: DataTypes.STRING(150),
         allowNull: false,
         unique: true,
       },
 
+      // REQUIRED
       phone_number: {
         type: DataTypes.STRING(20),
         allowNull: false,
         unique: true,
       },
 
+      // REQUIRED
       username: {
         type: DataTypes.STRING(100),
-        allowNull: true,
+        allowNull: false,
         unique: true,
       },
 
+      // REQUIRED
       password: {
         type: DataTypes.STRING(255),
-        allowNull: true,
+        allowNull: false,
       },
 
       token_version: {
@@ -125,165 +128,204 @@ module.exports = (sequelize, DataTypes) => {
         allowNull: false,
         defaultValue: 0,
       },
-      // role_id: {
-      //   type: DataTypes.BIGINT.UNSIGNED,
-      //   allowNull: true,
-      // },
 
+      // REQUIRED
       department_id: {
         type: DataTypes.BIGINT.UNSIGNED,
-        allowNull: true,
-      },
-
-      designation_id: {
-        type: DataTypes.BIGINT.UNSIGNED,
-        allowNull: true,
-      },
-
-
-
-      date_of_birth: {
-        type: DataTypes.DATEONLY,
         allowNull: false,
       },
 
+      // REQUIRED
+      designation_id: {
+        type: DataTypes.BIGINT.UNSIGNED,
+        allowNull: false,
+      },
 
+      // OPTIONAL
+      date_of_birth: {
+        type: DataTypes.DATEONLY,
+        allowNull: true,
+      },
+
+      // REQUIRED
       gender: {
         type: DataTypes.ENUM("male", "female", "other"),
         allowNull: false,
       },
 
-
-
-
-
+      // OPTIONAL
       blood_group: {
-        type: DataTypes.ENUM("A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"),
-        allowNull: false,
+        type: DataTypes.ENUM(
+          "A+",
+          "A-",
+          "B+",
+          "B-",
+          "AB+",
+          "AB-",
+          "O+",
+          "O-"
+        ),
+        allowNull: true,
       },
 
+      // OPTIONAL
       marital_status: {
-        type: DataTypes.ENUM("single", "married", "divorced", "widowed"),
-        allowNull: false,
+        type: DataTypes.ENUM(
+          "single",
+          "married",
+          "divorced",
+          "widowed"
+        ),
+        allowNull: true,
       },
 
+      // OPTIONAL
       city: {
         type: DataTypes.STRING(100),
-        allowNull: false,
+        allowNull: true,
       },
 
+      // OPTIONAL
       state: {
         type: DataTypes.STRING(100),
-        allowNull: false,
+        allowNull: true,
       },
 
+      // OPTIONAL
       country: {
         type: DataTypes.STRING(100),
-        allowNull: false,
+        allowNull: true,
       },
 
+      // OPTIONAL
       address: {
         type: DataTypes.TEXT,
-        allowNull: false,
+        allowNull: true,
       },
 
+      // OPTIONAL
       joining_date: {
         type: DataTypes.DATEONLY,
-        allowNull: false,
+        allowNull: true,
       },
 
+      // OPTIONAL
       shift: {
-        type: DataTypes.ENUM("morning", "evening", "night", "general"),
-        allowNull: false,
+        type: DataTypes.ENUM(
+          "morning",
+          "evening",
+          "night",
+          "general"
+        ),
+        allowNull: true,
       },
 
+      // OPTIONAL
       work_mode: {
-        type: DataTypes.ENUM("office", "remote", "hybrid"),
-        allowNull: false,
+        type: DataTypes.ENUM(
+          "office",
+          "remote",
+          "hybrid"
+        ),
+        allowNull: true,
       },
 
+      // OPTIONAL
       employment_type: {
-        type: DataTypes.ENUM("full_time", "part_time", "contract", "intern"),
-        allowNull: false,
-        defaultValue: "full_time",
+        type: DataTypes.ENUM(
+          "full_time",
+          "part_time",
+          "contract",
+          "intern"
+        ),
+        allowNull: true,
       },
 
+      // System controlled
       employee_status: {
-        type: DataTypes.ENUM("active", "inactive", "terminated", "resigned"),
+        type: DataTypes.ENUM(
+          "active",
+          "inactive",
+          "terminated",
+          "resigned"
+        ),
         allowNull: false,
         defaultValue: "active",
       },
 
+      // OPTIONAL
       salary: {
         type: DataTypes.DECIMAL(12, 2),
-        allowNull: false,
-        defaultValue: "0.00",
+        allowNull: true,
       },
 
+      // OPTIONAL
       reimbursement: {
         type: DataTypes.DECIMAL(12, 2),
-        allowNull: false,
-        defaultValue: "0.00",
+        allowNull: true,
       },
 
+      // OPTIONAL
       bank_name: {
         type: DataTypes.STRING(150),
-        allowNull: false,
+        allowNull: true,
       },
 
+      // OPTIONAL
       account_number: {
         type: DataTypes.STRING(50),
-        allowNull: false,
+        allowNull: true,
       },
 
+      // OPTIONAL
       ifsc_swift_code: {
         type: DataTypes.STRING(50),
-        allowNull: false,
+        allowNull: true,
       },
 
+      // OPTIONAL
       branch_name: {
         type: DataTypes.STRING(150),
-        allowNull: false,
+        allowNull: true,
       },
 
+      // OPTIONAL
       emergency_contact_person_name: {
         type: DataTypes.STRING(150),
-        allowNull: false,
+        allowNull: true,
       },
 
+      // OPTIONAL
       emergency_contact_person_number: {
         type: DataTypes.STRING(20),
-        allowNull: false,
+        allowNull: true,
       },
 
+      // OPTIONAL
       emergency_contact_person_relation: {
         type: DataTypes.STRING(20),
-        allowNull: false,
+        allowNull: true,
       },
 
+      // OPTIONAL
       emergency_contact_person_address: {
         type: DataTypes.TEXT,
-        allowNull: false,
+        allowNull: true,
       },
-
 
       status: {
         type: DataTypes.BOOLEAN,
         allowNull: false,
         defaultValue: true,
       },
-
-
     },
     {
       sequelize,
       modelName: "Staff",
       tableName: "staffs",
-
       timestamps: true,
       paranoid: true,
       underscored: true,
-
       createdAt: "created_at",
       updatedAt: "updated_at",
       deletedAt: "deleted_at",

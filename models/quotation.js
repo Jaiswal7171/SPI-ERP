@@ -27,10 +27,7 @@ module.exports = (sequelize) => {
         as: "items",
       });
 
-      Quotation.hasMany(models.Invoice, {
-        foreignKey: "quotation_id",
-        as: "invoices",
-      });
+
 
       Quotation.hasMany(models.DeliveryChallan, {
         foreignKey: "quotation_id",

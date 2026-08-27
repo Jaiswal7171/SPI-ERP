@@ -1,7 +1,8 @@
 const DepartmentService = require("./department.Service");
 const ApiResponse = require("../../utils/ApiResponse");
-const asyncHandler = require("../../utils/AsyncHandler");
 const HTTP_STATUS = require("../../constants/httpStatus");
+const asyncHandler = require("../../utils/AsyncHandler");
+
 
 class DepartmentController {
 

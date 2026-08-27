@@ -92,27 +92,6 @@
 
 
 
-                  <form action="" method="GET" class="d-flex align-items-center gap-2">
-
-
-                    <div class="app-search mb-0">
-                      <input type="date" class="form-control" name="date_of_birth" data-provider="flatpickr" id="staffJoinDate" />
-
-                      <i class="ti ti-calendar app-search-icon text-muted"></i>
-                    </div>
-
-                    <span class="fw-semibold text-muted">To</span>
-
-                    <div class="app-search mb-0">
-                      <input type="date" class="form-control" name="date_of_birth" data-provider="flatpickr" id="staffJoinDate" />
-
-                      <i class="ti ti-calendar app-search-icon text-muted"></i>
-                    </div>
-                    <button type="submit" class="btn btn-primary">
-                      <i class="ti ti-filter me-1"></i>Apply
-                    </button>
-                  </form>
-
                 </div>
 
               </div>
@@ -171,7 +150,7 @@
                       <td>
                         <div class="d-flex align-items-center gap-2">
                           <div class="avatar avatar-sm">
-                            <img src="  <%= invoice.staff?.avatar || '/assets/images/users/avatar-1.jpg' %>" alt="Staff" class="img-fluid rounded-circle">
+                            <img src="<%= invoice.lead?.avatar || '/assets/images/staffdefault.webp' %>" alt="Staff" class="img-fluid rounded-circle">
                           </div>
                           <h5 class="text-nowrap fs-base mb-0 lh-base">
                             <%= invoice.staff

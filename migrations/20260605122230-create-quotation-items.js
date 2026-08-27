@@ -50,7 +50,7 @@ module.exports = {
 
       quotation_item_des: {
         type: Sequelize.STRING(80),
-        allowNull: false,
+        allowNull: true,
       },
 
 

@@ -191,21 +191,25 @@ class LeadController {
 
 
 
-
-
-
   static async updateLead(req, res, next) {
     try {
+      const roles = req.user.roles;
+
+      const isAccountant = Array.isArray(roles)
+        ? roles.includes("ACCOUNTANT")
+        : roles === "ACCOUNTANT";
 
       await LeadService.updateLead(req.body);
 
-      res.redirect("/leads");
+      if (isAccountant) {
+        return res.redirect("/deliveryChallan");
+      }
 
+      return res.redirect("/leads");
     } catch (error) {
       next(error);
     }
   }
-
 
 
   static async updateStatus(req, res, next) {

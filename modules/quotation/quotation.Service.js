@@ -566,17 +566,17 @@ class QuotationService {
 
 
 
-
   static async getQuotationList(getloginuserid, getloginuserRole) {
     const roles = Array.isArray(getloginuserRole)
       ? getloginuserRole
       : [getloginuserRole];
 
     const isSuperAdmin = roles.includes("SUPER_ADMIN");
+    const isAccountant = roles.includes("ACCOUNTANT");
 
     const where = {};
 
-    if (!isSuperAdmin) {
+    if (!isSuperAdmin && !isAccountant) {
       if (!getloginuserid) {
         throw new Error("Invalid login user.");
       }
@@ -637,6 +637,9 @@ class QuotationService {
 
     return quotations;
   }
+
+
+
 
 
 
@@ -883,33 +886,25 @@ class QuotationService {
           amount: amount,
         };
       } else {
-        // WEIGHT UOM = existing rule calculation
         result =
           QuotationEngineService.calculate(rule, input);
       }
 
       items.push({
         quotation_id: quotation.id,
-
         quotation_item_heading_id: Number(
           payload.quotation_item_heading_id[i]
         ),
-
         quotation_item_unit:
           payload.quotation_item_unit?.[i] || null,
-
         product_id: productId,
         uom_id: uomId,
         thickness_id: thicknessId,
-
         color_id:
           payload.color_id?.[i] || null,
-
         length: input.LENGTH,
-
         quotation_item_des:
           input.QuotationItemDes,
-
         width: input.WIDTH,
 
         qty: input.QTY,
@@ -932,12 +927,6 @@ class QuotationService {
       items
     );
   }
-
-
-
-
-
-
 
 
 
@@ -1005,6 +994,12 @@ class QuotationService {
           model: Lead,
           as: "lead",
           required: false,
+        },
+        {
+          model: Staff,
+          as: "creator",
+          required: false,
+          attributes: ["id", "first_name", "last_name"],
         },
         {
           model: LeadsProject,
@@ -1143,6 +1138,12 @@ class QuotationService {
           model: Lead,
           as: "lead",
           required: false,
+        },
+        {
+          model: Staff,
+          as: "creator",
+          required: false,
+          attributes: ["id", "first_name", "last_name"],
         },
         {
           model: LeadsProject,

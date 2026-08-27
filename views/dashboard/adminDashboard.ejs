@@ -459,10 +459,13 @@
                         </td>
 
                         <td>
-                          <a href="/deliveryChallan/view/<%= challan.id %>/<%= challan.uuid %>" class="btn btn-sm btn-primary">
-                            View
+
+                           <a href="/deliveryChallan/view/<%= challan.id %>/<%= challan.uuid %>" target="_blank" rel="noopener noreferrer" class="btn btn-default btn-icon btn-sm" title="View Invoice">
+                            <i class="ti ti-eye fs-lg text-info"></i>
                           </a>
-                        </td>
+
+
+</td>
                       </tr>
 
                       <% }) %>

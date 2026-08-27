@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8" />
-  <title><%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <title>Delivery Challan View | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
   <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -49,12 +49,16 @@
               <a href="/deliveryChallan" class="btn btn-sm shadow-sm px-3 py-1" style="font-size:0.85rem; border-radius:6px; background:#dcfce7; color:#166534; border:1px solid #86efac;">
                 <i class="bi bi-list me-1"></i> View All
               </a>
+              <% if (role === "SUPER_ADMIN" || role === "ACCOUNTANT") { %>
 
-              <% if (role !== "SALES") { %>
-              <a href="/invoice/create/<%= deliveryChallan.id %>/<%= deliveryChallan.uuid %>" class="btn btn-sm shadow-sm px-3 py-1" style="font-size:0.85rem; border-radius:6px; background:#fef3c7; color:#92400e; border:1px solid #fcd34d;">
-                <i class="bi bi-receipt me-1"></i> Convert to Invoice
+              <a href="/invoice/create/<%= deliveryChallan.id %>/<%= deliveryChallan.uuid %>" class="btn btn-sm shadow-sm px-3 py-1" style="font-size:0.85rem; border-radius:6px; background:#fef3c7; color:#92400e; border:1px solid #fcd34d;" onclick="return confirm('⚠️ Are you sure you want to convert this Delivery Challan into an Invoice?');">
+                <i class="bi bi-receipt me-1"></i>
+                Convert to Invoice
               </a>
+
+
               <% } %>
+
             </h4>
 
           </div>
@@ -515,7 +519,7 @@
 
                       <div style="height:80px; display:flex; align-items:center; justify-content:center;">
 
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZy3VNlv0vGBciI3PgT0DsjVzggKVP38LiZMPXut8Opg&s=10" alt="Company Stamp" style="max-height:80px; max-width:120px; object-fit:contain;" />
+                        <img src="/assets/images/stamp.png" alt="Company Stamp" style="max-height:80px; max-width:120px; object-fit:contain;" />
 
                       </div>
 

@@ -95,14 +95,14 @@ module.exports = (sequelize, DataTypes) => {
       },
 
       destination_through: {
-        type: DataTypes.STRING(100),
+        type: DataTypes.TEXT,
+        allowNull: true,
+      },
+      destination_to: {
+        type: DataTypes.TEXT,
         allowNull: true,
       },
 
-      destination_to: {
-        type: DataTypes.STRING(100),
-        allowNull: true,
-      },
 
       total_amount: {
         type: DataTypes.DECIMAL(12, 2),

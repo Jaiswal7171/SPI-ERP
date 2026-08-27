@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8" />
-  <title>Create Quotation | <%= locals.clientConfig?.favicon_title || "ERP" %>
+  <title>Edit Quotation | <%= locals.clientConfig?.favicon_title || "ERP" %>
   </title>
   <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -71,7 +71,7 @@
       <div class="container-fluid">
         <div class="page-title-head d-flex align-items-center">
           <div class="flex-grow-1">
-            <h4 class="page-main-title m-0">Quotation Creation</h4>
+            <h4 class="page-main-title m-0">Quotation Edit</h4>
           </div>
 
           <div class="text-end">
@@ -112,23 +112,11 @@
                       <input type="datetime-local" name="delivery_date" value="<%= quotation.delivery_date %>" data-provider="flatpickr" data-altFormat="F j, Y" class="form-control flatpickr-input" id="deliveryDate" required />
                     </div>
 
-                    <!-- Marketing Person -->
-                    <div class="col-12 col-md-4">
-                      <div class="d-flex align-items-center justify-content-between mb-1">
-                        <label for="marketingPerson" class="form-label mb-0">
-                          Marketing Person <span class="text-danger">*</span>
-                        </label>
-                        <small class="text-muted">Read Only</small>
-                      </div>
 
-                      <input type="text" class="form-control" name="marketing_person" id="marketingPerson" value="<%= leadinfo?.contact_person_name || '' %>" placeholder="Marketing Person" readonly required>
-                    </div>
 
-                    <!-- Party / Company Name -->
                     <div class="col-12 col-md-4">
                       <div class="d-flex align-items-center justify-content-between mb-1">
                         <label for="partyName" class="form-label mb-0">
-                          <input type="radio" name="display_name_type" value="company" checked>
                           Party / Company Name
                           <span class="text-danger">*</span>
                         </label>
@@ -143,7 +131,6 @@
                     <div class="col-12 col-md-4">
                       <div class="d-flex align-items-center justify-content-between mb-1">
                         <label for="contact_person_name" class="form-label mb-0">
-                          <input type="radio" name="display_name_type" value="contact">
                           Contact Person Name
                           <span class="text-danger">*</span>
                         </label>
@@ -154,18 +141,6 @@
                       <input type="text" class="form-control" id="contact_person_name" name="contact_person_name" value="<%= leadinfo?.contact_person_name || '' %>" placeholder="Contact Person Name" readonly>
                     </div>
 
-                    <!-- Email -->
-                    <div class="col-12 col-md-4">
-                      <div class="d-flex align-items-center justify-content-between mb-1">
-                        <label for="email" class="form-label mb-0">
-                          Email <span class="text-danger">*</span>
-                        </label>
-
-                        <small class="text-muted">Read Only</small>
-                      </div>
-
-                      <input type="email" class="form-control" name="email" id="email" value="<%= leadinfo?.email || '' %>" placeholder="mason.carter@shopmail.com" readonly required />
-                    </div>
 
                     <!-- Contact -->
                     <div class="col-12 col-md-4">
@@ -184,23 +159,17 @@
                     <!-- Project -->
                     <div class="col-12 col-md-4">
                       <label class="form-label">
-                        Project <span class="text-danger">*</span>
+                        Project
                       </label>
 
-                      <select class="form-select" name="project_id" id="leadProject" required>
-                        <option value="" disabled>
-                          Select Project
-                        </option>
+                      <select class="form-select" name="project_id" id="leadProject">
+                        <option value="">Select Project</option>
 
-                        <% getleadProject?.forEach(project=> { %>
-
-                        <option value="<%= project.id %>" <%=Number(quotation.project_id)===Number(project.id)
-                                ? "selected" : "" %>>
+                        <% getleadProject?.forEach(project => { %>
+                        <option value="<%= project.id %>" <%= Number(quotation.project_id) === Number(project.id) ? "selected" : "" %>>
                           <%= project.project_name %>
                         </option>
-
                         <% }) %>
-
                       </select>
                     </div>
 
@@ -292,9 +261,9 @@
                             <button type="button" class="btn btn-outline-secondary btn-sm add-row-btn">
                               + Add Row
                             </button>
-                            <button type="button" class="btn btn-danger btn-sm remove-block-btn" data-quotation-id="<%= quotation.id %>" data-heading-id="<%= block.heading?.id || '' %>">
+                            <!-- <button type="button" class="btn btn-danger btn-sm remove-block-btn" data-quotation-id="<%= quotation.id %>" data-heading-id="<%= block.heading?.id || '' %>">
                               Remove Block
-                            </button>
+                            </button> -->
                           </div>
                         </div>
 
@@ -330,7 +299,7 @@
                                   Description
                                   <small class="text-muted">(20-25 chars max)</small>
                                 </label>
-                                <input type="text" name="quotation_item_des[]" class="form-control" value="<%= item.quotation_item_des || '' %>" required>
+                                <input type="text" name="quotation_item_des[]" class="form-control" value="<%= item.quotation_item_des || '' %>">
                               </div>
 
                               <div class="col-xl-2 col-sm-4 col-6">
@@ -349,7 +318,9 @@
                               </div>
 
                               <div class="col-xl-2 col-sm-4 col-6">
-                                <label class="form-label">Color</label>
+                                <label class="form-label">Color <small class="text-danger d-block" style="font-size: 12px;">
+                                    Choose NA If Not Required
+                                  </small> </label>
                                 <select name="color_id[]" class="form-select color-select" required>
                                   <option value="">Color</option>
                                   <% productColors.forEach(color=> { %>
@@ -362,30 +333,43 @@
                               </div>
 
                               <div class="col-xl-2 col-sm-4 col-12">
-                                <label class="form-label">Thickness</label>
+
+
+                                <label class="form-label">Thickness <small class="text-danger d-block" style="font-size: 12px;">
+                                    Choose 00 If Not Required
+                                  </small></label>
+
+
                                 <select name="thickness_id[]" class="form-select thickness-select" required>
                                   <option value="">Select Thickness</option>
-                                  <% thicknesses .filter(x=> Number(x.product_id) ===
-                                                            Number(item.product_id))
-                                                            .forEach(x => { %>
-                                  <option value="<%= x.thickness_id %>" <%=Number(item.thickness_id)===Number(x.thickness_id)
-                                                              ? "selected" : "" %>>
+
+                                  <option value="0" <%= Number(item.thickness_id) === 0 ? "selected" : "" %>>
+                                    00
+                                  </option>
+
+                                  <% thicknesses
+            .filter(x => Number(x.product_id) === Number(item.product_id))
+            .forEach(x => { %>
+
+                                  <option value="<%= x.thickness_id %>" <%= Number(item.thickness_id) === Number(x.thickness_id) ? "selected" : "" %>>
                                     <%= x.thickness?.value || '' %>
                                   </option>
+
                                   <% }) %>
                                 </select>
                               </div>
+
                             </div>
 
                             <div class="row g-2 align-items-end">
                               <div class="col-md-2">
                                 <label>Length</label>
-                                <input type="text" name="length[]" class="form-control" value="<%= item.length ?? '' %>" required>
+                                <input type="text" name="length[]" class="form-control" value="<%= item.length ?? '' %>">
                               </div>
 
                               <div class="col-md-2">
                                 <label>Width</label>
-                                <input type="text" name="width[]" class="form-control" value="<%= item.width ?? '' %>" required>
+                                <input type="text" name="width[]" class="form-control" value="<%= item.width ?? '' %>">
                               </div>
 
                               <div class="col-md-2">
@@ -469,9 +453,9 @@
                             <button type="button" class="btn btn-outline-secondary btn-sm add-row-btn">
                               + Add Row
                             </button>
-                            <button type="button" class="btn btn-danger btn-sm remove-block-btn">
+                            <!-- <button type="button" class="btn btn-danger btn-sm remove-block-btn">
                               Remove Block
-                            </button>
+                            </button> -->
                           </div>
                         </div>
 
@@ -507,7 +491,7 @@
                               Description
                               <small class="text-muted">(20-25 chars max)</small>
                             </label>
-                            <input type="text" name="quotation_item_des[]" class="form-control" value="" required>
+                            <input type="text" name="quotation_item_des[]" class="form-control" value="">
                           </div>
 
                           <div class="col-xl-2 col-sm-4 col-6">

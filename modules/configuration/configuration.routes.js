@@ -13,14 +13,14 @@ router.post("/check-unique", authMiddleware, permissionMiddleware("CONFIGURATION
 
 
 router.post("/save-quotationheading", authMiddleware, permissionMiddleware("CONFIGURATION_EDIT"), ConfigurationController.quotationheading);
-router.get("/configuration/quotation-heading/:id", ConfigurationController.getQuotationHeadingById);
+router.get("/configuration/quotation-heading/:id", authMiddleware, ConfigurationController.getQuotationHeadingById);
 router.post("/configuration/update-quotation-heading/:id", authMiddleware, permissionMiddleware("CONFIGURATION_EDIT"), ConfigurationController.updateQuotationHeading);
 
 
 
 router.post("/save-product", authMiddleware, permissionMiddleware("CONFIGURATION_EDIT"), ConfigurationController.saveProduct);
-router.get("/configuration/product/:id", ConfigurationController.getProductById);
-router.post("/configuration/update-product/:id", ConfigurationController.updateProduct);
+router.get("/configuration/product/:id", authMiddleware, permissionMiddleware("CONFIGURATION_EDIT"), ConfigurationController.getProductById);
+router.post("/configuration/update-product/:id", authMiddleware, permissionMiddleware("CONFIGURATION_EDIT"), ConfigurationController.updateProduct);
 
 
 

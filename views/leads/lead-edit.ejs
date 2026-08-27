@@ -7,14 +7,13 @@
   <title>Edit Lead | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <!-- App favicon -->
 
   <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
   <!-- Theme Config Js -->
   <script src="/assets/js/config.js"></script>
   <script src="demo.js"></script>
 
-  <!-- Vendor css -->
+
   <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
 
   <!-- App css -->
@@ -370,7 +369,7 @@
                   </div>
 
                   <div class="text-end">
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn btn-primary" onclick="return confirm('Are you sure you want to update this lead?')">
                       Update Lead
                     </button>
                   </div>

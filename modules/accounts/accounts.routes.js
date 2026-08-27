@@ -91,6 +91,13 @@ router.get(
     accountsController.getPurchaseOrderbyId
 );
 
+router.get(
+    "/downloadpdf/:id/:uuid",
+    authMiddleware,
+    permissionMiddleware("INVOICE_DOWNLOAD"),
+    accountsController.downloadPurchaseOrderPdf
+);
+
 
 
 // ---------------------------------------------------------------------- Purchase Invoice -----------------------------------------------------------------------------------------
@@ -116,19 +123,7 @@ router.post(
     accountsController.SavePurchaseInvoice
 );
 
-router.post(
-    "/po/pdfdownload/:id",
-    authMiddleware,
-    permissionMiddleware("PURCHASE_ORDER_EXPORT"),
-    accountsController.PodownloadPDF
-);
 
-router.post(
-    "/po/pdfdownload/:id",
-    authMiddleware,
-    permissionMiddleware("PURCHASE_ORDER_EXPORT"),
-    accountsController.PodownloadPDF
-);
 
 router.get(
     "/po-invoice-list",
@@ -144,11 +139,22 @@ router.get(
     accountsController.getAllSalesInvoice
 );
 
+router.get(
+    "/purchase-invoice-view/:id/:uuid",
+    authMiddleware,
+    permissionMiddleware("PURCHASE_INVOICE_VIEW"),
+    accountsController.purchaseInvoicesById
+);
 
 
 
 
-
+router.get(
+    "/purchaseInvoice/downloadpdf/:id/:uuid",
+    authMiddleware,
+    permissionMiddleware("INVOICE_DOWNLOAD"),
+    accountsController.downloadPurchaseInvoicePdf
+);
 
 // ---------------------------------------------------------------------- Bank Entries  -----------------------------------------------------------------------------------------
 

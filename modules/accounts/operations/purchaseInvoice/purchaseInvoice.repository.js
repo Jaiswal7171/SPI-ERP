@@ -8,7 +8,6 @@ const {
     VoucherType,
     Ledger,
     LedgerGroup,
-  
     PurchaseOrder,
     PurchaseOrderItem,
     PurchaseInvoice,
@@ -27,17 +26,17 @@ class PurchaseInvoiceRepository {
     }
 
     static async create(
-      
+
         invoiceData,
         invoiceItems,
         transaction
     ) {
-   
+
         const purchaseInvoice =
             await PurchaseInvoice.create(
                 {
                     ...invoiceData,
-                
+
                 },
                 {
                     transaction,
@@ -57,7 +56,7 @@ class PurchaseInvoiceRepository {
             );
 
         return {
-          
+
             purchaseInvoice,
             items,
         };
@@ -170,6 +169,10 @@ class PurchaseInvoiceRepository {
             );
         }
     }
+
+
+
+    
 }
 
 module.exports =

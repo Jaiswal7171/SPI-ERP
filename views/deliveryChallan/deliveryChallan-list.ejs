@@ -67,25 +67,21 @@
               <!-- /.card-header -->
 
               <div class="table-responsive">
-
                 <table class="table table-custom table-centered table-select table-hover w-100 mb-0">
+
                   <thead class="bg-light align-middle bg-opacity-25 thead-sm">
                     <tr class="text-uppercase fs-xxs">
-
                       <th>Serial No</th>
                       <th>Challan No</th>
-                      <th>Lead</th>
-                      <th>Added By</th>
+                      <th>Party Name</th>
+                      <th>Marketing Person</th>
                       <th>Destination From</th>
                       <th>Destination To</th>
-
                       <th class="text-center" style="width:1%">Actions</th>
-
                     </tr>
                   </thead>
 
                   <tbody>
-
                     <% if (deliveryChallanList && deliveryChallanList.length > 0) { %>
 
                     <% deliveryChallanList.forEach((challan, index) => { %>
@@ -96,56 +92,37 @@
                         <%= index + 1 %>
                       </td>
 
-
                       <td>
                         <h5 class="fs-sm mb-0">
-                          <a href="/deliveryChallan/view/<%= challan.uuid %>" class="link-reset">
+                          <a href="#" class="link-reset">
                             <%= challan.challan_no || "-" %>
                           </a>
                         </h5>
-
                       </td>
 
 
-                      <!-- Lead -->
-                      <td>
-                        <h6 class="mb-0">
+                      <td class="destination-horizontal-scroll">
+                        <h5 class="fs-sm mb-0">
+                          <a href="/leads/edit/<%= challan.lead.id %>/<%= challan.lead.uuid %>" class="text-dark me-1" title="Edit Lead">
+                            <i class="ti ti-pencil fs-sm"></i>
+                          </a>
+
                           <%= challan.lead?.lead_name || "-" %>
-                        </h6>
-
-                        <% if (challan.lead?.phone_number) { %>
-
-                        <small class="text-muted">
-                          <%= challan.lead.country_code || "" %>
-                          <%= challan.lead.phone_number %>
-                        </small>
-
-                        <%
-    const whatsappNumber = `${challan.lead.country_code || ""}${challan.lead.phone_number}`
-      .replace(/\D/g, "");
-  %>
-
-                        <a href="https://wa.me/<%= whatsappNumber %>" target="_blank" class="ms-1 text-success" title="Send WhatsApp Message">
-                          <i class="ti ti-brand-whatsapp fs-lg"></i>
-                        </a>
-
-                        <% } %>
-
+                        </h5>
                       </td>
+
 
 
                       <!-- Added By Staff -->
                       <td>
-
                         <% if (challan.lead?.creator) { %>
 
                         <div class="d-flex align-items-center">
 
                           <% if (challan.lead?.creator?.avatar) { %>
-
                           <img src="<%= challan.lead.creator.avatar %>" class="rounded-circle me-2 avatar-hover-zoom" width="32" height="32" alt="Staff Avatar">
-
                           <% } %>
+
                           <div>
                             <h6 class="mb-0 fs-sm">
                               <%= challan.lead.creator.first_name || "" %>
@@ -160,40 +137,36 @@
                         <span class="text-muted">-</span>
 
                         <% } %>
+                      </td>
 
+                      <td>
+                        <div class="destination-horizontal-scroll">
+                          <%= challan.destination_through || "-" %>
+                        </div>
                       </td>
 
 
                       <td>
-                        <%= challan.destination_through || "-" %>
+                        <div class="destination-horizontal-scroll">
+                          <%= challan.destination_to || "-" %>
+                        </div>
                       </td>
-
-
-                      <td>
-                        <%= challan.destination_to || "-" %>
-                      </td>
-
-
-
 
 
                       <td>
                         <div class="d-flex justify-content-center gap-1">
 
-                          <a href="/deliveryChallan/view/<%= challan.id %>/<%= challan.uuid %>" class="btn btn-default btn-icon btn-sm">
+                          <!-- View Challan -->
+                          <a href="/deliveryChallan/view/<%= challan.id %>/<%= challan.uuid %>" class="btn btn-default btn-icon btn-sm" title="View">
                             <i class="ti ti-eye fs-lg"></i>
                           </a>
 
 
-
                         </div>
                       </td>
-
-
                     </tr>
 
                     <% }) %>
-
 
                     <% } else { %>
 
@@ -204,12 +177,9 @@
                     </tr>
 
                     <% } %>
-
                   </tbody>
 
                 </table>
-
-
               </div>
               <!-- /.table-responsive -->
 

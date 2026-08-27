@@ -90,7 +90,7 @@ module.exports = (sequelize) => {
 
       quotation_item_des: {
         type: DataTypes.STRING(80),
-        allowNull: false,
+        allowNull: true,
       },
 
 
@@ -137,11 +137,11 @@ module.exports = (sequelize) => {
         allowNull: false,
         defaultValue: 1,
       },
-rmt_qty: {
-    type: DataTypes.DECIMAL(10, 2),
-    allowNull: true,
-    defaultValue: null,
-},
+      rmt_qty: {
+        type: DataTypes.DECIMAL(10, 2),
+        allowNull: true,
+        defaultValue: null,
+      },
 
 
       rate: {

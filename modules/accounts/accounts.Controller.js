@@ -1,12 +1,15 @@
 const asyncHandler = require("../../utils/AsyncHandler");
 const AccountService = require("./accounts.Service.js");
-const PurchaseOrderPDFService = require("./pdfs/po.pdf.service.js");
+const ApiError = require("../../utils/ApiError");
+const HTTP_STATUS = require("../../constants/httpStatus");
 
 const PurchaseOrderesOperation = require("./operations/purchaseOrders.operation.js");
 const SalesOrderesOperation = require("./operations/salesOrders.operation.js");
 const ReceiptNoteOperatation = require("./operations/receiptNote.operation.js");
 const PurchaseInvoiceOperation = require("./operations/PurchaseInvoice.operation.js");
 const BankEntryOperation = require("./operations/bankEntry.operation.js");
+const PurchaseOrderPDFService = require("./operations/purchaseOrder.pdf.service.js");
+const PurchaseInvoicePDFService = require("./operations/purchaseInvoice.pdf.service.js");
 const { Op } = require("sequelize");
 const {
   VoucherType, PurchaseInvoice, Invoice, BankTransactionDetail, Sequelize, Ledger, LedgerGroup,
@@ -177,6 +180,49 @@ class AccountsController {
       next(error);
     }
   }
+
+
+  static async downloadPurchaseOrderPdf(req, res, next) {
+    try {
+      const { id } = req.params;
+
+      if (!id) {
+        throw new ApiError(
+          HTTP_STATUS.BAD_REQUEST,
+          "Purchase Order ID is required"
+        );
+      }
+
+      const purchaseOrder =
+        await PurchaseOrderesOperation.getPurchaseOrdersById(id);
+
+      if (!purchaseOrder) {
+        throw new ApiError(
+          HTTP_STATUS.NOT_FOUND,
+          "Purchase Order not found"
+        );
+      }
+
+      const pdfBuffer =
+        await PurchaseOrderPDFService.generate(purchaseOrder);
+
+      const fileName = `Purchase-Order-${purchaseOrder.po_no || id}`
+        .replace(/[<>:"/\\|?*\x00-\x1F]/g, "-")
+        .trim();
+
+      res.set({
+        "Content-Type": "application/pdf",
+        "Content-Disposition": `attachment; filename="${fileName}.pdf"`,
+        "Content-Length": pdfBuffer.length,
+      });
+
+      return res.send(pdfBuffer);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+
 
 
 
@@ -408,36 +454,74 @@ class AccountsController {
 
 
 
-  // --------------------------------------------------------------------------------------------------
 
 
-
-
-  static async PodownloadPDF(req, res, next) {
+  static async purchaseInvoicesById(req, res, next) {
     try {
-      const { id } = req.params;
+      const { id, uuid } = req.params;
 
-      if (!Number.isInteger(Number(id))) {
+      if (!id || !uuid) {
         throw new ApiError(
           HTTP_STATUS.BAD_REQUEST,
-          "Invalid Purchase Order ID"
+          "Purchase Invoice ID and UUID are required"
         );
       }
 
-      const purchaseOrder =
-        await PurchaseOrderesOperation.getPurchaseOrdersByIdForPDf(Number(id));
+      const purchaseInvoice =
+        await PurchaseInvoiceOperation.purchaseInvoicesById(id, uuid);
 
-      if (!purchaseOrder) {
+
+      if (!purchaseInvoice) {
         throw new ApiError(
           HTTP_STATUS.NOT_FOUND,
-          "Purchase Order not found"
+          "Purchase Invoice not found"
         );
       }
 
-      const pdfBuffer = await PurchaseOrderPDFService.generate(purchaseOrder);
+      if (purchaseInvoice.uuid !== uuid) {
+        throw new ApiError(
+          HTTP_STATUS.NOT_FOUND,
+          "Purchase Invoice not found"
+        );
+      }
 
-      const fileName = `Purchase-Order-${purchaseOrder.voucher?.voucher_number || purchaseOrder.id
-        }`
+      return res.render("accounts/purchaseInvoice/purchase-invoice-view", {
+        purchaseInvoice,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+
+
+
+  
+  static async downloadPurchaseInvoicePdf(req, res, next) {
+    try {
+      const { id, uuid } = req.params;
+
+      if (!id || !uuid) {
+        throw new ApiError(
+          HTTP_STATUS.BAD_REQUEST,
+          "Purchase Invoice ID and UUID are required"
+        );
+      }
+
+      const purchaseInvoice =
+        await PurchaseInvoiceOperation.purchaseInvoicesById(id, uuid);
+
+      if (!purchaseInvoice) {
+        throw new ApiError(
+          HTTP_STATUS.NOT_FOUND,
+          "Purchase Invoice not found"
+        );
+      }
+
+      const pdfBuffer =
+        await PurchaseInvoicePDFService.generate(purchaseInvoice);
+
+      const fileName = `Purchase-Invoice-${purchaseInvoice.purchase_invoice_no || id}`
         .replace(/[<>:"/\\|?*\x00-\x1F]/g, "-")
         .trim();
 
@@ -452,6 +536,9 @@ class AccountsController {
       next(error);
     }
   }
+
+
+
 
 
 

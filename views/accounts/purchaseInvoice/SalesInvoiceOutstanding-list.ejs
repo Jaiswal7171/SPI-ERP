@@ -89,6 +89,7 @@
                       <div class="table-responsive">
 
                         <table id="saleInvoiceTable" class="table table-custom table-centered table-select table-hover w-100 mb-0">
+
                           <thead class="bg-light align-middle bg-opacity-25 thead-sm text-nowrap">
                             <tr class="text-uppercase fs-xxs">
                               <th>Sr No.</th>
@@ -103,24 +104,18 @@
                           </thead>
 
                           <tbody class="text-nowrap">
-
                             <% if (invoices?.length) { %>
 
                             <% invoices.forEach((invoice, index) => { %>
-
                             <tr>
-
-                              <!-- Sr No -->
                               <td>
                                 <%= index + 1 %>
                               </td>
 
-                              <!-- Invoice No -->
                               <td class="text-primary fw-semibold">
                                 <%= invoice.invoice_no || "-" %>
                               </td>
 
-                              <!-- Invoice Date -->
                               <td>
                                 <%= invoice.invoice_date
               ? formatDate(invoice.invoice_date)
@@ -128,10 +123,8 @@
             %>
                               </td>
 
-                              <!-- Customer -->
                               <td>
                                 <%= invoice.lead?.lead_name || "-" %>
-
                                 <% if (invoice.lead?.contact_person_name) { %>
                                 <br>
                                 <small class="text-muted">
@@ -140,27 +133,22 @@
                                 <% } %>
                               </td>
 
-
                               <td>
                                 <%= NumberHelper.indianCurrency(
               Number(invoice.invoiceAmount || 0)
             ) %>
                               </td>
 
-
-
-
-
                               <td class="text-success fw-semibold">
                                 <%= NumberHelper.indianCurrency(
-    Number(invoice.paidAmount || 0)
-  ) %>
+              Number(invoice.paidAmount || 0)
+            ) %>
                               </td>
 
                               <td class="text-danger fw-semibold">
                                 <%= NumberHelper.indianCurrency(
-    Number(invoice.outstandingAmount || 0)
-  ) %>
+              Number(invoice.outstandingAmount || 0)
+            ) %>
                               </td>
 
                               <td>
@@ -169,9 +157,7 @@
               : "-"
             %>
                               </td>
-
                             </tr>
-
                             <% }) %>
 
                             <% } else { %>
@@ -183,10 +169,48 @@
                             </tr>
 
                             <% } %>
-
                           </tbody>
-                        </table>
 
+                          <% if (invoices?.length) { %>
+                          <tfoot>
+                            <tr class="fw-semibold">
+                              <td colspan="4" class="text-end">
+                                Total
+                              </td>
+
+                              <td style="background-color: #d1e7dd; color: #0f5132;">
+                                <%= NumberHelper.indianCurrency(
+            invoices.reduce(
+              (sum, invoice) => sum + Number(invoice.invoiceAmount || 0),
+              0
+            )
+          ) %>
+                              </td>
+
+                              <td class="text-success">
+                                <%= NumberHelper.indianCurrency(
+            invoices.reduce(
+              (sum, invoice) => sum + Number(invoice.paidAmount || 0),
+              0
+            )
+          ) %>
+                              </td>
+
+                              <td class="text-danger">
+                                <%= NumberHelper.indianCurrency(
+            invoices.reduce(
+              (sum, invoice) => sum + Number(invoice.outstandingAmount || 0),
+              0
+            )
+          ) %>
+                              </td>
+
+                              <td></td>
+                            </tr>
+                          </tfoot>
+                          <% } %>
+
+                        </table>
                       </div>
                     </div>
 

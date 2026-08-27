@@ -1,21 +1,13 @@
 const {
   Product,
   QuotationItemHeading,
-  ProductUom,
   UomList,
-
-  Formula,
-  ProductFormulaMapping,
-  Uom,
-  ProductCalculationRule,
   Thickness,
   ProductColor,
   Lead,
   QuotationItem,
   sequelize,
   Quotation,
-  StockGroup,
-  StockItem,
   Staff,
 } = require("../../models");
 const { Op } = require("sequelize");
@@ -229,7 +221,6 @@ class ProductionOrdersService {
 
 
 
-
   static async productionOrdersList(
     getLoginUserId,
     getLoginUserRole,
@@ -245,9 +236,9 @@ class ProductionOrdersService {
 
     const canViewAll =
       roles.includes("SUPER_ADMIN") ||
-      roles.includes("PRODUCTION");
+      roles.includes("PRODUCTION") ||
+      roles.includes("ACCOUNTANT");
 
-    // Restrict normal users to their own records
     if (!canViewAll) {
       if (!getLoginUserId) {
         throw new Error("Invalid login user.");
@@ -321,10 +312,6 @@ class ProductionOrdersService {
       order: [["id", "DESC"]],
     });
   }
-
-
-
-
 
 
 

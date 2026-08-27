@@ -58,7 +58,7 @@
                 Purchase Orders Invoice List
               </span>
 
-        
+
             </div>
 
 
@@ -103,33 +103,27 @@
                               <th>Paid</th>
                               <th>Balance</th>
                               <th>Created</th>
+                              <th>View</th>
                             </tr>
                           </thead>
 
                           <tbody class="text-nowrap">
-
                             <% if (purchaseInvoices?.length) { %>
 
                             <% purchaseInvoices.forEach((invoice, index) => { %>
-
                             <tr>
-
-                              <!-- Sr No -->
                               <td>
                                 <%= index + 1 %>
                               </td>
 
-                              <!-- Invoice No -->
                               <td class="text-primary fw-semibold">
                                 <%= invoice.purchase_invoice_no || "-" %>
                               </td>
 
-                              <!-- PO No -->
                               <td class="text-danger fw-semibold">
                                 <%= invoice.purchaseOrder?.purchase_order_no || "-" %>
                               </td>
 
-                              <!-- Invoice Date -->
                               <td>
                                 <%= invoice.invoice_date
               ? formatDate(invoice.invoice_date)
@@ -137,40 +131,34 @@
             %>
                               </td>
 
-                              <!-- Supplier -->
                               <td>
                                 <%= invoice.partyAccount?.ledger_name || "-" %>
                               </td>
 
-                              <!-- PO Amount -->
                               <td>
                                 <%= NumberHelper.indianCurrency(
               Number(invoice.poAmount || 0)
             ) %>
                               </td>
 
-                              <!-- Invoice Amount -->
                               <td>
                                 <%= NumberHelper.indianCurrency(
               Number(invoice.invoiceAmount || 0)
             ) %>
                               </td>
 
-                              <!-- Paid -->
                               <td class="text-success fw-semibold">
                                 <%= NumberHelper.indianCurrency(
               Number(invoice.paidAmount || 0)
             ) %>
                               </td>
 
-                              <!-- Balance -->
                               <td class="text-danger fw-semibold">
                                 <%= NumberHelper.indianCurrency(
               Number(invoice.outstandingAmount || 0)
             ) %>
                               </td>
 
-                              <!-- Created -->
                               <td>
                                 <%= invoice.created_at
               ? formatDate(invoice.created_at)
@@ -178,21 +166,75 @@
             %>
                               </td>
 
+                              <td class="text-center">
+                                <div class="d-flex align-items-center justify-content-center gap-1">
+                                  <a href="/accounts/purchase-invoice-view/<%= invoice.id %>/<%= invoice.uuid %>" class="btn btn-default btn-icon btn-sm rounded">
+                                    <i class="ti ti-eye fs-lg"></i>
+                                  </a>
+                                </div>
+                              </td>
                             </tr>
-
                             <% }) %>
 
                             <% } else { %>
 
                             <tr>
-                              <td colspan="10" class="text-center py-4">
+                              <td colspan="11" class="text-center py-4">
                                 No purchase invoices found.
                               </td>
                             </tr>
 
                             <% } %>
-
                           </tbody>
+
+                          <% if (purchaseInvoices?.length) { %>
+                          <tfoot>
+                            <tr class="fw-semibold">
+                              <td colspan="5" class="text-end">
+                                Total
+                              </td>
+
+                              <td>
+                                <%= NumberHelper.indianCurrency(
+            purchaseInvoices.reduce(
+              (sum, invoice) => sum + Number(invoice.poAmount || 0),
+              0
+            )
+          ) %>
+                              </td>
+
+                              <td style="background-color: #d1e7dd; color: #0f5132;">
+                                <%= NumberHelper.indianCurrency(
+            purchaseInvoices.reduce(
+              (sum, invoice) => sum + Number(invoice.invoiceAmount || 0),
+              0
+            )
+          ) %>
+                              </td>
+
+                              <td class="text-success">
+                                <%= NumberHelper.indianCurrency(
+            purchaseInvoices.reduce(
+              (sum, invoice) => sum + Number(invoice.paidAmount || 0),
+              0
+            )
+          ) %>
+                              </td>
+
+                              <td class="text-danger">
+                                <%= NumberHelper.indianCurrency(
+            purchaseInvoices.reduce(
+              (sum, invoice) => sum + Number(invoice.outstandingAmount || 0),
+              0
+            )
+          ) %>
+                              </td>
+
+                              <td colspan="2"></td>
+                            </tr>
+                          </tfoot>
+                          <% } %>
+
                         </table>
                       </div>
                     </div>
@@ -242,6 +284,3 @@
 
 
 </html>
-
-
-

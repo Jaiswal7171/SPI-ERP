@@ -157,23 +157,19 @@ module.exports = (sequelize, DataTypes) => {
                 defaultValue: 0.00
             },
 
-            address: {
-                type: DataTypes.TEXT,
-                allowNull: true
-            },
 
-            gstin: {
+            consignee_gstin: {
                 type: DataTypes.STRING(50),
                 allowNull: true
             },
 
 
-            buyer_lead_name: {
+            consignee_name: {
                 type: DataTypes.STRING(255),
                 allowNull: true
             },
 
-            buyer_address: {
+            consignee_address: {
                 type: DataTypes.TEXT,
                 allowNull: true
             },
@@ -198,7 +194,7 @@ module.exports = (sequelize, DataTypes) => {
             },
 
             igst_total_amount: {
-                type: DataTypes.DECIMAL(12, 2),
+                type: DataTypes.DECIMAL(15, 2),
                 allowNull: false,
                 defaultValue: 0,
             },
@@ -244,13 +240,11 @@ module.exports = (sequelize, DataTypes) => {
                 defaultValue: "UNPAID",
             },
 
-
             gst_mode: {
                 type: DataTypes.ENUM('intra', 'inter'),
-                allowNull: true,
+                allowNull: false,
                 comment: 'intra = CGST+SGST, inter = IGST'
             },
-
 
 
         },

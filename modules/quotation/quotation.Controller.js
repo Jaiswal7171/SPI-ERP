@@ -23,11 +23,16 @@ const QuotationPDFService = require("./quotation.pdf.service");
 
 class QuotationController {
 
-
-
   static async dropdown(req, res, next) {
     try {
-      const loggedInUserId = req.user.id;
+      const loginUserId = req.user.id;
+      const loginUserRole = req.user.roles || [];
+
+      const roles = Array.isArray(loginUserRole)
+        ? loginUserRole
+        : [loginUserRole];
+
+      const isSuperAdmin = roles.includes("SUPER_ADMIN");
 
       const search = (req.query.search || "")
         .trim()
@@ -39,15 +44,21 @@ class QuotationController {
 
       const escapedSearch = search.replace(/[%_\\]/g, "\\$&");
 
+      // Super Admin -> fetch all leads
+      // Other users -> fetch only their leads
+      const where = {
+        lead_name: {
+          [Op.like]: `%${escapedSearch}%`,
+        },
+      };
+
+      if (!isSuperAdmin) {
+        where.added_by = loginUserId;
+      }
+
       const leads = await Lead.findAll({
         attributes: ["id", "uuid", "lead_name"],
-        where: {
-          added_by: loggedInUserId,
-
-          lead_name: {
-            [Op.like]: `%${escapedSearch}%`,
-          },
-        },
+        where,
         order: [
           ["lead_name", "ASC"],
           ["id", "DESC"],
@@ -71,7 +82,6 @@ class QuotationController {
 
 
 
-
   static async getQuotationList(req, res, next) {
     try {
       const loginUserId = req.user.id;
@@ -82,15 +92,19 @@ class QuotationController {
         loginUserRole
       );
 
+      const canEditQuotation =
+        loginUserRole.includes("SUPER_ADMIN") ||
+        loginUserRole.includes("SALES");
+
       return res.render("quotation/quotation-list", {
         quotations,
         role: loginUserRole[0],
+        canEditQuotation,
       });
     } catch (error) {
       next(error);
     }
   }
-
 
 
 
@@ -337,23 +351,35 @@ class QuotationController {
 
   static async getQuotationView(req, res, next) {
     try {
-      const getloginuserRole = req.user.roles;
+      const getloginuserRole = req.user.roles || [];
+
       const { quotationId, uuid } = req.params;
 
       const quotation = await QuotationService.getQuotationByIdAndUuid(
         quotationId,
-        uuid,
+        uuid
       );
-
       return res.render("quotation/quotation-view", {
-        quotation, getloginuserRole
-        ,
+        quotation,
+        getloginuserRole,
         isPrint: req.query.print === "true",
       });
     } catch (error) {
       next(error);
     }
   }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
   static async approvedQuotation(req, res, next) {

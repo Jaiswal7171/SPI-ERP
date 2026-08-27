@@ -97,11 +97,8 @@ class DeliveryChallanService {
 
 
 
-
   static async deliveryChallanList(userId) {
-
     const deliveryChallanList = await DeliveryChallan.findAll({
-
       where: {
         staff_id: userId
       },
@@ -115,14 +112,13 @@ class DeliveryChallanService {
         "created_at",
         "destination_to",
         "destination_through"
-
-
       ],
 
       include: [
         {
           model: Lead,
           as: "lead",
+
           attributes: [
             "id",
             "uuid",
@@ -137,6 +133,7 @@ class DeliveryChallanService {
             {
               model: Staff,
               as: "creator",
+
               attributes: [
                 "id",
                 "uuid",
@@ -144,6 +141,7 @@ class DeliveryChallanService {
                 "last_name",
                 "avatar"
               ],
+
               required: false
             }
           ],
@@ -157,12 +155,10 @@ class DeliveryChallanService {
       ]
     });
 
-
     return {
       deliveryChallanList
     };
   }
-
 
 
 

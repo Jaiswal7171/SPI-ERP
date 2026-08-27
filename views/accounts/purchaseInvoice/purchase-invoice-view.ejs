@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Purchase Order | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script src="/assets/js/config.js"></script>
+  <script src="/assests/js/demo.js"></script>
+  <link href="/assets/css/vendors.min.css" rel="stylesheet" type="text/css" />
+  <link id="app-style" href="/assets/css/app.min.css" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+  <!-- new -->
+  <link rel="stylesheet" href="/assets/css/quotationtable.css">
+  <!-- <link rel="stylesheet" href="/assets/css/quotation-print.css.css"> -->
+
+</head>
+
+
+
+
+
+<body>
+  <div class="wrapper">
+
+    <%- include('../../partials/header.ejs') %>
+    <%- include('../../partials/navbar.ejs') %>
+
+    <div class="content-page">
+      <div class="container-fluid">
+        <div class="page-title-head d-flex align-items-center">
+          <div class="flex-grow-1">
+            <h4 class="page-main-title m-0">Purchase Order View
+
+              |&nbsp;&nbsp;
+
+
+              <a href="/accounts/purchaseInvoice/downloadpdf/<%= purchaseInvoice.id %>/<%= purchaseInvoice.uuid %>" class="btn btn-sm shadow-sm px-3 py-1" style="font-size:0.85rem; border-radius:6px; background:#dbeafe; color:#1e40af; border:1px solid #93c5fd;">
+                <i class="bi bi-download me-1"></i>
+                Download
+              </a>
+
+              <a href="/accounts/purchase-order" class="btn btn-sm shadow-sm px-3 py-1" style="font-size:0.85rem; border-radius:6px; background:#dcfce7; color:#166534; border:1px solid #86efac;">
+                <i class="bi bi-list me-1"></i> View All
+              </a>
+
+
+
+
+
+            </h4>
+
+          </div>
+
+          <div class="text-end">
+            <ol class="breadcrumb m-0 py-0">
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Accounts Dashboard</a></li>
+              <li class="breadcrumb-item"><a href="#">Purchase Invoice</a></li>
+              <li class="breadcrumb-item active">View</li>
+            </ol>
+          </div>
+        </div>
+        <hr style="
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #0a1018, transparent);
+    margin: 1px 0 24px;
+    opacity: .9;
+">
+
+
+
+
+
+        <div class="container-xxl" id="pdf-content">
+          <div class="row justify-content-center">
+            <div class="col-xxl-11">
+
+
+
+
+
+              <div class="card invoice-card border-0">
+                <div class="card-body px-4 py-4">
+
+                  <!-- ══ INVOICE HEADER ══ -->
+                  <div class="invoice-header">
+                    <img src="../../../../assets/images/invoiceHeaders/header.jpeg" alt="SAI PRIME Invoice Header">
+                  </div>
+
+                  <div class="tax-invoice-title">
+                    <h1>Purchase Invoice</h1>
+                  </div>
+
+                  <div class="info-card row p-2 mb-3 g-0">
+
+                    <!-- Supplier Details -->
+                    <div class="col-md-6 pe-md-3 border-end-md">
+
+                      <div class="info-label">
+                        Supplier
+                      </div>
+
+                      <div class="row g-0 info-grid">
+
+                        <div class="col-5 lbl party-text">
+                          <strong>Party Name</strong>
+                        </div>
+
+                        <div class="col-7 val">
+                          <%= capitalize(
+                    purchaseInvoice.partyAccount?.ledger_name || "-"
+                ) %>
+                        </div>
+
+
+                        <div class="col-5 lbl party-text">
+                          <strong>GST / PAN No.</strong>
+                        </div>
+
+                        <div class="col-7 val">
+                          <%= capitalize(
+                    purchaseInvoice.partyAccount?.gst_no || "-"
+                ) %>
+                        </div>
+
+
+                        <div class="col-5 lbl party-text">
+                          <strong>Primary Contact</strong>
+                        </div>
+
+                        <div class="col-7 val">
+                          <%= purchaseInvoice.partyAccount?.country_code || "-" %> <%= purchaseInvoice.partyAccount?.mobile || "-" %>
+                        </div>
+
+
+                        <div class="col-5 lbl party-text">
+                          <strong>Address</strong>
+                        </div>
+
+                        <div class="col-7 val">
+                          <%= capitalize(
+                    purchaseInvoice.partyAccount?.address || "-"
+                ) %>
+                        </div>
+
+                      </div>
+                    </div>
+
+
+                    <!-- Invoice Details -->
+                    <div class="col-md-6 ps-md-3">
+
+                      <div class="info-label">
+                        Invoice Details
+                      </div>
+
+                      <div class="row g-0 info-grid">
+
+                        <div class="col-5 lbl party-text">
+                          <strong>Purchase Invoice No.</strong>
+                        </div>
+
+                        <div class="col-7 val">
+                          <%= purchaseInvoice.purchase_invoice_no || "-" %>
+                        </div>
+
+
+                        <div class="col-5 lbl party-text">
+                          <strong>Supplier Invoice No.</strong>
+                        </div>
+
+                        <div class="col-7 val">
+                          <%= purchaseInvoice.supplier_invoice_no || "-" %>
+                        </div>
+
+
+                        <div class="col-5 lbl party-text">
+                          <strong>Purchase Invoice Date</strong>
+                        </div>
+
+                        <div class="col-7 val">
+                          <%= formatDate(purchaseInvoice.invoice_date) %>
+                        </div>
+
+
+
+
+
+                        <div class="col-5 lbl party-text">
+                          <strong>Status</strong>
+                        </div>
+
+                        <div class="col-7 val">
+                          <%= purchaseInvoice.status || "-" %>
+                        </div>
+
+                      </div>
+                    </div>
+
+                  </div>
+
+
+
+                  <div class="tbl-wrap table-responsive mb-0">
+                    <table class="table table-bordered inv-table">
+                      <thead>
+                        <tr>
+                          <th class="text-center align-middle" style="width: 46px;">
+                            SR NO
+                          </th>
+                          <th class="text-center align-middle" style="width: 650px;">
+                            Description of Goods
+                          </th>
+                          <th class="text-center align-middle" style="width: 90px;">
+                            Quantity
+                          </th>
+                          <th class="text-center align-middle" style="width: 100px;">
+                            Rate
+                          </th>
+                          <th class="text-center align-middle" style="width: 100px;">
+                            Uom / Per
+                          </th>
+                          <th class="text-center align-middle" style="width: 120px;">
+                            Amount
+                          </th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+
+                        <% purchaseInvoice.items.forEach((item, index) => { %>
+
+                        <tr>
+                          <td class="text-center">
+                            <%= index + 1 %>
+                          </td>
+
+                          <td class="text-start">
+                            <div>
+                              <strong>
+                                <%= capitalize(
+                                    item.stockItem?.product_stock_name || "NA"
+                                ) %>
+                              </strong>
+                            </div>
+
+                            <div class="text-muted" style="font-size:11px;">
+                              <%= capitalize(
+                                item.stockItem?.product_item_code || "NA"
+                            ) %>
+                              |
+                              <%= capitalize(
+                                item.stockItem?.product_name || "NA"
+                            ) %>
+                            </div>
+
+                            <div class="text-muted" style="font-size:11px;">
+                              <%= capitalize(
+                                item.description ||
+                                item.stockItem?.description ||
+                                "NA"
+                            ) %>
+                            </div>
+                          </td>
+
+                          <td class="text-end">
+                            <%= NumberHelper.quantity(item.quantity) %>
+                          </td>
+
+                          <td class="text-end">
+                            <%= NumberHelper.indianCurrency(item.rate) %>
+                          </td>
+
+                          <td class="text-center">
+                            <%= capitalize(item.uom?.name || "NA") %>
+                          </td>
+
+                          <td class="text-end">
+                            <%= NumberHelper.indianCurrency(item.total_amount) %>
+                          </td>
+                        </tr>
+
+                        <% }) %>
+
+
+                        <tr style="height:25px;">
+                          <td colspan="6"></td>
+                        </tr>
+
+                        <tr style="height:25px;">
+                          <td colspan="6"></td>
+                        </tr>
+
+                        <tr style="height:25px;">
+                          <td colspan="6"></td>
+                        </tr>
+
+
+                        <tr style="font-weight:500;">
+                          <td colspan="5" class="text-end text-muted">
+                            Sub Total
+                          </td>
+
+                          <td class="text-end">
+                            <%= NumberHelper.indianCurrency(
+                        purchaseInvoice.sub_total
+                    ) %>
+                          </td>
+                        </tr>
+
+
+                        <% if (Number(purchaseInvoice.cgst) > 0) { %>
+
+                        <tr style="font-weight:500;">
+                          <td colspan="5" class="text-end text-muted">
+                            CGST 9@ <%= purchaseInvoice.cgst_percentage %>%
+                          </td>
+
+                          <td class="text-end">
+                            <%= NumberHelper.indianCurrency(
+                            purchaseInvoice.cgst
+                        ) %>
+                          </td>
+                        </tr>
+
+                        <% } %>
+
+
+                        <% if (Number(purchaseInvoice.sgst) > 0) { %>
+
+                        <tr style="font-weight:500;">
+                          <td colspan="5" class="text-end text-muted">
+                            SGST 9@ <%= purchaseInvoice.sgst_percentage %>%
+                          </td>
+
+                          <td class="text-end">
+                            <%= NumberHelper.indianCurrency(
+                            purchaseInvoice.sgst
+                        ) %>
+                          </td>
+                        </tr>
+
+                        <% } %>
+
+
+                        <% if (Number(purchaseInvoice.igst) > 0) { %>
+
+                        <tr style="font-weight:500;">
+                          <td colspan="5" class="text-end text-muted">
+                            IGST 18@ <%= purchaseInvoice.igst_percentage %>%
+                          </td>
+
+                          <td class="text-end">
+                            <%= NumberHelper.indianCurrency(
+                            purchaseInvoice.igst
+                        ) %>
+                          </td>
+                        </tr>
+
+                        <% } %>
+
+
+                        <tr style="font-weight:500;">
+                          <td colspan="5" class="text-end text-muted"></td>
+                          <td class="text-end"></td>
+                        </tr>
+
+
+                        <tr style="font-weight:bold; font-size:14px; background:#f8f9fa;">
+                          <td colspan="2" class="text-end">
+                            Total Qty
+                          </td>
+
+                          <td class="text-end text-success">
+                            <strong>
+                              <%= NumberHelper.quantity(
+                            purchaseInvoice.total_qty
+                        ) %>
+                            </strong>
+                          </td>
+
+                          <td colspan="2" class="text-end">
+                            Grand Total
+                          </td>
+
+                          <td class="text-end text-success">
+                            <strong>
+                              <%= NumberHelper.indianCurrency(
+                            purchaseInvoice.grand_total
+                        ) %>
+                            </strong>
+                          </td>
+                        </tr>
+
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div class="footer-section row g-0 mb-4 mt-3">
+
+                    <!-- Amount in Words -->
+                    <div class="col-md-6 p-3 border-end">
+
+                      <div class="fw-bold mb-2 text-uppercase" style="font-size:11px;letter-spacing:.8px;color:#6c757d;">
+                        Amount Chargeable (in words)
+                      </div>
+
+                      <div class="text-muted mb-4">
+                        <%= NumberToWordHelper.amountInWords(
+                purchaseInvoice.grand_total
+            ) %>
+                      </div>
+
+                    </div>
+
+
+                    <!-- Narration + Stamp -->
+                    <div class="col-md-6 p-3">
+
+                      <div class="fw-bold mb-2 text-uppercase" style="font-size:11px;letter-spacing:.8px;color:#6c757d;">
+                        Narration / Other Details
+                      </div>
+
+                      <div class="text-muted mb-4">
+                        <%= purchaseInvoice.remarks || "-" %>
+                      </div>
+
+                      <div class="text-end">
+
+                        <div class="fw-bold text-uppercase mb-2" style="font-size:11px;letter-spacing:.8px;color:#6c757d;">
+                          For SPI Roofing Pvt Ltd.
+                        </div>
+
+                        <img src="/assets/images/stamp.png" alt="Company Stamp" style="width:120px;height:80px;object-fit:contain;">
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                  <div class="mt-2 pt-2 border-top">
+                    <p class="fw-semibold mb-1">Thank you for your business!</p>
+                    <p class="text-muted mb-0" style="font-size:11px;font-style:italic;">Authorized Signature — Sai Prime Industries</p>
+                  </div>
+
+                </div>
+              </div>
+
+
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+      </div>
+      <%- include('../../partials/footer.ejs') %>
+    </div>
+  </div>
+  <script src=" /assets/js/vendors.min.js"></script>
+  <script src="/assets/js/app.js"></script>
+</body>
+
+</html>

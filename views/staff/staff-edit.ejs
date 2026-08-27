@@ -74,31 +74,46 @@
 
               <div class="card-body">
 
-
                 <form action="/staff/update/<%= staff.uuid %>" method="POST" enctype="multipart/form-data">
 
                   <!-- PERSONAL INFORMATION -->
+
                   <div class="card mb-4">
+
                     <div class="card-body">
+
                       <div class="row g-3">
 
 
                         <div class="col-md-3">
+
                           <label class="form-label">First Name *</label>
+
                           <input type="text" name="first_name" class="form-control" value="<%= staff.first_name %>" required>
+
                         </div>
 
+
                         <div class="col-md-3">
+
                           <label class="form-label">Middle Name</label>
+
                           <input type="text" name="middle_name" class="form-control" value="<%= staff.middle_name || '' %>">
+
                         </div>
 
+
                         <div class="col-md-3">
+
                           <label class="form-label">Last Name *</label>
+
                           <input type="text" name="last_name" class="form-control" value="<%= staff.last_name || '' %>" required>
+
                         </div>
 
+
                         <div class="col-md-3">
+
                           <label class="form-label">Email *</label>
 
                           <input type="email" name="email" class="form-control" value="<%= staff.email || '' %>" required maxlength="255" autocomplete="email" title="Please enter a valid email address (e.g. john@example.com).">
@@ -106,9 +121,12 @@
                           <small class="text-danger">
                             Example: john@example.com
                           </small>
+
                         </div>
 
+
                         <div class="col-md-3">
+
                           <label class="form-label">Phone *</label>
 
                           <input type="tel" name="phone_number" class="form-control" value="<%= staff.phone_number || '' %>" required inputmode="numeric" pattern="^[6-9][0-9]{9}$" minlength="10" maxlength="10" autocomplete="tel" title="Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.">
@@ -116,12 +134,16 @@
                           <small class="text-danger">
                             Enter a valid 10-digit mobile number (e.g. 9876543210).
                           </small>
+
                         </div>
 
+
                         <div class="col-md-3">
+
                           <label class="form-label">Gender *</label>
 
                           <select name="gender" class="form-select" required>
+
                             <option value="">Select</option>
 
                             <option value="male" <%=staff.gender==="male" ? "selected" : "" %>>
@@ -135,109 +157,171 @@
                             <option value="other" <%=staff.gender==="other" ? "selected" : "" %>>
                               Other
                             </option>
+
                           </select>
+
                         </div>
 
-                        <div class="col-md-3">
-                          <label class="form-label">Date of Birth *</label>
 
-                          <input type="date" class="form-control" name="date_of_birth" value="<%= staff.date_of_birth %>" data-provider="flatpickr" id="staffJoinDate" required>
+                        <div class="col-md-3">
+
+                          <label class="form-label">Date of Birth</label>
+
+                          <input type="date" class="form-control" name="date_of_birth" value="<%= staff.date_of_birth || '' %>" data-provider="flatpickr" id="staffJoinDate" />
+
                         </div>
 
+
                         <div class="col-md-3">
-                          <label class="form-label">Marital Status *</label>
-                          <select name="marital_status" class="form-select" required>
+
+                          <label class="form-label">Marital Status</label>
+
+                          <select name="marital_status" class="form-select">
+
                             <option value="">Select</option>
 
                             <option value="single" <%=staff && staff.marital_status==='single' ? 'selected' : '' %>>
                               Single
                             </option>
 
-                            <option value="married" <%=staff && staff.marital_status==='married' ? 'selected' : ''
-                                  %>>
+                            <option value="married" <%=staff && staff.marital_status==='married' ? 'selected' : '' %>>
                               Married
                             </option>
 
-                            <option value="divorced" <%=staff && staff.marital_status==='divorced' ? 'selected' : ''
-                                  %>>
+                            <option value="divorced" <%=staff && staff.marital_status==='divorced' ? 'selected' : '' %>>
                               Divorced
                             </option>
 
-                            <option value="widowed" <%=staff && staff.marital_status==='widowed' ? 'selected' : ''
-                                  %>>
+                            <option value="widowed" <%=staff && staff.marital_status==='widowed' ? 'selected' : '' %>>
                               Widowed
                             </option>
 
                           </select>
+
                         </div>
 
+
                         <div class="col-md-3">
-                          <label class="form-label">Blood Group *</label>
-                          <select name="blood_group" class="form-select" required>
+
+                          <label class="form-label">Blood Group</label>
+
+                          <select name="blood_group" class="form-select">
+
                             <option value="">Select</option>
 
-                            <option value="A+" <%=staff && staff.blood_group==='A+' ? 'selected' : '' %>>A+</option>
-                            <option value="A-" <%=staff && staff.blood_group==='A-' ? 'selected' : '' %>>A-</option>
-
-                            <option value="B+" <%=staff && staff.blood_group==='B+' ? 'selected' : '' %>>B+</option>
-                            <option value="B-" <%=staff && staff.blood_group==='B-' ? 'selected' : '' %>>B-</option>
-
-                            <option value="AB+" <%=staff && staff.blood_group==='AB+' ? 'selected' : '' %>>AB+
-                            </option>
-                            <option value="AB-" <%=staff && staff.blood_group==='AB-' ? 'selected' : '' %>>AB-
+                            <option value="A+" <%=staff && staff.blood_group==='A+' ? 'selected' : '' %>>
+                              A+
                             </option>
 
-                            <option value="O+" <%=staff && staff.blood_group==='O+' ? 'selected' : '' %>>O+</option>
-                            <option value="O-" <%=staff && staff.blood_group==='O-' ? 'selected' : '' %>>O-</option>
+                            <option value="A-" <%=staff && staff.blood_group==='A-' ? 'selected' : '' %>>
+                              A-
+                            </option>
+
+                            <option value="B+" <%=staff && staff.blood_group==='B+' ? 'selected' : '' %>>
+                              B+
+                            </option>
+
+                            <option value="B-" <%=staff && staff.blood_group==='B-' ? 'selected' : '' %>>
+                              B-
+                            </option>
+
+                            <option value="AB+" <%=staff && staff.blood_group==='AB+' ? 'selected' : '' %>>
+                              AB+
+                            </option>
+
+                            <option value="AB-" <%=staff && staff.blood_group==='AB-' ? 'selected' : '' %>>
+                              AB-
+                            </option>
+
+                            <option value="O+" <%=staff && staff.blood_group==='O+' ? 'selected' : '' %>>
+                              O+
+                            </option>
+
+                            <option value="O-" <%=staff && staff.blood_group==='O-' ? 'selected' : '' %>>
+                              O-
+                            </option>
 
                           </select>
+
                         </div>
 
-                        <div class="col-md-3">
-                          <label class="form-label">City *</label>
-                          <input type="text" name="city" class="form-control" value="<%= staff ? staff.city : '' %>" required>
-                        </div>
 
                         <div class="col-md-3">
-                          <label class="form-label">State *</label>
-                          <input type="text" name="state" class="form-control" value="<%= staff ? staff.state : 'Maharashtra' %>" required>
+
+                          <label class="form-label">City</label>
+
+                          <input type="text" name="city" class="form-control" value="<%= staff ? staff.city : '' %>">
+
                         </div>
+
+
                         <div class="col-md-3">
-                          <label class="form-label">Country *</label>
-                          <input type="text" name="country" class="form-control" value="<%= staff ? staff.country : 'India' %>" required>
+
+                          <label class="form-label">State</label>
+
+                          <input type="text" name="state" class="form-control" value="<%= staff ? staff.state : 'Maharashtra' %>">
+
                         </div>
+
+
+                        <div class="col-md-3">
+
+                          <label class="form-label">Country</label>
+
+                          <input type="text" name="country" class="form-control" value="<%= staff ? staff.country : 'India' %>">
+
+                        </div>
+
 
                         <div class="col-md-12">
-                          <label class="form-label">Address *</label>
-                          <textarea name="address" class="form-control" rows="2" required><%= staff ? staff.address : '' %></textarea>
+
+                          <label class="form-label">Address</label>
+
+                          <textarea name="address" class="form-control" rows="2"><%= staff ? staff.address : '' %></textarea>
+
                         </div>
 
+
                         <div class="col-md-3">
-                          <label class="form-label">Profile Photo *</label>
+
+                          <label class="form-label">Profile Photo</label>
+
                           <input type="file" name="avatar" class="form-control" accept="image/*" />
 
                           <small class="text-danger">
                             Allowed formats: JPG, JPEG, PNG | Maximum size: 5MB
                           </small>
+
                         </div>
 
+
                       </div>
+
                     </div>
+
                   </div>
 
+
                   <div class="card-header card-tabs d-flex align-items-center py-2 px-3 bg-white">
+
                     <div class="flex-grow-1">
+
                       <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="
-                background:#e8f8ee;
-                color:#198754;
-                border-left:5px solid #198754;
-                box-shadow:0 2px 8px rgba(25,135,84,.15);
-                font-size:15px;
-            ">
+        background:#e8f8ee;
+        color:#198754;
+        border-left:5px solid #198754;
+        box-shadow:0 2px 8px rgba(25,135,84,.15);
+        font-size:15px;
+      ">
+
                         <i class="bi bi-briefcase-fill me-2"></i>Job Details
+
                       </span>
+
                     </div>
+
                   </div>
+
 
                   <div class="card mb-4">
 
@@ -245,9 +329,13 @@
 
                       <div class="row g-3">
 
+
                         <div class="col-sm-6 col-lg-3">
+
                           <label for="departmentId" class="form-label">
+
                             Department <span class="text-danger">*</span>
+
                           </label>
 
                           <select id="departmentId" name="department_id" class="form-select" required>
@@ -255,227 +343,382 @@
                             <option value="">Select Department*</option>
 
                             <% departments.forEach((dept, index)=> { %>
-                            <option value="<%= dept.id %>" <%=index===0 ? 'selected' : '' %>>
+
+                            <option value="<%= dept.id %>" <%= staff.department_id == dept.id ? 'selected' : '' %>>
+
                               <%= dept.department_code %> | <%= dept.department_name %>
+
                             </option>
+
                             <% }) %>
 
                           </select>
+
                         </div>
 
+
                         <div class="col-sm-6 col-lg-3">
-                          <label class="form-label">Designation <span class="text-danger">*</span></label>
+
+                          <label class="form-label">
+                            Designation <span class="text-danger">*</span>
+                          </label>
+
                           <select name="designation_id" class="form-select" required>
 
                             <% designations.forEach(designation=> { %>
-                            <option value="<%= designation.id %>" <%=staff.designation_id==designation.id
-                                    ? 'selected' : '' %>>
+
+                            <option value="<%= designation.id %>" <%=staff.designation_id==designation.id ? 'selected' : '' %>>
+
                               <%= designation.designation_name %>
+
                             </option>
+
                             <% }) %>
+
                           </select>
+
                         </div>
 
-                        <div class="col-sm-6 col-lg-3">
-                          <label class="form-label">Joining Date *</label>
-                          <input type="date" class="form-control" name="joining_date" data-provider="flatpickr" id="staffJoinDate" value="<%= new Date().toISOString().split('T')[0] %>" />
-                        </div>
 
                         <div class="col-sm-6 col-lg-3">
-                          <label class="form-label">Shift *</label>
-                          <select name="shift" class="form-select" required>
+
+                          <label class="form-label">Joining Date</label>
+
+                          <input type="date" class="form-control" name="joining_date" data-provider="flatpickr" id="staffJoinDate" value="<%= staff.joining_date || new Date().toISOString().split('T')[0] %>" />
+
+                        </div>
+
+
+                        <div class="col-sm-6 col-lg-3">
+
+                          <label class="form-label">Shift</label>
+
+                          <select name="shift" class="form-select">
+
                             <option value="">Select</option>
-                            <option value="morning" <%=staff?.shift==="morning" ? "selected" : "" %>>Morning
+
+                            <option value="morning" <%=staff?.shift==="morning" ? "selected" : "" %>>
+                              Morning
                             </option>
-                            <option value="evening" <%=staff?.shift==="evening" ? "selected" : "" %>>Evening
+
+                            <option value="evening" <%=staff?.shift==="evening" ? "selected" : "" %>>
+                              Evening
                             </option>
-                            <option value="night" <%=staff?.shift==="night" ? "selected" : "" %>>Night</option>
+
+                            <option value="night" <%=staff?.shift==="night" ? "selected" : "" %>>
+                              Night
+                            </option>
+
                           </select>
+
                         </div>
 
+
                         <div class="col-sm-6 col-lg-3">
-                          <label class="form-label">Work Mode *</label>
-                          <select name="work_mode" class="form-select" required>
+
+                          <label class="form-label">Work Mode</label>
+
+                          <select name="work_mode" class="form-select">
+
                             <option value="">Select</option>
-                            <option value="office" <%=staff && staff.work_mode=='office' ? 'selected' : '' %>>Office
+
+                            <option value="office" <%=staff && staff.work_mode=='office' ? 'selected' : '' %>>
+                              Office
                             </option>
-                            <option value="remote" <%=staff && staff.work_mode=='remote' ? 'selected' : '' %>>Remote
+
+                            <option value="remote" <%=staff && staff.work_mode=='remote' ? 'selected' : '' %>>
+                              Remote
                             </option>
-                            <option value="hybrid" <%=staff && staff.work_mode=='hybrid' ? 'selected' : '' %>>Hybrid
+
+                            <option value="hybrid" <%=staff && staff.work_mode=='hybrid' ? 'selected' : '' %>>
+                              Hybrid
                             </option>
+
                           </select>
+
                         </div>
 
+
                         <div class="col-sm-6 col-lg-3">
-                          <label class="form-label">Employment Type *</label>
-                          <select name="employment_type" class="form-select" required>
+
+                          <label class="form-label">Employment Type</label>
+
+                          <select name="employment_type" class="form-select">
+
                             <option value="">Select</option>
-                            <option value="full_time" <%=staff && staff.employment_type=='full_time' ? 'selected'
-                                  : '' %>>Full Time</option>
-                            <option value="part_time" <%=staff && staff.employment_type=='part_time' ? 'selected'
-                                  : '' %>>Part Time</option>
-                            <option value="contract" <%=staff && staff.employment_type=='contract' ? 'selected' : ''
-                                  %>>Contract</option>
-                            <option value="intern" <%=staff && staff.employment_type=='intern' ? 'selected' : '' %>>Intern</option>
+
+                            <option value="full_time" <%=staff && staff.employment_type=='full_time' ? 'selected' : '' %>>
+                              Full Time
+                            </option>
+
+                            <option value="part_time" <%=staff && staff.employment_type=='part_time' ? 'selected' : '' %>>
+                              Part Time
+                            </option>
+
+                            <option value="contract" <%=staff && staff.employment_type=='contract' ? 'selected' : '' %>>
+                              Contract
+                            </option>
+
+                            <option value="intern" <%=staff && staff.employment_type=='intern' ? 'selected' : '' %>>
+                              Intern
+                            </option>
+
                           </select>
+
                         </div>
 
-                        <div class="col-sm-6 col-lg-3">
-                          <label class="form-label">Salary*</label>
-                          <input type="number" name="salary" class="form-control" value="<%= staff ? staff.salary : '' %>" required>
-                        </div>
 
                         <div class="col-sm-6 col-lg-3">
+
+                          <label class="form-label">Salary</label>
+
+                          <input type="number" name="salary" class="form-control" value="<%= staff ? staff.salary : '' %>">
+
+                        </div>
+
+
+                        <div class="col-sm-6 col-lg-3">
+
                           <label class="form-label">Reimbursement</label>
+
                           <input type="number" name="reimbursement" class="form-control" value="<%= staff ? staff.reimbursement : '' %>">
+
                         </div>
+
 
                       </div>
+
                     </div>
+
                   </div>
+
 
                   <div class="card-header card-tabs d-flex align-items-center py-2 px-3 bg-white">
+
                     <div class="flex-grow-1">
+
                       <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="
-                background:#e8f8ee;
-                color:#198754;
-                border-left:5px solid #198754;
-                box-shadow:0 2px 8px rgba(25,135,84,.15);
-                font-size:15px;
-            ">
+        background:#e8f8ee;
+        color:#198754;
+        border-left:5px solid #198754;
+        box-shadow:0 2px 8px rgba(25,135,84,.15);
+        font-size:15px;
+      ">
+
                         <i class="bi bi-bank2 me-2"></i>Bank Details
+
                       </span>
+
                     </div>
+
                   </div>
 
+
                   <!-- BANK DETAILS -->
+
                   <div class="card mb-4">
+
                     <div class="card-body">
+
                       <div class="row g-3">
 
-                        <div class="col-md-3">
-                          <label class="form-label">Bank Name*</label>
-                          <input type="text" name="bank_name" class="form-control" value="<%= staff ? staff.bank_name : '' %>" required>
-                        </div>
 
                         <div class="col-md-3">
-                          <label class="form-label">Account Number*</label>
-                          <input type="text" name="account_number" class="form-control" value="<%= staff ? staff.account_number : '' %>" required>
+
+                          <label class="form-label">Bank Name</label>
+
+                          <input type="text" name="bank_name" class="form-control" value="<%= staff ? staff.bank_name : '' %>">
+
                         </div>
 
-                        <div class="col-md-3">
-                          <label class="form-label">IFSC Code*</label>
-                          <input type="text" name="ifsc_swift_code" class="form-control" value="<%= staff ? staff.ifsc_swift_code : '' %>" required>
-                        </div>
 
                         <div class="col-md-3">
-                          <label class="form-label">Branch Name*</label>
-                          <input type="text" name="branch_name" class="form-control" value="<%= staff ? staff.branch_name : '' %>" required>
+
+                          <label class="form-label">Account Number</label>
+
+                          <input type="text" name="account_number" class="form-control" value="<%= staff ? staff.account_number : '' %>">
+
                         </div>
+
+
+                        <div class="col-md-3">
+
+                          <label class="form-label">IFSC Code</label>
+
+                          <input type="text" name="ifsc_swift_code" class="form-control" value="<%= staff ? staff.ifsc_swift_code : '' %>">
+
+                        </div>
+
+
+                        <div class="col-md-3">
+
+                          <label class="form-label">Branch Name</label>
+
+                          <input type="text" name="branch_name" class="form-control" value="<%= staff ? staff.branch_name : '' %>">
+
+                        </div>
+
 
                       </div>
+
                     </div>
+
                   </div>
 
 
                   <!-- Emergency Contact -->
+
                   <div class="card-header card-tabs d-flex align-items-center py-2 px-3 bg-white">
+
                     <div class="flex-grow-1">
+
                       <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="
-                background:#e8f8ee;
-                color:#198754;
-                border-left:5px solid #198754;
-                box-shadow:0 2px 8px rgba(25,135,84,.15);
-                font-size:15px;
-            ">
+        background:#e8f8ee;
+        color:#198754;
+        border-left:5px solid #198754;
+        box-shadow:0 2px 8px rgba(25,135,84,.15);
+        font-size:15px;
+      ">
+
                         <i class="bi bi-person-fill-exclamation me-2"></i>Emergency Contact
+
                       </span>
+
                     </div>
+
                   </div>
+
+
                   <!-- EMERGENCY CONTACT -->
+
                   <div class="card mb-4">
+
                     <div class="card-body">
+
                       <div class="row g-3">
 
-                        <div class="col-sm-6 col-lg-3">
-                          <label class="form-label">Contact Name*</label>
-                          <input type="text" name="emergency_contact_person_name" class="form-control" value="<%= staff ? staff.emergency_contact_person_name : '' %>" required>
-                        </div>
 
                         <div class="col-sm-6 col-lg-3">
-                          <label class="form-label">Relation*</label>
-                          <input type="text" name="emergency_contact_person_relation" class="form-control" value="<%= staff ? staff.emergency_contact_person_relation : '' %>" required>
+
+                          <label class="form-label">Contact Name</label>
+
+                          <input type="text" name="emergency_contact_person_name" class="form-control" value="<%= staff ? staff.emergency_contact_person_name : '' %>">
+
+                        </div>
+
+
+                        <div class="col-sm-6 col-lg-3">
+
+                          <label class="form-label">Relation</label>
+
+                          <input type="text" name="emergency_contact_person_relation" class="form-control" value="<%= staff ? staff.emergency_contact_person_relation : '' %>">
+
                         </div>
 
 
                         <div class="col-md-3">
-                          <label class="form-label">Phone *</label>
-                          <input type="tel" name="emergency_contact_person_number" class="form-control" value="<%= staff ? staff.emergency_contact_person_number : '' %>" required inputmode="numeric" pattern="^[6-9][0-9]{9}$" minlength="10" maxlength="10" autocomplete="tel" title="Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.">
-                          <small class="text-danger">Enter a valid 10-digit mobile number (e.g. 9876543210).</small>
+
+                          <label class="form-label">Phone</label>
+
+                          <input type="tel" name="emergency_contact_person_number" class="form-control" value="<%= staff ? staff.emergency_contact_person_number : '' %>" inputmode="numeric" pattern="^[6-9][0-9]{9}$" minlength="10" maxlength="10" autocomplete="tel" title="Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.">
+
+                          <small class="text-danger">
+                            Enter a valid 10-digit mobile number (e.g. 9876543210).
+                          </small>
+
                         </div>
 
 
                         <div class="col-sm-6 col-lg-3">
-                          <label class="form-label">Address*</label>
-                          <textarea name="emergency_contact_person_address" class="form-control" required><%= staff ? staff.emergency_contact_person_address : '' %></textarea>
+
+                          <label class="form-label">Address</label>
+
+                          <textarea name="emergency_contact_person_address" class="form-control"><%= staff ? staff.emergency_contact_person_address : '' %></textarea>
+
                         </div>
+
 
                       </div>
+
                     </div>
+
                   </div>
+
 
                   <div class="card-header card-tabs d-flex align-items-center py-2 px-3 bg-white">
+
                     <div class="flex-grow-1">
+
                       <span class="d-inline-block px-3 py-1 fw-semibold rounded-end" style="
-                background:#e8f8ee;
-                color:#198754;
-                border-left:5px solid #198754;
-                box-shadow:0 2px 8px rgba(25,135,84,.15);
-                font-size:15px;
-            ">
+        background:#e8f8ee;
+        color:#198754;
+        border-left:5px solid #198754;
+        box-shadow:0 2px 8px rgba(25,135,84,.15);
+        font-size:15px;
+      ">
+
                         <i class="bi bi-shield-lock-fill me-2"></i>Access Details
+
                       </span>
+
                     </div>
+
                   </div>
+
+
                   <div class="card mb-4">
+
                     <div class="card-body">
+
                       <div class="row g-3">
 
-                        <div class="col-lg-4">
-                          <label class="form-label">
-                            <i class="bi bi-person-fill me-1"></i> Username
-                          </label>
-                          <input type="text" name="username" class="form-control" value="<%= staff?.username || '' %>">
-                        </div>
 
                         <div class="col-lg-4">
+
                           <label class="form-label">
+
+                            <i class="bi bi-person-fill me-1"></i> Username *
+
+                          </label>
+
+                          <input type="text" name="username" class="form-control" value="<%= staff?.username || '' %>" required>
+
+                        </div>
+
+
+                        <div class="col-lg-4">
+
+                          <label class="form-label">
+
                             <i class="bi bi-key-fill me-1"></i> Password
+
                           </label>
 
                           <input type="password" name="password" class="form-control" placeholder="Enter new password if you want to change" autocomplete="new-password">
+
                         </div>
 
 
-
-                      
-
                       </div>
-                    </div>
-                  </div>
 
+                    </div>
+
+                  </div>
 
 
                   <!-- SUBMIT -->
+
                   <div class="text-end">
+
                     <button type="submit" class="btn btn-primary">
+
                       Save Staff
+
                     </button>
+
                   </div>
 
                 </form>
-
-
               </div>
             </div>
           </div>

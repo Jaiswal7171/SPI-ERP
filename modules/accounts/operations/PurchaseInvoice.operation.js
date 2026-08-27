@@ -36,26 +36,14 @@ class PurchaseInvoiceOperation {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
     static async SavePurchaseInvoiceData(getAllPurchaseInvoiceData) {
 
 
         const {
             voucher_type_id,
-
             purchase_order_id,
             party_account_id,
-            supplier_reference_no,
+            supplier_invoice_no,
             supplier_invoice_date,
             invoice_date,
             remarks,
@@ -190,7 +178,7 @@ class PurchaseInvoiceOperation {
                 purchase_order_id: purchaseOrderId,
                 party_account_id: partyAccountId,
                 supplier_invoice_no:
-                    supplier_reference_no || null,
+                    supplier_invoice_no || null,
                 purchase_invoice_no:
                     purchaseInvoiceNo,
                 supplier_invoice_date:
@@ -249,97 +237,6 @@ class PurchaseInvoiceOperation {
             return result;
         });
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -723,6 +620,158 @@ class PurchaseInvoiceOperation {
             mycompanyStateId: companyConfig?.state_id ?? null,
         };
     }
+
+
+
+
+
+
+
+
+    static async getPendingPurchaseInvoices(partyAccountId) {
+        return await PurchaseOrder.findAll({
+            where: {
+                party_account_id: partyAccountId,
+                status: "pending",
+            },
+
+            order: [
+                ["order_date", "DESC"],
+            ],
+        });
+    }
+
+
+
+
+
+    static async purchaseInvoicesById(id, uuid) {
+        return await PurchaseInvoice.findOne({
+            where: {
+                id,
+                uuid,
+            },
+
+            attributes: [
+                "id",
+                "uuid",
+                "purchase_order_id",
+                "supplier_invoice_no",
+                "purchase_invoice_no",
+                "supplier_invoice_date",
+                "party_account_id",
+                "invoice_date",
+                "status",
+                "total_qty",
+                "cgst_percentage",
+                "sgst_percentage",
+                "igst_percentage",
+                "taxable_amount",
+                "sub_total",
+                "cgst",
+                "sgst",
+                "igst",
+                "gst_amount_total",
+                "round_off",
+                "grand_total",
+                "remarks"
+
+            ],
+
+            include: [
+                {
+                    model: PurchaseOrder,
+                    as: "purchaseOrder",
+                    attributes: [
+                        "id",
+                        "purchase_order_no",
+                        "order_date",
+                        "expected_delivery_date",
+                    ],
+                },
+
+                // Party Account
+                {
+                    model: Ledger,
+                    as: "partyAccount",
+                    attributes: [
+                        "id",
+                        "ledger_name",
+                        "gst_no",
+                        "mobile",
+                        "address",
+                        "state_id",
+                        "country_code",
+                        "pan_no",
+                    ],
+                },
+
+                // Purchase Invoice Items
+                {
+                    model: PurchaseInvoiceItem,
+                    as: "items",
+                    attributes: [
+                        "id",
+                        "uuid",
+                        "purchase_invoice_id",
+                        "purchase_order_item_id",
+                        "stock_item_id",
+                        "uom_id",
+                        "description",
+                        "quantity",
+                        "rate",
+                        "discount_percentage",
+                        "discount_amount",
+                        "taxable_amount",
+                        "cgst_percentage",
+                        "cgst",
+                        "sgst_percentage",
+                        "sgst",
+                        "igst_percentage",
+                        "igst",
+                        "gst_amount",
+                        "total_amount",
+                    ],
+
+                    include: [
+                        // Product / Stock Item
+                        {
+                            model: Product,
+                            as: "stockItem",
+                            attributes: [
+                                "id",
+                                "product_stock_name",
+                                "product_item_code",
+                                "description",
+                                "product_name",
+                            ],
+                        },
+
+                        // UOM
+                        {
+                            model: UomList,
+                            as: "uom",
+                            attributes: [
+                                "id",
+                                "name",
+                                "code",
+                            ],
+                        },
+                    ],
+                },
+            ],
+
+            order: [
+                [
+                    { model: PurchaseInvoiceItem, as: "items" },
+                    "id",
+                    "ASC",
+                ],
+            ],
+        });
+    }
+
+
 
 
 

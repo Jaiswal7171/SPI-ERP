@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8" />
-  <title>Purchase Order View <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <title>Purchase Order | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
   <link rel="shortcut icon" href="/<%= locals.clientConfig?.favicon_icon || '/favicon.ico' %>">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -40,7 +40,7 @@
               |&nbsp;&nbsp;
 
 
-              <a href="/po/pdfdownload/<%= purchaseOrderById.id %>/<%= purchaseOrderById.uuid %> " class="btn btn-sm shadow-sm px-3 py-1" style="font-size:0.85rem; border-radius:6px; background:#dbeafe; color:#1e40af; border:1px solid #93c5fd;">
+              <a href="/accounts/downloadpdf/<%= purchaseOrderById.id %>/<%= purchaseOrderById.uuid %>" class="btn btn-sm shadow-sm px-3 py-1" style="font-size:0.85rem; border-radius:6px; background:#dbeafe; color:#1e40af; border:1px solid #93c5fd;">
                 <i class="bi bi-download me-1"></i> Download
               </a>
 
@@ -58,8 +58,7 @@
 
           <div class="text-end">
             <ol class="breadcrumb m-0 py-0">
-              <li class="breadcrumb-item"><a href="javascript: void(0);">Accounts</a></li>
-              <li class="breadcrumb-item"><a href="/accounts/vouchers">Vouchers</a></li>
+              <li class="breadcrumb-item"><a href="javascript: void(0);">Accounts Dashboard</a></li>
               <li class="breadcrumb-item"><a href="#">Purchase Orders</a></li>
               <li class="breadcrumb-item active">View</li>
             </ol>
@@ -113,18 +112,20 @@
                         </div>
 
                         <div class="col-5 lbl party-text">
-                          <strong>GST No.</strong>
+                          <strong>GST / PAN No.</strong>
                         </div>
                         <div class="col-7 val">
-                          <%= capitalize(purchaseOrderById.partyAccount?.gst_no || "-") %>
+                          <%= capitalize(purchaseOrderById.partyAccount?.gst_no || "-") %> / <%= capitalize(purchaseOrderById.partyAccount?.pan_no || "-") %>
                         </div>
 
                         <div class="col-5 lbl party-text">
                           <strong>Primary Contact</strong>
                         </div>
                         <div class="col-7 val">
-                          <%= capitalize(purchaseOrderById.partyAccount?.mobile || "-") %>
+                          <%= purchaseOrderById.partyAccount?.country_code || "" %>
+                          <%= purchaseOrderById.partyAccount?.mobile || "-" %>
                         </div>
+
 
                         <div class="col-5 lbl party-text">
                           <strong>Address</strong>
@@ -133,26 +134,7 @@
                           <%= capitalize(purchaseOrderById.partyAccount?.address || "-") %>
                         </div>
 
-                        <div class="col-5 lbl party-text">
-                          <strong>Dispatched Through</strong>
-                        </div>
-                        <div class="col-7 val">
-                          <%= capitalize("-") %>
-                        </div>
 
-                        <div class="col-5 lbl party-text">
-                          <strong>Destination</strong>
-                        </div>
-                        <div class="col-7 val">
-                          <%= capitalize("-") %>
-                        </div>
-
-                        <div class="col-5 lbl party-text">
-                          <strong>Terms of Delivery</strong>
-                        </div>
-                        <div class="col-7 val">
-                          <%= capitalize("-") %>
-                        </div>
 
                       </div>
                     </div>
@@ -167,16 +149,6 @@
                         </div>
                         <div class="col-7 val">
                           <%= purchaseOrderById.purchase_order_no %>
-                        </div>
-
-
-                        <div class="col-5 lbl party-text">
-                          <strong>Supplier Ref. No.</strong>
-                        </div>
-                        <div class="col-7 val">
-                          <%= formatDate(purchaseOrderById.supplier_reference_no) %>
-
-
                         </div>
 
 
@@ -198,7 +170,7 @@
                         </div>
 
                         <div class="col-5 lbl party-text">
-                          <strong>Status</strong>
+                          <strong>Order Status</strong>
                         </div>
                         <div class="col-7 val">
                           <%= purchaseOrderById.status %>
@@ -239,7 +211,7 @@
                             </div>
 
                             <div class="text-muted" style="font-size:11px;">
-                              <%= capitalize(item.product?.product_item_code || "NA") %>
+                              <%= capitalize(item.product?.product_item_code || "NA") %> | <%= capitalize(item.product?.product_name || "NA") %>
                             </div>
 
                             <div class="text-muted" style="font-size:11px;">
@@ -372,15 +344,7 @@
                       </div>
 
                       <div class="text-muted mb-4">
-                        INR One Crore Thirty Nine Lakh Twenty Four Thousand Only.
-                      </div>
-
-                      <div class="fw-bold text-uppercase" style="font-size:11px;letter-spacing:.8px;color:#6c757d;">
-                        Company PAN
-                      </div>
-
-                      <div class="text-muted">
-                        AEAFS0610J
+                        <%= NumberToWordHelper.amountInWords(purchaseOrderById.grand_total) %>
                       </div>
                     </div>
 
@@ -396,15 +360,12 @@
 
                       <div class="text-end">
                         <div class="fw-bold text-uppercase mb-2" style="font-size:11px;letter-spacing:.8px;color:#6c757d;">
-                          For Sai Prime Industries Pvt. Ltd.
+                          For SPI Roofing Pvt Ltd.
                         </div>
 
-                        <!-- Company Stamp -->
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShuzPohzox8D1ZHSfp_fK1y7dX5YVgTj8-J1TMKVKvIA&s=10" alt="Company Stamp" style="width:120px;height:80px;object-fit:contain;">
+                        <img src="/assets/images/stamp.png" alt="Company Stamp" style="width:120px;height:80px;object-fit:contain;">
 
-                        <div class="mt-3 fw-semibold">
-                          Authorized Signatory
-                        </div>
+
                       </div>
                     </div>
                   </div>

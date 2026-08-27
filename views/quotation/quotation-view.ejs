@@ -44,17 +44,25 @@
               <a href="/quotation" class="btn btn-sm shadow-sm px-3 py-1" style="font-size:0.85rem; border-radius:6px; background:#dcfce7; color:#166534; border:1px solid #86efac;">
                 <i class="bi bi-list me-1"></i> View All
               </a>
+
+
+
+
               <% if (quotation.processing_status === "pending") { %>
 
-              <a href="/quotation/approved/<%= quotation.id %>/<%= quotation.uuid %>" onclick="return confirm('Are you sure you want to <%= quotation.is_approved ? "reject" : "approve" %> this quotation?')" class="btn btn-sm shadow-sm px-3 py-1" style="font-size:0.85rem; border-radius:6px;
-            background:<%= quotation.is_approved ? '#fee2e2' : '#dbeafe' %>;
-            color:<%= quotation.is_approved ? '#b91c1c' : '#1d4ed8' %>;
-            border:1px solid <%= quotation.is_approved ? '#fca5a5' : '#93c5fd' %>;">
+              <a href="/quotation/approved/<%= quotation.id %>/<%= quotation.uuid %>" onclick="return confirm('Are you sure you want to <%= quotation.is_approved ? "reject" : "approve" %> this quotation?')" class="btn btn-sm shadow-sm px-3 py-1" style="
+        font-size: 0.85rem;
+        border-radius: 6px;
+        background: <%= quotation.is_approved ? '#fee2e2' : '#dbeafe' %>;
+        color: <%= quotation.is_approved ? '#b91c1c' : '#1d4ed8' %>;
+        border: 1px solid <%= quotation.is_approved ? '#fca5a5' : '#93c5fd' %>;
+      ">
                 <i class="bi bi-check2-circle me-1"></i>
                 Click to <%= quotation.is_approved ? "Reject" : "Approve" %>
               </a>
 
               <% } %>
+
 
 
 
@@ -212,11 +220,14 @@
 
 
                         <div class="col-5 lbl party-text">
-                          <strong>Marketing Person</strong>
+                          <strong>Sales Person Name</strong>
                         </div>
                         <div class="col-7 val">
-                          <%= quotation.marketing_person || 'NA' %>
+                          <%= quotation.creator
+      ? `${quotation.creator.first_name || ""} ${quotation.creator.last_name || ""}`.trim()
+      : "NA" %>
                         </div>
+
 
 
                       </div>

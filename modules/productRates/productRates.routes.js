@@ -7,63 +7,46 @@ const router = express.Router();
 const ProductRateController = require("./productRates.Controller");
 
 const authMiddleware = require("../../middlewares/auth.middleware");
-
-// =====================================================
-// Sales Dashboard
-// =====================================================
-
+const permissionMiddleware = require("../../middlewares/permission.middleware");
 router.get(
     "/view/salesdashboard/:productId",
+    authMiddleware,
+    permissionMiddleware("RATES_VIEW"),
     ProductRateController.getProductRates
 );
-
-// =====================================================
-// Product Rate Create Page
-// =====================================================
 
 router.get(
     "/",
     authMiddleware,
+    permissionMiddleware("RATES_VIEW"),
     ProductRateController.CreatePage
 );
-
-// =====================================================
-// Product Rate List / View
-// =====================================================
 
 router.get(
     "/view",
     authMiddleware,
+    permissionMiddleware("RATES_VIEW"),
     ProductRateController.productratesview
 );
-
-// =====================================================
-// Save Product Rate
-// =====================================================
 
 router.post(
     "/save-rates",
     authMiddleware,
+    permissionMiddleware("RATES_SAVE"),
     ProductRateController.saveeRates
 );
-
-// =====================================================
-// Update Product Rate
-// =====================================================
 
 router.post(
     "/update/:uuid",
     authMiddleware,
+    permissionMiddleware("RATES_SAVE"),
     ProductRateController.update
 );
-
-// =====================================================
-// Delete Product Rate
-// =====================================================
 
 router.post(
     "/delete/:uuid",
     authMiddleware,
+    permissionMiddleware("RATES_SAVE"),
     ProductRateController.delete
 );
 

@@ -52,7 +52,7 @@
 
 
 
-                <form id="orderForm" action="/invoice/save-invoice" method="post">
+                <form id="invoiceCreateForm" action="/invoice/save-invoice" method="post">
 
 
                   <input type="hidden" readonly name="id" value="<%= deliveryChallan.id %>">
@@ -68,33 +68,33 @@
 
 
 
-                    <!-- <div class="col-md-3">
-                      <label class="form-label">Invoice No <span class="text-danger">*</span></label>
-                      <input type="text" class="form-control" name="invoice_no" maxlength="" required>
-                    </div> -->
-
-
                     <div class="col-md-3">
-                      <label class="form-label">E-Way Bill No. <span class="text-danger">*</span></label>
-                      <input type="text" class="form-control" name="eway_bill_no" maxlength="50" value="121234567890" required>
+                      <label class="form-label">
+                        E-Way Bill No. <span class="text-danger">*</span>
+                      </label>
+                      <input type="text" class="form-control" name="eway_bill_no" maxlength="50">
                     </div>
 
                     <div class="col-md-3">
-                      <label class="form-label">Invoice Date <span class="text-danger">*</span></label>
-                      <input type="date" name="invoice_date" class="form-control" data-provider="flatpickr" value="2026-08-17" required>
+                      <label class="form-label">
+                        Invoice Date <span class="text-danger">*</span>
+                      </label>
+                      <input type="date" name="invoice_date" class="form-control" data-provider="flatpickr" required>
                     </div>
 
                     <div class="col-md-3">
-                      <label class="form-label">Reference No. <span class="text-danger">*</span></label>
-                      <input type="text" class="form-control" name="reference_no" maxlength="100" value="REF-2026-001" required>
+                      <label class="form-label">
+                        Reference No. <span class="text-danger">*</span>
+                      </label>
+                      <input type="text" class="form-control" name="reference_no" maxlength="100">
                     </div>
 
                     <div class="col-md-3">
-                      <label class="form-label">Other References <span class="text-danger">*</span></label>
-                      <input type="text" class="form-control" name="other_references" maxlength="255" value="TEST-REFERENCE" required>
+                      <label class="form-label">
+                        Other References <span class="text-danger">*</span>
+                      </label>
+                      <input type="text" class="form-control" name="other_references" maxlength="255">
                     </div>
-
-
                   </div>
 
 
@@ -102,44 +102,54 @@
                     <h5 class="fw-bold text-primary">2. Order Information</h5>
                     <hr>
                   </div>
+
                   <div class="row g-3">
 
                     <div class="col-md-3">
-                      <label class="form-label">Delivery Note <span class="text-danger">*</span></label>
-                      <input type="text" class="form-control" name="delivery_note" maxlength="255" value="DN-2026-001" required>
+                      <label class="form-label">
+                        Delivery Note <span class="text-danger">*</span>
+                      </label>
+                      <input type="text" class="form-control" name="delivery_note" required>
                     </div>
 
                     <div class="col-md-3">
-                      <label class="form-label">Buyer's Order No. <span class="text-danger">*</span></label>
-                      <input type="text" class="form-control" name="buyers_order_no" maxlength="100" value="BO-2026-001" required>
+                      <label class="form-label">
+                        Buyer's Order No. <span class="text-danger">*</span>
+                      </label>
+                      <input type="text" class="form-control" name="buyers_order_no" maxlength="100" required>
                     </div>
 
                     <div class="col-md-3">
-                      <label class="form-label">Buyer's Order Date <span class="text-danger">*</span></label>
-                      <input type="date" name="buyers_order_date" class="form-control" data-provider="flatpickr" value="2026-08-15" required>
+                      <label class="form-label">
+                        Buyer's Order Date <span class="text-danger">*</span>
+                      </label>
+                      <input type="date" name="buyers_order_date" class="form-control" data-provider="flatpickr" required>
                     </div>
 
                     <div class="col-md-3">
-                      <label class="form-label">Dispatch Doc No. <span class="text-danger">*</span></label>
-                      <input type="text" class="form-control" name="dispatch_doc_no" maxlength="100" value="DD-2026-001" required>
+                      <label class="form-label">
+                        Dispatch Doc No. <span class="text-danger">*</span>
+                      </label>
+                      <input type="text" class="form-control" name="dispatch_doc_no" maxlength="100" required>
                     </div>
 
                     <div class="col-md-3">
-                      <label class="form-label">Delivery Note Date <span class="text-danger">*</span></label>
-                      <input type="date" name="delivery_note_date" class="form-control" data-provider="flatpickr" value="2026-08-16" required>
+                      <label class="form-label">
+                        Delivery Note Date <span class="text-danger">*</span>
+                      </label>
+                      <input type="date" name="delivery_note_date" class="form-control" data-provider="flatpickr" required>
                     </div>
 
                   </div>
 
 
-                  <!-- ===================================================== -->
-                  <!-- 3. PAYMENT INFORMATION -->
-                  <!-- ===================================================== -->
 
                   <div class="mt-4 mb-3">
                     <h5 class="fw-bold text-primary">3. Payment Information</h5>
                     <hr>
                   </div>
+
+
                   <div class="row g-3">
 
                     <div class="col-md-3">
@@ -178,58 +188,45 @@
                     <h5 class="fw-bold text-primary">4. Transport Information</h5>
                     <hr>
                   </div>
-
                   <div class="row g-3">
 
                     <div class="col-md-3">
                       <label class="form-label">
                         Dispatched Through <span class="text-danger">*</span>
                       </label>
-                      <input type="text" class="form-control" name="dispatched_through" maxlength="100" value="ABC Transport" required>
+                      <input type="text" class="form-control" name="dispatched_through" maxlength="100" value="<%= deliveryChallan?.dispatched_through || '' %>" required>
                     </div>
 
-                    <div class="col-md-3">
-                      <label class="form-label">
-                        Destination <span class="text-danger">*</span>
-                      </label>
-                      <input type="text" class="form-control" value="<%= deliveryChallan.lead?.lead_name || 'Pune' %>" name="lead_name" maxlength="255" required>
-                    </div>
 
                     <div class="col-md-3">
                       <label class="form-label">
                         Bill of Lading / LR-RR No. <span class="text-danger">*</span>
                       </label>
-                      <input type="text" class="form-control" name="bill_of_lading_no" maxlength="100" value="LR-2026-001" required>
+                      <input type="text" class="form-control" name="bill_of_lading_no" maxlength="100" value="<%= deliveryChallan?.bill_of_lading_no || '' %>" required>
                     </div>
 
                     <div class="col-md-3">
                       <label class="form-label">
                         Motor Vehicle No. <span class="text-danger">*</span>
                       </label>
-                      <input type="text" class="form-control" name="motor_vehicle_no" maxlength="20" value="MH12AB1234" required>
+                      <input type="text" class="form-control" name="motor_vehicle_no" maxlength="20" value="<%= deliveryChallan?.motor_vehicle_no || '' %>" required>
                     </div>
 
                     <div class="col-md-3">
                       <label class="form-label">
                         Transport Charges <span class="text-danger">*</span>
                       </label>
-                      <input type="number" class="form-control" name="transport_charges" min="0" step="0.01" value="1500.00" required>
+                      <input type="number" class="form-control" name="transport_charges" min="0" step="0.01" value="<%= deliveryChallan?.transport_charges || '' %>" required>
                     </div>
 
                   </div>
-
-
-                  <!-- ===================================================== -->
-                  <!-- 5. CUSTOMER INFORMATION -->
-                  <!-- ===================================================== -->
-
                   <div class="mt-4 mb-3">
-                    <h5 class="fw-bold text-primary">5. Customer Information</h5>
+                    <div class="d-flex align-items-center gap-2">
+                      <h5 class="fw-bold text-primary mb-0">5. Customer Information</h5>
+                    </div>
+
                     <hr>
                   </div>
-
-
-
 
                   <h5 class="mb-3 mt-4">Buyer (Bill To)</h5>
                   <div class="row g-3">
@@ -238,7 +235,7 @@
                       <label class="form-label">
                         Buyer Name <span class="text-danger">*</span>
                       </label>
-                      <input type="text" class="form-control" value="<%= lead?.lead_name || 'ABC Enterprises' %>" readonly required>
+                      <input type="text" class="form-control" value="<%= lead?.lead_name %>" readonly required>
                       <small class="text-muted">Readonly - Based On Lead Name</small>
                     </div>
 
@@ -246,7 +243,7 @@
                       <label class="form-label">
                         GSTIN <span class="text-danger">*</span>
                       </label>
-                      <input type="text" class="form-control" value="<%= lead?.gst_no || '27ABCDE1234F1Z5' %>" maxlength="15" readonly required>
+                      <input type="text" class="form-control" name="gstin" value="<%= lead?.gst_no %>" maxlength="15" required>
                       <small class="text-muted">Readonly - Based On Lead GSTIN</small>
                     </div>
 
@@ -254,7 +251,7 @@
                       <label class="form-label">
                         Address <span class="text-danger">*</span>
                       </label>
-                      <input type="text" class="form-control" value="<%= lead?.address || '123, MG Road, Pune, Maharashtra' %>" readonly required>
+                      <input type="text" class="form-control" value="<%= lead?.address %>" readonly required>
                       <small class="text-muted">Readonly - Based On Lead Address</small>
                     </div>
 
@@ -286,13 +283,7 @@
 
                       <small class="text-muted">Readonly - Based On Lead City</small>
                     </div>
-
                   </div>
-
-
-
-
-
                   <br>
 
 
@@ -306,21 +297,21 @@
                       <label class="form-label">
                         Consignee Name <span class="text-danger">*</span>
                       </label>
-                      <input type="text" class="form-control" name="lead_name" maxlength="100" value="XYZ Industries" required>
+                      <input type="text" class="form-control" name="consignee_name" required>
                     </div>
 
                     <div class="col-md-3">
                       <label class="form-label">
                         GSTIN <span class="text-danger">*</span>
                       </label>
-                      <input type="text" class="form-control" name="gstin" maxlength="15" value="27XYZAB1234C1Z5" required>
+                      <input type="text" class="form-control" name="consignee_gstin" required>
                     </div>
 
                     <div class="col-md-6">
                       <label class="form-label">
                         Address <span class="text-danger">*</span>
                       </label>
-                      <input type="text" class="form-control" name="address" maxlength="255" value="456, Baner Road, Pune, Maharashtra" required>
+                      <input type="text" class="form-control" name="consignee_address" required>
                     </div>
 
                     <div class="col-md-3">
@@ -612,7 +603,7 @@
 
                         </tbody>
 
-                        
+
                       </table>
 
 
@@ -717,16 +708,7 @@
       });
 
 
-    /*
-     * ============================================================
-     * CATEGORY AMOUNT CALCULATION
-     * ============================================================
-     *
-     * Priority:
-     * 1. RMT × Rate
-     * 2. Weight × Rate
-     * 3. Qty × Rate
-     */
+
     document
       .querySelectorAll(".summary-table .category-row")
       .forEach((row) => {
@@ -775,6 +757,12 @@
 
         calculateCategoryAmount();
       });
+  });
+</script>
 
+
+<script>
+  window.addEventListener("pageshow", function() {
+    document.getElementById("invoiceCreateForm").reset();
   });
 </script>

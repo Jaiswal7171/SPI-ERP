@@ -127,7 +127,7 @@
 
                           <div>
                             <!-- Lead Name -->
-                            <a href="/clients/view/<%= client.lead?.uuid %>" class="text-decoration-none text-dark fw-semibold">
+                            <a href="#" class="text-decoration-none text-dark fw-semibold">
                               <%= client.lead?.lead_name || "N/A" %>
                             </a>
 
@@ -203,12 +203,12 @@
                       <td>
                         <div class="d-flex align-items-center justify-content-center gap-1">
 
-                          <!-- View -->
-                          <a href="/clients/view/<%= client.lead?.uuid %>" class="btn btn-default btn-icon btn-sm rounded" title="View">
-                            <i class="ti ti-eye fs-lg"></i>
-                          </a>
-
-                          <!-- Delete -->
+                        
+                       <a href="/leads/profile/<%= client.lead?.id %>/<%= client.lead?.uuid %>"
+   class="btn btn-default btn-icon btn-sm rounded"
+   title="View">
+  <i class="ti ti-eye fs-lg"></i>
+</a>
 
 
                         </div>

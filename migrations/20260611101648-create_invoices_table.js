@@ -130,16 +130,15 @@ module.exports = {
         defaultValue: 0.00
       },
 
-      address: {
+      consignee_address: {
         type: Sequelize.TEXT,
         allowNull: true
       },
 
-      gstin: {
+      consignee_gstin: {
         type: Sequelize.STRING(50),
         allowNull: true
       },
-
 
       gst_mode: {
         type: Sequelize.ENUM('intra', 'inter'),
@@ -149,16 +148,11 @@ module.exports = {
 
 
 
-
-      buyer_lead_name: {
+      consignee_name: {
         type: Sequelize.STRING(255),
         allowNull: true
       },
 
-      buyer_address: {
-        type: Sequelize.TEXT,
-        allowNull: true
-      },
 
 
 
@@ -181,7 +175,7 @@ module.exports = {
 
 
       status: {
-        type: DataTypes.ENUM("UNPAID", "PARTIAL", "PAID"),
+        type: Sequelize.ENUM("UNPAID", "PARTIAL", "PAID"),
         allowNull: false,
         defaultValue: "UNPAID",
       },

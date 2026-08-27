@@ -72,14 +72,15 @@ module.exports = {
       },
 
       destination_through: {
-        type: Sequelize.STRING(100),
+        type: Sequelize.TEXT,
         allowNull: true,
       },
 
       destination_to: {
-        type: Sequelize.STRING(100),
+        type: Sequelize.TEXT,
         allowNull: true,
       },
+
 
       total_amount: {
         type: Sequelize.DECIMAL(12, 2),

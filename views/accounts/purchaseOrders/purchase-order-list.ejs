@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8" />
-  <title>Ledger Create | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
+  <title>Purchase Orders | <%= locals.clientConfig?.favicon_title || "ERP" %></title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
 
@@ -188,15 +188,7 @@
                                     <i class="ti ti-eye fs-lg"></i>
                                   </a>
 
-                                  <!--
-        <a href="/accounts/purchase-orders/edit/<%= order.id %>" class="btn btn-default btn-icon btn-sm rounded">
-          <i class="ti ti-edit fs-lg"></i>
-        </a>
 
-        <a href="/accounts/purchase-orders/delete/<%= order.id %>" class="btn btn-default btn-icon btn-sm rounded">
-          <i class="ti ti-trash fs-lg"></i>
-        </a>
-        -->
 
                                 </div>
                               </td>
@@ -204,6 +196,26 @@
                             </tr>
                             <% }) %>
                           </tbody>
+                          <tfoot>
+                            <tr class="fw-semibold">
+                              <td colspan="5" class="text-end">
+                                Total
+                              </td>
+
+                              <td style="background-color: #d1e7dd; color: #0f5132;">
+                                <%
+          const grandTotal = purchaseOrders.reduce(
+            (sum, order) => sum + (Number(order.grand_total) || 0),
+            0
+          );
+        %>
+
+                                <%= NumberHelper.indianCurrency(grandTotal) %>
+                              </td>
+
+                              <td colspan="3"></td>
+                            </tr>
+                          </tfoot>
                         </table>
 
                       </div>

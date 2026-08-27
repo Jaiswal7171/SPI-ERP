@@ -4,13 +4,12 @@ const {
     InvoiceItem,
     DeliveryChallanItem,
     QuotationItemHeading,
-    StockItem,
+    StockItem, Lead,
 } = require("../../models");
 const ApiError = require("../../utils/ApiError");
 
 const HTTP_STATUS = require("../../constants/httpStatus");
 class InvoiceRepository {
-
 
 
     static async createInvoice(
@@ -19,10 +18,38 @@ class InvoiceRepository {
         staffId,
         transaction
     ) {
+        if (!deliveryChallan) {
+            throw new ApiError(
+                HTTP_STATUS.BAD_REQUEST,
+                "Delivery Challan not found"
+            );
+        }
+
         if (!deliveryChallan.lead_id) {
             throw new ApiError(
                 HTTP_STATUS.BAD_REQUEST,
                 "Delivery Challan does not have a lead_id"
+            );
+        }
+
+        const gstin =
+            payload?.gstin !== null &&
+                payload?.gstin !== undefined
+                ? String(payload.gstin).trim()
+                : null;
+
+
+        if (gstin) {
+            await Lead.update(
+                {
+                    gst_no: gstin,
+                },
+                {
+                    where: {
+                        id: deliveryChallan.lead_id,
+                    },
+                    transaction,
+                }
             );
         }
 
@@ -38,37 +65,26 @@ class InvoiceRepository {
                 lead_id: deliveryChallan.lead_id,
                 staff_id: staffId,
                 delivery_challan_id: deliveryChallan.id,
-
                 invoice_no: invoiceNo,
                 invoice_date: payload.invoice_date || new Date(),
-
                 eway_bill_no: payload.eway_bill_no ?? null,
                 reference_no: payload.reference_no ?? null,
                 other_references: payload.other_references ?? null,
                 delivery_note: payload.delivery_note ?? null,
-
                 buyers_order_no: payload.buyers_order_no ?? null,
                 buyers_order_date: payload.buyers_order_date ?? null,
-
                 dispatch_doc_no: payload.dispatch_doc_no ?? null,
                 delivery_note_date: payload.delivery_note_date ?? null,
-
                 payment_terms: payload.payment_terms ?? null,
                 dispatched_through: payload.dispatched_through ?? null,
-
                 bill_of_lading_no: payload.bill_of_lading_no ?? null,
                 motor_vehicle_no: payload.motor_vehicle_no ?? null,
-
                 gst_mode: payload.gst_mode || "intra",
+                transport_charges: Number(payload.transport_charges || 0),
 
-                transport_charges:
-                    Number(payload.transport_charges || 0),
-
-                address: payload.address ?? null,
-                gstin: payload.gstin ?? null,
-
-                buyer_lead_name: payload.buyer_lead_name ?? null,
-                buyer_address: payload.buyer_address ?? null,
+                consignee_name: payload.consignee_name ?? null,
+                consignee_address: payload.consignee_address ?? null,
+                consignee_gstin: gstin,
 
                 terms_of_delivery: payload.terms_of_delivery ?? null,
             },

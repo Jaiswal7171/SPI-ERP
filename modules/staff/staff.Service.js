@@ -109,30 +109,55 @@ class StaffService {
 
 
 
-
   static async saveStaff(payload) {
     const transaction = await sequelize.transaction();
 
     try {
-      if (!payload.password) {
-        throw new ApiError(400, "Password is required.");
+      const requiredFields = [
+        "first_name",
+        "last_name",
+        "email",
+        "phone_number",
+        "gender",
+        "department_id",
+        "designation_id",
+        "username",
+        "password",
+        "role_id",
+      ];
+
+      for (const field of requiredFields) {
+        if (
+          payload[field] === undefined ||
+          payload[field] === null ||
+          String(payload[field]).trim() === ""
+        ) {
+          throw new ApiError(400, `${field.replace(/_/g, " ")} is required.`);
+        }
       }
 
-      if (!payload.role_id) {
-        throw new ApiError(400, "Role is required.");
-      }
+      const email = payload.email.trim().toLowerCase();
+      const username = payload.username.trim().toLowerCase();
+      const phoneNumber = payload.phone_number.trim();
 
-      const email = payload.email?.trim().toLowerCase() || null;
-      const username = payload.username?.trim().toLowerCase() || null;
-      const phoneNumber = payload.phone_number?.trim() || null;
-
-      // Validate Role
-      const role = await Role.findByPk(payload.role_id, {
-        transaction,
-      });
-
+      const role = await Role.findByPk(payload.role_id, { transaction });
       if (!role) {
         throw new ApiError(400, "Invalid role selected.");
+      }
+
+      const department = await Department.findByPk(payload.department_id, {
+        transaction,
+      });
+      if (!department) {
+        throw new ApiError(400, "Invalid department selected.");
+      }
+
+      const designation = await StaffDesignation.findByPk(
+        payload.designation_id,
+        { transaction }
+      );
+      if (!designation) {
+        throw new ApiError(400, "Invalid designation selected.");
       }
 
       const employeeCode = await DocumentNumberUtil.generateStaffCode({
@@ -146,41 +171,64 @@ class StaffService {
 
       const staff = await Staff.create(
         {
-          ...payload,
+          first_name: payload.first_name.trim(),
+          middle_name: payload.middle_name?.trim() || null,
+          last_name: payload.last_name.trim(),
+          avatar: payload.avatar || null,
           employee_code: employeeCode,
           email,
-          username,
           phone_number: phoneNumber,
+          username,
           password: hashedPassword,
-          salary: payload.salary || 0,
-          reimbursement: payload.reimbursement || 0,
+          token_version: 0,
+          department_id: payload.department_id,
+          designation_id: payload.designation_id,
+          date_of_birth: payload.date_of_birth || null,
+          gender: payload.gender,
+          blood_group: payload.blood_group || null,
+          marital_status: payload.marital_status || null,
+          city: payload.city?.trim() || null,
+          state: payload.state?.trim() || null,
+          country: payload.country?.trim() || null,
+          address: payload.address?.trim() || null,
+          joining_date: payload.joining_date || null,
+          shift: payload.shift || null,
+          work_mode: payload.work_mode || null,
+          employment_type: payload.employment_type || null,
+          employee_status: "active",
+          salary: payload.salary || null,
+          reimbursement: payload.reimbursement || null,
+          bank_name: payload.bank_name?.trim() || null,
+          account_number: payload.account_number?.trim() || null,
+          ifsc_swift_code: payload.ifsc_swift_code?.trim() || null,
+          branch_name: payload.branch_name?.trim() || null,
+          emergency_contact_person_name:
+            payload.emergency_contact_person_name?.trim() || null,
+          emergency_contact_person_number:
+            payload.emergency_contact_person_number?.trim() || null,
+          emergency_contact_person_relation:
+            payload.emergency_contact_person_relation?.trim() || null,
+          emergency_contact_person_address:
+            payload.emergency_contact_person_address?.trim() || null,
+          status: true,
         },
-        {
-          transaction,
-        }
+        { transaction }
       );
 
-      // Assign Role
       await StaffRole.create(
         {
           staff_id: staff.id,
           role_id: payload.role_id,
         },
-        {
-          transaction,
-        }
+        { transaction }
       );
 
       await transaction.commit();
 
       return staff;
-
     } catch (error) {
-
       await transaction.rollback();
-
       console.error("STAFF SAVE ERROR:", error);
-
       throw error;
     }
   }
@@ -246,7 +294,6 @@ class StaffService {
   }
 
 
-
   static async update(uuid, data) {
     const staff = await Staff.findOne({
       where: { uuid },
@@ -256,21 +303,24 @@ class StaffService {
       throw new Error("Employee not found");
     }
 
+    const updateData = { ...data };
+
     if (
-      typeof data.password === "string" &&
-      data.password.trim() !== ""
+      typeof updateData.password === "string" &&
+      updateData.password.trim() !== ""
     ) {
-      data.password = await bcrypt.hash(data.password.trim(), 12);
+      updateData.password = await bcrypt.hash(
+        updateData.password.trim(),
+        12
+      );
     } else {
-      delete data.password;
+      delete updateData.password;
     }
 
-    await staff.update(data);
+    await staff.update(updateData);
 
     return staff;
   }
-
-
 
 
 

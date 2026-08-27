@@ -47,7 +47,7 @@ module.exports = (sequelize, DataTypes) => {
         unique: true,
       },
 
- 
+
       purchase_order_id: {
         type: DataTypes.BIGINT.UNSIGNED,
         allowNull: false,

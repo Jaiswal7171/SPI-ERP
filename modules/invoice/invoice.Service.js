@@ -588,6 +588,14 @@ class InvoiceService {
                     model: Lead,
                     as: "lead",
                     required: false,
+
+                    include: [
+                        {
+                            model: State,
+                            as: "state",
+                            required: false,
+                        },
+                    ],
                 },
                 {
                     model: InvoiceItem,

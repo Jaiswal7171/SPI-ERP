@@ -1,6 +1,6 @@
 "use strict";
 
-const ProductRateService = require("./productRates.service");
+const ProductRateService = require("./productRates.Service");
 
 const { ProductRate, Product } = require("../../models");
 

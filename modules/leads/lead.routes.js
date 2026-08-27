@@ -82,8 +82,6 @@ router.get(
 );
 
 
-
-
 router.post(
     "/update-lead",
     authMiddleware,
